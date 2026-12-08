@@ -4,6 +4,8 @@ import pandas as pd
 import numpy as np
 import joblib
 import plotly.express as px
+import requests
+import os
 from pathlib import Path
 
 # ------------------------------------------------------------
@@ -515,7 +517,8 @@ if st.session_state.role == "HR":
         "Add Employee",
         "Employee Directory",
         "AI Analysis",
-        "Evaluation Reports"
+        "Evaluation Reports",
+        "Live Monitoring"
     ]
 
 else:
@@ -1112,8 +1115,134 @@ elif selected_page == "Evaluation Reports":
             mime="text/csv"
         )
 
+
 # ------------------------------------------------------------
-# 13. EMPLOYEE SELF SERVICE PORTAL
+# 13. LIVE EMPLOYEE MONITORING (HR / ADMIN ONLY)
+# ------------------------------------------------------------
+
+elif selected_page == "Live Monitoring":
+
+    st.markdown("<div class='main-title'>Live Employee Monitoring</div>", unsafe_allow_html=True)
+    st.markdown("<div class='subtitle'>Transparent status, task sessions and broad application-category summaries reported by the employee desktop agent.</div>", unsafe_allow_html=True)
+
+    def get_monitoring_secret(name, default=""):
+        try:
+            value = st.secrets.get(name, default)
+            if value:
+                return str(value)
+        except Exception:
+            pass
+        return os.getenv(name, default)
+
+    function_url = get_monitoring_secret("WORKPULSE_FUNCTION_URL").strip().rstrip("/")
+    publishable_key = get_monitoring_secret("SUPABASE_PUBLISHABLE_KEY").strip()
+    hr_token = get_monitoring_secret("HR_API_TOKEN").strip()
+
+    if not function_url or not publishable_key or not hr_token:
+        st.warning("Monitoring connection is not configured yet. Add WORKPULSE_FUNCTION_URL, SUPABASE_PUBLISHABLE_KEY and HR_API_TOKEN to Streamlit Cloud → App settings → Secrets.")
+        st.code('WORKPULSE_FUNCTION_URL = "https://YOUR_PROJECT.supabase.co/functions/v1/dynamic-task"\nSUPABASE_PUBLISHABLE_KEY = "YOUR_SB_PUBLISHABLE_KEY"\nHR_API_TOKEN = "YOUR_HR_API_TOKEN"', language="toml")
+        st.stop()
+
+    headers = {
+        "apikey": publishable_key,
+        "Authorization": f"Bearer {hr_token}",
+        "Content-Type": "application/json"
+    }
+
+    def monitoring_get(action, params=None):
+        response = requests.get(function_url, params={"action": action, **(params or {})}, headers=headers, timeout=20)
+        if not response.ok:
+            try:
+                detail = response.json().get("error", response.text)
+            except Exception:
+                detail = response.text
+            raise RuntimeError(f"{response.status_code}: {detail}")
+        return response.json()
+
+    if st.button("Refresh monitoring data", type="primary"):
+        st.rerun()
+
+    try:
+        presence_data = monitoring_get("hr-presence").get("employees", [])
+        alert_data = monitoring_get("hr-alerts").get("alerts", [])
+        usage_data = monitoring_get("hr-usage").get("usage", [])
+        task_data = monitoring_get("hr-tasks").get("tasks", [])
+    except Exception as exc:
+        st.error(f"Could not load monitoring data: {exc}")
+        st.info("Check that the Edge Function has the HR endpoints deployed and that the three Streamlit secrets are correct.")
+        st.stop()
+
+    presence_df = pd.DataFrame(presence_data)
+    alerts_df = pd.DataFrame(alert_data)
+    usage_df = pd.DataFrame(usage_data)
+    tasks_df = pd.DataFrame(task_data)
+
+    if not presence_df.empty and not employees.empty and "Employee_ID" in employees.columns:
+        names = employees[["Employee_ID", "Employee_Name"]].copy()
+        names["Employee_ID"] = names["Employee_ID"].astype(str)
+        presence_df["employee_id"] = presence_df["employee_id"].astype(str)
+        presence_df = presence_df.merge(names, left_on="employee_id", right_on="Employee_ID", how="left")
+        presence_df["Employee"] = presence_df["Employee_Name"].fillna(presence_df["employee_id"])
+    elif not presence_df.empty:
+        presence_df["Employee"] = presence_df["employee_id"].astype(str)
+
+    active_count = int((presence_df["status"] == "active").sum()) if not presence_df.empty and "status" in presence_df else 0
+    idle_count = int((presence_df["status"] == "idle").sum()) if not presence_df.empty and "status" in presence_df else 0
+    break_count = int((presence_df["status"] == "break").sum()) if not presence_df.empty and "status" in presence_df else 0
+    unacknowledged = int((~alerts_df["acknowledged"].fillna(False).astype(bool)).sum()) if not alerts_df.empty and "acknowledged" in alerts_df else 0
+
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Active", active_count)
+    m2.metric("Idle", idle_count)
+    m3.metric("On Break", break_count)
+    m4.metric("Unacknowledged Alerts", unacknowledged)
+
+    st.divider()
+    st.subheader("Employee Presence")
+    if presence_df.empty:
+        st.info("No desktop-agent heartbeat has been received yet.")
+    else:
+        display_cols = [c for c in ["Employee", "employee_id", "status", "idle_seconds", "current_task", "last_seen", "updated_at"] if c in presence_df.columns]
+        st.dataframe(presence_df[display_cols], use_container_width=True, hide_index=True)
+
+    st.subheader("Manager Alerts")
+    if alerts_df.empty:
+        st.success("No manager alerts recorded.")
+    else:
+        pending_alerts = alerts_df[~alerts_df["acknowledged"].fillna(False).astype(bool)] if "acknowledged" in alerts_df.columns else alerts_df
+        st.dataframe(pending_alerts, use_container_width=True, hide_index=True)
+        if not pending_alerts.empty and "id" in pending_alerts.columns:
+            alert_id = st.selectbox("Select alert to acknowledge", pending_alerts["id"].tolist())
+            if st.button("Acknowledge selected alert"):
+                response = requests.post(function_url, params={"action": "hr-acknowledge"}, headers=headers, json={"alert_id": int(alert_id)}, timeout=20)
+                if response.ok:
+                    st.success("Alert acknowledged.")
+                    st.rerun()
+                else:
+                    st.error(f"Could not acknowledge alert: {response.status_code} {response.text}")
+
+    st.subheader("Application Category Usage")
+    st.caption("The desktop agent reports broad categories and durations only. It does not collect screenshots, keystrokes, browser URLs, window titles or page contents.")
+    if usage_df.empty:
+        st.info("No application-category usage has been uploaded yet.")
+    elif "app_category" in usage_df.columns and "duration_seconds" in usage_df.columns:
+        usage_summary = usage_df.groupby("app_category", as_index=False)["duration_seconds"].sum()
+        usage_summary["Minutes"] = usage_summary["duration_seconds"] / 60
+        fig = px.bar(usage_summary, x="app_category", y="Minutes", title="Reported time by application category")
+        st.plotly_chart(fig, use_container_width=True)
+        st.dataframe(usage_summary[["app_category", "Minutes"]], use_container_width=True, hide_index=True)
+
+    st.subheader("Task Session History")
+    if tasks_df.empty:
+        st.info("No task sessions have been recorded yet.")
+    else:
+        st.dataframe(tasks_df, use_container_width=True, hide_index=True)
+
+    st.caption("Presence and usage are based on employee-consented desktop-agent reports. Treat these signals as operational context, not as a standalone measure of employee performance.")
+
+
+# ------------------------------------------------------------
+# 14. EMPLOYEE PORTAL
 # ------------------------------------------------------------
 
 elif selected_page == "My Employee Portal":
@@ -1202,7 +1331,7 @@ elif selected_page == "My Employee Portal":
             )
 
 # ------------------------------------------------------------
-# 14. FOOTER
+# 15. FOOTER
 # ------------------------------------------------------------
 
 st.divider()
