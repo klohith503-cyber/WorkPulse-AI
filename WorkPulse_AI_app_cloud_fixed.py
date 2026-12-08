@@ -21,20 +21,16 @@ st.set_page_config(
 
 PROJECT_PATH = Path(__file__).resolve().parent
 
-# The app supports BOTH layouts:
-# 1) Organized folders: data/ and models/
-# 2) Your current GitHub upload: files directly in the repository root
-
 DATA_PATH = PROJECT_PATH / "data"
 MODEL_PATH = PROJECT_PATH / "models"
 
-# Create data/models folders only for new app-generated files.
 DATA_PATH.mkdir(parents=True, exist_ok=True)
 MODEL_PATH.mkdir(parents=True, exist_ok=True)
 
+
 def find_project_file(filename, folder, fallback_to_root=True):
-    """Find a project file in its expected folder or repository root."""
     candidates = [folder / filename]
+
     if fallback_to_root:
         candidates.append(PROJECT_PATH / filename)
 
@@ -42,12 +38,14 @@ def find_project_file(filename, folder, fallback_to_root=True):
         if candidate.is_file():
             return candidate
 
-    # Return the expected location so the error message is meaningful.
     return candidates[0]
 
+
 LIVE_DATA = DATA_PATH / "live_employee_records.csv"
+
 SAMPLE_DATA = find_project_file(
-    "employee_productivity_dataset.csv", DATA_PATH
+    "employee_productivity_dataset.csv",
+    DATA_PATH
 )
 
 # ------------------------------------------------------------
@@ -56,7 +54,6 @@ SAMPLE_DATA = find_project_file(
 
 st.markdown("""
 <style>
-    /* Overall light theme */
     .stApp,
     [data-testid="stAppViewContainer"],
     [data-testid="stMain"] {
@@ -64,7 +61,6 @@ st.markdown("""
         color: #243449 !important;
     }
 
-    /* Main content: force readable dark text */
     [data-testid="stMain"] p,
     [data-testid="stMain"] span,
     [data-testid="stMain"] label,
@@ -76,7 +72,6 @@ st.markdown("""
         opacity: 1 !important;
     }
 
-    /* Headings and section titles */
     [data-testid="stMain"] h1,
     [data-testid="stMain"] h2,
     [data-testid="stMain"] h3,
@@ -100,7 +95,6 @@ st.markdown("""
         opacity: 1 !important;
     }
 
-    /* Sidebar */
     [data-testid="stSidebar"] {
         background-color: #14243A !important;
     }
@@ -110,7 +104,6 @@ st.markdown("""
         opacity: 1 !important;
     }
 
-    /* Text inputs, number inputs and text areas */
     [data-testid="stMain"] input,
     [data-testid="stMain"] textarea {
         background-color: #FFFFFF !important;
@@ -127,7 +120,6 @@ st.markdown("""
         opacity: 1 !important;
     }
 
-    /* Select boxes */
     [data-testid="stMain"] [data-baseweb="select"] > div {
         background-color: #FFFFFF !important;
         color: #243449 !important;
@@ -144,20 +136,17 @@ st.markdown("""
         background-color: #FFFFFF !important;
     }
 
-    /* Sliders and numeric controls */
     [data-testid="stMain"] [data-testid="stSlider"] *,
     [data-testid="stMain"] [data-testid="stNumberInput"] button {
         opacity: 1 !important;
     }
 
-    /* Buttons */
     div.stButton > button,
     div.stFormSubmitButton > button {
         border-radius: 8px;
         font-weight: 600;
     }
 
-    /* Metric cards */
     [data-testid="stMetric"] {
         background: #FFFFFF;
         padding: 14px;
@@ -178,12 +167,10 @@ st.markdown("""
         font-weight: 700;
     }
 
-    /* Dataframes and tables */
     [data-testid="stDataFrame"] {
         background-color: #FFFFFF !important;
     }
 
-    /* Keep alerts readable */
     [data-testid="stAlert"] p {
         opacity: 1 !important;
     }
@@ -196,8 +183,10 @@ st.markdown("""
 
 @st.cache_resource
 def load_models():
+
     artifact_file = find_project_file(
-        "trained_model_artifacts.pkl", MODEL_PATH
+        "trained_model_artifacts.pkl",
+        MODEL_PATH
     )
 
     if not artifact_file.exists():
@@ -209,7 +198,9 @@ def load_models():
 
     return joblib.load(artifact_file)
 
+
 try:
+
     models = load_models()
 
     performance_model = models["performance_model"]
@@ -227,6 +218,7 @@ try:
     feature_columns = models["feature_columns"]
 
 except Exception as e:
+
     st.error(f"AI Model Loading Error: {e}")
     st.stop()
 
@@ -236,12 +228,14 @@ except Exception as e:
 
 @st.cache_data
 def load_employee_data():
+
     if SAMPLE_DATA.exists():
         df = pd.read_csv(SAMPLE_DATA)
     else:
         df = pd.DataFrame()
 
     if LIVE_DATA.exists():
+
         live_df = pd.read_csv(LIVE_DATA)
 
         if not live_df.empty:
@@ -251,6 +245,7 @@ def load_employee_data():
             )
 
     if not df.empty and "Employee_ID" in df.columns:
+
         df = df.drop_duplicates(
             subset=["Employee_ID"],
             keep="last"
@@ -258,10 +253,13 @@ def load_employee_data():
 
     return df
 
+
 def save_employee(record):
+
     new_record = pd.DataFrame([record])
 
     if LIVE_DATA.exists():
+
         old_records = pd.read_csv(LIVE_DATA)
 
         old_records = old_records[
@@ -276,6 +274,7 @@ def save_employee(record):
     new_record.to_csv(LIVE_DATA, index=False)
 
     load_employee_data.clear()
+
 
 def get_employees():
     return load_employee_data()
@@ -352,7 +351,6 @@ def predict_employee(record):
         columns=feature_columns
     )
 
-    # Performance prediction
     performance_input = (
         performance_preprocessor.transform(input_df)
     )
@@ -361,7 +359,6 @@ def predict_employee(record):
         performance_model.predict(performance_input)[0]
     )
 
-    # Workload prediction
     workload_input = (
         workload_preprocessor.transform(input_df)
     )
@@ -372,7 +369,6 @@ def predict_employee(record):
 
     workload_prediction = cluster_mapping[cluster]
 
-    # Descriptive scores based on project formulas
     productivity_score = (
         completion * 0.35
         + float(record["Task_Accuracy"]) * 0.25
@@ -414,6 +410,7 @@ if "role" not in st.session_state:
 if "employee_id" not in st.session_state:
     st.session_state.employee_id = None
 
+
 if not st.session_state.logged_in:
 
     st.markdown(
@@ -436,6 +433,7 @@ if not st.session_state.logged_in:
     with center:
 
         st.subheader("Welcome Back")
+
         st.write("Login to access your workspace.")
 
         role = st.selectbox(
@@ -446,17 +444,22 @@ if not st.session_state.logged_in:
         if role == "HR / Admin":
 
             username = st.text_input("Username")
+
             password = st.text_input(
                 "Password",
                 type="password"
             )
 
-            if st.button("Login as HR", use_container_width=True):
+            if st.button(
+                "Login as HR",
+                use_container_width=True
+            ):
 
                 if username == "admin" and password == "admin123":
 
                     st.session_state.logged_in = True
                     st.session_state.role = "HR"
+
                     st.rerun()
 
                 else:
@@ -465,6 +468,7 @@ if not st.session_state.logged_in:
         else:
 
             employee_id = st.text_input("Employee ID")
+
             password = st.text_input(
                 "Password",
                 type="password"
@@ -487,6 +491,7 @@ if not st.session_state.logged_in:
                         st.session_state.logged_in = True
                         st.session_state.role = "Employee"
                         st.session_state.employee_id = employee_id
+
                         st.rerun()
 
                     else:
@@ -507,7 +512,9 @@ if not st.session_state.logged_in:
 # ------------------------------------------------------------
 
 st.sidebar.title("WorkPulse AI")
+
 st.sidebar.caption("EMPLOYEE INTELLIGENCE PLATFORM")
+
 st.sidebar.divider()
 
 if st.session_state.role == "HR":
@@ -518,7 +525,8 @@ if st.session_state.role == "HR":
         "Employee Directory",
         "AI Analysis",
         "Evaluation Reports",
-        "Live Monitoring"
+        "Live Monitoring",
+        "Camera Setup"
     ]
 
 else:
@@ -538,11 +546,15 @@ st.sidebar.write(
     f"Logged in as: {st.session_state.role}"
 )
 
-if st.sidebar.button("Logout", use_container_width=True):
+if st.sidebar.button(
+    "Logout",
+    use_container_width=True
+):
 
     st.session_state.logged_in = False
     st.session_state.role = None
     st.session_state.employee_id = None
+
     st.rerun()
 
 employees = get_employees()
@@ -568,6 +580,7 @@ if selected_page == "HR Dashboard":
     st.write("")
 
     if employees.empty:
+
         st.warning("No employee records available.")
         st.stop()
 
@@ -619,7 +632,10 @@ if selected_page == "HR Dashboard":
             title="Employee Performance"
         )
 
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(
+            fig,
+            use_container_width=True
+        )
 
     with col2:
 
@@ -640,7 +656,10 @@ if selected_page == "HR Dashboard":
             title="Workload Categories"
         )
 
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(
+            fig,
+            use_container_width=True
+        )
 
     st.subheader("Department Productivity")
 
@@ -658,7 +677,10 @@ if selected_page == "HR Dashboard":
         title="Average Productivity by Department"
     )
 
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(
+        fig,
+        use_container_width=True
+    )
 
     st.subheader("Recent Employee Records")
 
@@ -679,7 +701,9 @@ elif selected_page == "Add Employee":
         unsafe_allow_html=True
     )
 
-    st.write("Register an employee and evaluate their work profile.")
+    st.write(
+        "Register an employee and evaluate their work profile."
+    )
 
     departments = [
         "IT", "HR", "Sales", "Finance", "Marketing"
@@ -687,22 +711,29 @@ elif selected_page == "Add Employee":
 
     role_options = {
         "IT": [
-            "Python Developer", "Web Developer",
-            "Software Tester", "Data Analyst"
+            "Python Developer",
+            "Web Developer",
+            "Software Tester",
+            "Data Analyst"
         ],
         "HR": [
-            "HR Executive", "Recruiter", "HR Analyst"
+            "HR Executive",
+            "Recruiter",
+            "HR Analyst"
         ],
         "Sales": [
-            "Sales Executive", "Business Analyst",
+            "Sales Executive",
+            "Business Analyst",
             "Sales Associate"
         ],
         "Finance": [
-            "Accountant", "Financial Analyst",
+            "Accountant",
+            "Financial Analyst",
             "Finance Executive"
         ],
         "Marketing": [
-            "Digital Marketer", "SEO Analyst",
+            "Digital Marketer",
+            "SEO Analyst",
             "Marketing Executive"
         ]
     }
@@ -716,6 +747,7 @@ elif selected_page == "Add Employee":
         with col1:
 
             employee_id = st.text_input("Employee ID")
+
             employee_name = st.text_input("Employee Name")
 
             department = st.selectbox(
@@ -736,6 +768,7 @@ elif selected_page == "Add Employee":
             )
 
             if experience_type == "Fresher":
+
                 experience_years = st.number_input(
                     "Experience Years",
                     min_value=0.0,
@@ -743,7 +776,9 @@ elif selected_page == "Add Employee":
                     value=0.0,
                     step=0.1
                 )
+
             else:
+
                 experience_years = st.number_input(
                     "Experience Years",
                     min_value=1.0,
@@ -764,6 +799,7 @@ elif selected_page == "Add Employee":
         col1, col2, col3 = st.columns(3)
 
         with col1:
+
             tasks_assigned = st.number_input(
                 "Tasks Assigned",
                 min_value=1,
@@ -779,6 +815,7 @@ elif selected_page == "Add Employee":
             )
 
         with col2:
+
             attendance = st.slider(
                 "Attendance %",
                 0.0, 100.0, 95.0
@@ -790,6 +827,7 @@ elif selected_page == "Add Employee":
             )
 
         with col3:
+
             task_accuracy = st.slider(
                 "Task Accuracy %",
                 0.0, 100.0, 90.0
@@ -818,17 +856,20 @@ elif selected_page == "Add Employee":
         if submit:
 
             if not employee_id.strip() or not employee_name.strip():
+
                 st.error("Employee ID and Name are required.")
 
             elif tasks_completed > tasks_assigned:
+
                 st.error(
                     "Completed tasks cannot exceed assigned tasks."
                 )
 
             elif (
-                employee_id in employees["Employee_ID"].astype(str).values
+                employee_id.strip() in employees["Employee_ID"].astype(str).values
                 if not employees.empty else False
             ):
+
                 st.error("This Employee ID already exists.")
 
             else:
@@ -879,6 +920,7 @@ elif selected_page == "Add Employee":
         result = st.session_state["last_result"]
 
         st.divider()
+
         st.subheader("AI Evaluation Result")
 
         c1, c2, c3 = st.columns(3)
@@ -916,6 +958,7 @@ elif selected_page == "Employee Directory":
     )
 
     if employees.empty:
+
         st.warning("No employee records available.")
 
     else:
@@ -927,13 +970,16 @@ elif selected_page == "Employee Directory":
         filtered = employees.copy()
 
         if search:
+
             filtered = filtered[
                 filtered["Employee_ID"].astype(str).str.contains(
-                    search, case=False
+                    search,
+                    case=False
                 )
                 |
                 filtered["Employee_Name"].astype(str).str.contains(
-                    search, case=False
+                    search,
+                    case=False
                 )
             ]
 
@@ -989,6 +1035,7 @@ elif selected_page == "AI Analysis":
     )
 
     if employees.empty:
+
         st.warning("No employee records available.")
 
     else:
@@ -1045,7 +1092,10 @@ elif selected_page == "AI Analysis":
             title="Employee Performance Indicators"
         )
 
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(
+            fig,
+            use_container_width=True
+        )
 
         st.info(
             "These are model predictions based on the "
@@ -1065,6 +1115,7 @@ elif selected_page == "Evaluation Reports":
     )
 
     if employees.empty:
+
         st.warning("No employee data available.")
 
     else:
@@ -1115,32 +1166,67 @@ elif selected_page == "Evaluation Reports":
             mime="text/csv"
         )
 
-
 # ------------------------------------------------------------
-# 13. LIVE EMPLOYEE MONITORING (HR / ADMIN ONLY)
+# 13. LIVE EMPLOYEE MONITORING
 # ------------------------------------------------------------
 
 elif selected_page == "Live Monitoring":
 
-    st.markdown("<div class='main-title'>Live Employee Monitoring</div>", unsafe_allow_html=True)
-    st.markdown("<div class='subtitle'>Transparent status, task sessions and broad application-category summaries reported by the employee desktop agent.</div>", unsafe_allow_html=True)
+    st.markdown(
+        "<div class='main-title'>Live Employee Monitoring</div>",
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
+        "<div class='subtitle'>"
+        "Transparent status, task sessions and broad "
+        "application-category summaries reported by the "
+        "employee desktop agent."
+        "</div>",
+        unsafe_allow_html=True
+    )
 
     def get_monitoring_secret(name, default=""):
+
         try:
+
             value = st.secrets.get(name, default)
+
             if value:
                 return str(value)
+
         except Exception:
             pass
+
         return os.getenv(name, default)
 
-    function_url = get_monitoring_secret("WORKPULSE_FUNCTION_URL").strip().rstrip("/")
-    publishable_key = get_monitoring_secret("SUPABASE_PUBLISHABLE_KEY").strip()
-    hr_token = get_monitoring_secret("HR_API_TOKEN").strip()
+    function_url = get_monitoring_secret(
+        "WORKPULSE_FUNCTION_URL"
+    ).strip().rstrip("/")
+
+    publishable_key = get_monitoring_secret(
+        "SUPABASE_PUBLISHABLE_KEY"
+    ).strip()
+
+    hr_token = get_monitoring_secret(
+        "HR_API_TOKEN"
+    ).strip()
 
     if not function_url or not publishable_key or not hr_token:
-        st.warning("Monitoring connection is not configured yet. Add WORKPULSE_FUNCTION_URL, SUPABASE_PUBLISHABLE_KEY and HR_API_TOKEN to Streamlit Cloud → App settings → Secrets.")
-        st.code('WORKPULSE_FUNCTION_URL = "https://YOUR_PROJECT.supabase.co/functions/v1/dynamic-task"\nSUPABASE_PUBLISHABLE_KEY = "YOUR_SB_PUBLISHABLE_KEY"\nHR_API_TOKEN = "YOUR_HR_API_TOKEN"', language="toml")
+
+        st.warning(
+            "Monitoring connection is not configured yet. "
+            "Add WORKPULSE_FUNCTION_URL, SUPABASE_PUBLISHABLE_KEY "
+            "and HR_API_TOKEN to Streamlit Cloud → App settings → Secrets."
+        )
+
+        st.code(
+            'WORKPULSE_FUNCTION_URL = "https://YOUR_PROJECT.supabase.co/functions/v1/dynamic-task"\n'
+            'SUPABASE_PUBLISHABLE_KEY = "YOUR_SB_PUBLISHABLE_KEY"\n'
+            'HR_API_TOKEN = "YOUR_HR_API_TOKEN"',
+            language="toml"
+        )
+
         st.stop()
 
     headers = {
@@ -1150,26 +1236,68 @@ elif selected_page == "Live Monitoring":
     }
 
     def monitoring_get(action, params=None):
-        response = requests.get(function_url, params={"action": action, **(params or {})}, headers=headers, timeout=20)
+
+        response = requests.get(
+            function_url,
+            params={
+                "action": action,
+                **(params or {})
+            },
+            headers=headers,
+            timeout=20
+        )
+
         if not response.ok:
+
             try:
-                detail = response.json().get("error", response.text)
+                detail = response.json().get(
+                    "error",
+                    response.text
+                )
             except Exception:
                 detail = response.text
-            raise RuntimeError(f"{response.status_code}: {detail}")
+
+            raise RuntimeError(
+                f"{response.status_code}: {detail}"
+            )
+
         return response.json()
 
-    if st.button("Refresh monitoring data", type="primary"):
+    if st.button(
+        "Refresh monitoring data",
+        type="primary"
+    ):
         st.rerun()
 
     try:
-        presence_data = monitoring_get("hr-presence").get("employees", [])
-        alert_data = monitoring_get("hr-alerts").get("alerts", [])
-        usage_data = monitoring_get("hr-usage").get("usage", [])
-        task_data = monitoring_get("hr-tasks").get("tasks", [])
+
+        presence_data = monitoring_get(
+            "hr-presence"
+        ).get("employees", [])
+
+        alert_data = monitoring_get(
+            "hr-alerts"
+        ).get("alerts", [])
+
+        usage_data = monitoring_get(
+            "hr-usage"
+        ).get("usage", [])
+
+        task_data = monitoring_get(
+            "hr-tasks"
+        ).get("tasks", [])
+
     except Exception as exc:
-        st.error(f"Could not load monitoring data: {exc}")
-        st.info("Check that the Edge Function has the HR endpoints deployed and that the three Streamlit secrets are correct.")
+
+        st.error(
+            f"Could not load monitoring data: {exc}"
+        )
+
+        st.info(
+            "Check that the Edge Function has the HR endpoints "
+            "deployed and that the three Streamlit secrets are correct."
+        )
+
         st.stop()
 
     presence_df = pd.DataFrame(presence_data)
@@ -1177,72 +1305,468 @@ elif selected_page == "Live Monitoring":
     usage_df = pd.DataFrame(usage_data)
     tasks_df = pd.DataFrame(task_data)
 
-    if not presence_df.empty and not employees.empty and "Employee_ID" in employees.columns:
-        names = employees[["Employee_ID", "Employee_Name"]].copy()
-        names["Employee_ID"] = names["Employee_ID"].astype(str)
-        presence_df["employee_id"] = presence_df["employee_id"].astype(str)
-        presence_df = presence_df.merge(names, left_on="employee_id", right_on="Employee_ID", how="left")
-        presence_df["Employee"] = presence_df["Employee_Name"].fillna(presence_df["employee_id"])
-    elif not presence_df.empty:
-        presence_df["Employee"] = presence_df["employee_id"].astype(str)
+    if (
+        not presence_df.empty
+        and not employees.empty
+        and "Employee_ID" in employees.columns
+    ):
 
-    active_count = int((presence_df["status"] == "active").sum()) if not presence_df.empty and "status" in presence_df else 0
-    idle_count = int((presence_df["status"] == "idle").sum()) if not presence_df.empty and "status" in presence_df else 0
-    break_count = int((presence_df["status"] == "break").sum()) if not presence_df.empty and "status" in presence_df else 0
-    unacknowledged = int((~alerts_df["acknowledged"].fillna(False).astype(bool)).sum()) if not alerts_df.empty and "acknowledged" in alerts_df else 0
+        names = employees[
+            ["Employee_ID", "Employee_Name"]
+        ].copy()
+
+        names["Employee_ID"] = (
+            names["Employee_ID"].astype(str)
+        )
+
+        presence_df["employee_id"] = (
+            presence_df["employee_id"].astype(str)
+        )
+
+        presence_df = presence_df.merge(
+            names,
+            left_on="employee_id",
+            right_on="Employee_ID",
+            how="left"
+        )
+
+        presence_df["Employee"] = (
+            presence_df["Employee_Name"].fillna(
+                presence_df["employee_id"]
+            )
+        )
+
+    elif not presence_df.empty:
+
+        presence_df["Employee"] = (
+            presence_df["employee_id"].astype(str)
+        )
+
+    active_count = (
+        int((presence_df["status"] == "active").sum())
+        if not presence_df.empty and "status" in presence_df
+        else 0
+    )
+
+    idle_count = (
+        int((presence_df["status"] == "idle").sum())
+        if not presence_df.empty and "status" in presence_df
+        else 0
+    )
+
+    break_count = (
+        int((presence_df["status"] == "break").sum())
+        if not presence_df.empty and "status" in presence_df
+        else 0
+    )
+
+    unacknowledged = (
+        int(
+            (~alerts_df["acknowledged"].fillna(False).astype(bool)).sum()
+        )
+        if not alerts_df.empty and "acknowledged" in alerts_df
+        else 0
+    )
 
     m1, m2, m3, m4 = st.columns(4)
+
     m1.metric("Active", active_count)
     m2.metric("Idle", idle_count)
     m3.metric("On Break", break_count)
     m4.metric("Unacknowledged Alerts", unacknowledged)
 
     st.divider()
+
     st.subheader("Employee Presence")
+
     if presence_df.empty:
-        st.info("No desktop-agent heartbeat has been received yet.")
+
+        st.info(
+            "No desktop-agent heartbeat has been received yet."
+        )
+
     else:
-        display_cols = [c for c in ["Employee", "employee_id", "status", "idle_seconds", "current_task", "last_seen", "updated_at"] if c in presence_df.columns]
-        st.dataframe(presence_df[display_cols], use_container_width=True, hide_index=True)
+
+        display_cols = [
+            c for c in [
+                "Employee",
+                "employee_id",
+                "status",
+                "idle_seconds",
+                "current_task",
+                "last_seen",
+                "updated_at"
+            ]
+            if c in presence_df.columns
+        ]
+
+        st.dataframe(
+            presence_df[display_cols],
+            use_container_width=True,
+            hide_index=True
+        )
 
     st.subheader("Manager Alerts")
+
     if alerts_df.empty:
+
         st.success("No manager alerts recorded.")
+
     else:
-        pending_alerts = alerts_df[~alerts_df["acknowledged"].fillna(False).astype(bool)] if "acknowledged" in alerts_df.columns else alerts_df
-        st.dataframe(pending_alerts, use_container_width=True, hide_index=True)
-        if not pending_alerts.empty and "id" in pending_alerts.columns:
-            alert_id = st.selectbox("Select alert to acknowledge", pending_alerts["id"].tolist())
+
+        pending_alerts = (
+            alerts_df[
+                ~alerts_df["acknowledged"].fillna(False).astype(bool)
+            ]
+            if "acknowledged" in alerts_df.columns
+            else alerts_df
+        )
+
+        st.dataframe(
+            pending_alerts,
+            use_container_width=True,
+            hide_index=True
+        )
+
+        if (
+            not pending_alerts.empty
+            and "id" in pending_alerts.columns
+        ):
+
+            alert_id = st.selectbox(
+                "Select alert to acknowledge",
+                pending_alerts["id"].tolist()
+            )
+
             if st.button("Acknowledge selected alert"):
-                response = requests.post(function_url, params={"action": "hr-acknowledge"}, headers=headers, json={"alert_id": int(alert_id)}, timeout=20)
+
+                response = requests.post(
+                    function_url,
+                    params={"action": "hr-acknowledge"},
+                    headers=headers,
+                    json={"alert_id": int(alert_id)},
+                    timeout=20
+                )
+
                 if response.ok:
+
                     st.success("Alert acknowledged.")
                     st.rerun()
+
                 else:
-                    st.error(f"Could not acknowledge alert: {response.status_code} {response.text}")
+
+                    st.error(
+                        f"Could not acknowledge alert: "
+                        f"{response.status_code} {response.text}"
+                    )
 
     st.subheader("Application Category Usage")
-    st.caption("The desktop agent reports broad categories and durations only. It does not collect screenshots, keystrokes, browser URLs, window titles or page contents.")
+
+    st.caption(
+        "The desktop agent reports broad categories and durations only. "
+        "It does not collect screenshots, keystrokes, browser URLs, "
+        "window titles or page contents."
+    )
+
     if usage_df.empty:
-        st.info("No application-category usage has been uploaded yet.")
-    elif "app_category" in usage_df.columns and "duration_seconds" in usage_df.columns:
-        usage_summary = usage_df.groupby("app_category", as_index=False)["duration_seconds"].sum()
-        usage_summary["Minutes"] = usage_summary["duration_seconds"] / 60
-        fig = px.bar(usage_summary, x="app_category", y="Minutes", title="Reported time by application category")
-        st.plotly_chart(fig, use_container_width=True)
-        st.dataframe(usage_summary[["app_category", "Minutes"]], use_container_width=True, hide_index=True)
+
+        st.info(
+            "No application-category usage has been uploaded yet."
+        )
+
+    elif (
+        "app_category" in usage_df.columns
+        and "duration_seconds" in usage_df.columns
+    ):
+
+        usage_summary = usage_df.groupby(
+            "app_category",
+            as_index=False
+        )["duration_seconds"].sum()
+
+        usage_summary["Minutes"] = (
+            usage_summary["duration_seconds"] / 60
+        )
+
+        fig = px.bar(
+            usage_summary,
+            x="app_category",
+            y="Minutes",
+            title="Reported time by application category"
+        )
+
+        st.plotly_chart(
+            fig,
+            use_container_width=True
+        )
+
+        st.dataframe(
+            usage_summary[["app_category", "Minutes"]],
+            use_container_width=True,
+            hide_index=True
+        )
 
     st.subheader("Task Session History")
+
     if tasks_df.empty:
+
         st.info("No task sessions have been recorded yet.")
+
     else:
-        st.dataframe(tasks_df, use_container_width=True, hide_index=True)
 
-    st.caption("Presence and usage are based on employee-consented desktop-agent reports. Treat these signals as operational context, not as a standalone measure of employee performance.")
+        st.dataframe(
+            tasks_df,
+            use_container_width=True,
+            hide_index=True
+        )
 
+    st.caption(
+        "Presence and usage are based on employee-consented "
+        "desktop-agent reports. Treat these signals as operational "
+        "context, not as a standalone measure of employee performance."
+    )
 
 # ------------------------------------------------------------
-# 14. EMPLOYEE PORTAL
+# 14. HR CAMERA SETUP
+# ------------------------------------------------------------
+
+elif selected_page == "Camera Setup":
+
+    st.markdown(
+        "<div class='main-title'>Employee Camera Setup</div>",
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
+        "<div class='subtitle'>"
+        "Configure individual employee camera PINs securely."
+        "</div>",
+        unsafe_allow_html=True
+    )
+
+    def get_camera_secret(name, default=""):
+
+        try:
+
+            value = st.secrets.get(name, default)
+
+            if value:
+                return str(value)
+
+        except Exception:
+            pass
+
+        return os.getenv(name, default)
+
+    function_url = get_camera_secret(
+        "WORKPULSE_FUNCTION_URL"
+    ).strip().rstrip("/")
+
+    publishable_key = get_camera_secret(
+        "SUPABASE_PUBLISHABLE_KEY"
+    ).strip()
+
+    hr_token = get_camera_secret(
+        "HR_API_TOKEN"
+    ).strip()
+
+    if not function_url or not publishable_key or not hr_token:
+
+        st.error(
+            "Supabase connection is not configured. "
+            "Check your Streamlit Cloud secrets."
+        )
+
+        st.stop()
+
+    camera_headers = {
+        "apikey": publishable_key,
+        "Authorization": f"Bearer {hr_token}",
+        "Content-Type": "application/json"
+    }
+
+    st.subheader("Configure Employee Camera PIN")
+
+    if employees.empty:
+
+        st.warning("No employee records found.")
+
+    else:
+
+        employee_options = employees[
+            ["Employee_ID", "Employee_Name"]
+        ].copy()
+
+        employee_options["Employee_ID"] = (
+            employee_options["Employee_ID"].astype(str)
+        )
+
+        employee_options["Display"] = (
+            employee_options["Employee_ID"]
+            + " - "
+            + employee_options["Employee_Name"].astype(str)
+        )
+
+        selected_employee = st.selectbox(
+            "Select Employee",
+            employee_options["Display"].tolist(),
+            key="camera_employee_selection"
+        )
+
+        selected_record = employee_options[
+            employee_options["Display"] == selected_employee
+        ].iloc[0]
+
+        selected_employee_id = selected_record["Employee_ID"]
+
+        st.info(
+            f"Selected employee: {selected_employee_id}"
+        )
+
+        with st.form("camera_pin_setup_form"):
+
+            camera_pin = st.text_input(
+                "Create 8-digit Camera PIN",
+                type="password",
+                max_chars=8,
+                help="Use a unique PIN. Do not reuse your account password."
+            )
+
+            confirm_pin = st.text_input(
+                "Confirm Camera PIN",
+                type="password",
+                max_chars=8
+            )
+
+            submit_pin = st.form_submit_button(
+                "Save Employee Camera PIN",
+                use_container_width=True
+            )
+
+            if submit_pin:
+
+                if (
+                    len(camera_pin) != 8
+                    or not camera_pin.isdigit()
+                ):
+
+                    st.error(
+                        "PIN must contain exactly 8 digits."
+                    )
+
+                elif camera_pin != confirm_pin:
+
+                    st.error("PINs do not match.")
+
+                else:
+
+                    try:
+
+                        response = requests.post(
+                            function_url,
+                            params={
+                                "action": "hr-set-camera-pin"
+                            },
+                            headers=camera_headers,
+                            json={
+                                "employee_id": selected_employee_id,
+                                "pin": camera_pin
+                            },
+                            timeout=30
+                        )
+
+                        if response.ok:
+
+                            st.success(
+                                "Camera PIN configured successfully!"
+                            )
+
+                            st.caption(
+                                "The PIN is stored as a salted "
+                                "PBKDF2 hash in Supabase."
+                            )
+
+                        else:
+
+                            try:
+
+                                error_message = response.json().get(
+                                    "error",
+                                    response.text
+                                )
+
+                            except Exception:
+
+                                error_message = response.text
+
+                            st.error(
+                                f"PIN configuration failed: "
+                                f"{error_message}"
+                            )
+
+                    except requests.RequestException as exc:
+
+                        st.error(
+                            f"Supabase connection error: {exc}"
+                        )
+
+    st.divider()
+
+    st.subheader("Camera Session Overview")
+
+    if st.button("Refresh Camera Sessions"):
+
+        try:
+
+            response = requests.get(
+                function_url,
+                params={
+                    "action": "hr-camera-sessions"
+                },
+                headers=camera_headers,
+                timeout=20
+            )
+
+            if response.ok:
+
+                sessions = response.json().get(
+                    "sessions",
+                    []
+                )
+
+                if sessions:
+
+                    st.dataframe(
+                        pd.DataFrame(sessions),
+                        use_container_width=True,
+                        hide_index=True
+                    )
+
+                else:
+
+                    st.info(
+                        "No camera sessions recorded yet."
+                    )
+
+            else:
+
+                st.error(
+                    f"Could not retrieve sessions: {response.text}"
+                )
+
+        except requests.RequestException as exc:
+
+            st.error(
+                f"Camera session connection error: {exc}"
+            )
+
+    st.warning(
+        "Camera access must always be initiated by the employee "
+        "with explicit consent. HR cannot secretly activate a webcam."
+    )
+
+# ------------------------------------------------------------
+# 15. EMPLOYEE PORTAL
 # ------------------------------------------------------------
 
 elif selected_page == "My Employee Portal":
@@ -1255,6 +1779,7 @@ elif selected_page == "My Employee Portal":
     employee_id = st.session_state.employee_id
 
     if employees.empty:
+
         st.warning("Employee data not available.")
 
     else:
@@ -1264,6 +1789,7 @@ elif selected_page == "My Employee Portal":
         ]
 
         if profile.empty:
+
             st.error("Employee profile not found.")
 
         else:
@@ -1331,7 +1857,7 @@ elif selected_page == "My Employee Portal":
             )
 
 # ------------------------------------------------------------
-# 15. FOOTER
+# 16. FOOTER
 # ------------------------------------------------------------
 
 st.divider()
