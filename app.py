@@ -1,0 +1,1095 @@
+
+import streamlit as st
+import pandas as pd
+import numpy as np
+import joblib
+import plotly.express as px
+from pathlib import Path
+
+# ------------------------------------------------------------
+# 1. PAGE CONFIGURATION
+# ------------------------------------------------------------
+
+st.set_page_config(
+    page_title="WorkPulse AI | Employee Analytics",
+    page_icon="📊",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
+PROJECT_PATH = Path(__file__).parent
+DATA_PATH = PROJECT_PATH / "data"
+MODEL_PATH = PROJECT_PATH / "models"
+
+DATA_PATH.mkdir(exist_ok=True)
+
+LIVE_DATA = DATA_PATH / "live_employee_records.csv"
+SAMPLE_DATA = DATA_PATH / "employee_productivity_dataset.csv"
+
+# ------------------------------------------------------------
+# 2. CUSTOM PROFESSIONAL CSS
+# ------------------------------------------------------------
+
+st.markdown("""
+<style>
+    .stApp {
+        background-color: #F4F7FB;
+    }
+
+    [data-testid="stSidebar"] {
+        background-color: #14243A;
+    }
+
+    [data-testid="stSidebar"] * {
+        color: #FFFFFF !important;
+    }
+
+    .main-title {
+        font-size: 30px;
+        font-weight: 800;
+        color: #14243A;
+    }
+
+    .subtitle {
+        color: #718096;
+        font-size: 14px;
+    }
+
+    .metric-card {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid #E5EAF1;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .section-title {
+        color: #14243A;
+        font-size: 21px;
+        font-weight: 700;
+    }
+
+    div.stButton > button {
+        border-radius: 8px;
+        font-weight: 600;
+    }
+</style>
+""", unsafe_allow_html=True)
+
+# ------------------------------------------------------------
+# 3. LOAD AI MODEL ARTIFACTS
+# ------------------------------------------------------------
+
+@st.cache_resource
+def load_models():
+    artifact_file = MODEL_PATH / "trained_model_artifacts.pkl"
+
+    if not artifact_file.exists():
+        raise FileNotFoundError(
+            "Trained AI model file not found."
+        )
+
+    return joblib.load(artifact_file)
+
+try:
+    models = load_models()
+
+    performance_model = models["performance_model"]
+    workload_model = models["workload_model"]
+
+    performance_preprocessor = models[
+        "performance_preprocessor"
+    ]
+
+    workload_preprocessor = models[
+        "workload_preprocessor"
+    ]
+
+    cluster_mapping = models["cluster_mapping"]
+    feature_columns = models["feature_columns"]
+
+except Exception as e:
+    st.error(f"AI Model Loading Error: {e}")
+    st.stop()
+
+# ------------------------------------------------------------
+# 4. LOAD EMPLOYEE DATA
+# ------------------------------------------------------------
+
+@st.cache_data
+def load_employee_data():
+    if SAMPLE_DATA.exists():
+        df = pd.read_csv(SAMPLE_DATA)
+    else:
+        df = pd.DataFrame()
+
+    if LIVE_DATA.exists():
+        live_df = pd.read_csv(LIVE_DATA)
+
+        if not live_df.empty:
+            df = pd.concat(
+                [df, live_df],
+                ignore_index=True
+            )
+
+    if not df.empty and "Employee_ID" in df.columns:
+        df = df.drop_duplicates(
+            subset=["Employee_ID"],
+            keep="last"
+        )
+
+    return df
+
+def save_employee(record):
+    new_record = pd.DataFrame([record])
+
+    if LIVE_DATA.exists():
+        old_records = pd.read_csv(LIVE_DATA)
+
+        old_records = old_records[
+            old_records["Employee_ID"] != record["Employee_ID"]
+        ]
+
+        new_record = pd.concat(
+            [old_records, new_record],
+            ignore_index=True
+        )
+
+    new_record.to_csv(LIVE_DATA, index=False)
+
+    load_employee_data.clear()
+
+def get_employees():
+    return load_employee_data()
+
+# ------------------------------------------------------------
+# 5. AI PREDICTION FUNCTION
+# ------------------------------------------------------------
+
+def predict_employee(record):
+
+    experience = float(record["Experience_Years"])
+
+    if experience < 1:
+        level = "Fresher"
+    elif experience <= 3:
+        level = "Junior"
+    elif experience <= 7:
+        level = "Mid-Level"
+    else:
+        level = "Senior"
+
+    tasks_assigned = max(
+        int(record["Tasks_Assigned"]), 1
+    )
+
+    tasks_completed = int(
+        record["Tasks_Completed"]
+    )
+
+    tasks_pending = tasks_assigned - tasks_completed
+
+    completion = (
+        tasks_completed / tasks_assigned
+    ) * 100
+
+    working_hours = float(
+        record["Working_Hours"]
+    )
+
+    overtime = float(
+        record["Overtime_Hours"]
+    )
+
+    input_data = {
+        "Department": record["Department"],
+        "Job_Role": record["Job_Role"],
+        "Experience_Type": record["Experience_Type"],
+        "Experience_Years": experience,
+        "Evaluation_Days": int(record["Evaluation_Days"]),
+        "Tasks_Assigned": tasks_assigned,
+        "Tasks_Completed": tasks_completed,
+        "Tasks_Pending": tasks_pending,
+        "Completion_Percentage": completion,
+        "Attendance": float(record["Attendance"]),
+        "Working_Hours": working_hours,
+        "Task_Accuracy": float(record["Task_Accuracy"]),
+        "Deadline_Success": float(record["Deadline_Success"]),
+        "Overtime_Hours": overtime,
+        "Task_Complexity": float(record["Task_Complexity"]),
+        "Pending_Task_Rate": (
+            tasks_pending / tasks_assigned
+        ) * 100,
+        "Working_Hours_Deviation": abs(
+            working_hours - 8
+        ),
+        "Overtime_Ratio": overtime / max(
+            working_hours, 1
+        ),
+        "Experience_Level": level
+    }
+
+    input_df = pd.DataFrame(
+        [input_data],
+        columns=feature_columns
+    )
+
+    # Performance prediction
+    performance_input = (
+        performance_preprocessor.transform(input_df)
+    )
+
+    performance_prediction = (
+        performance_model.predict(performance_input)[0]
+    )
+
+    # Workload prediction
+    workload_input = (
+        workload_preprocessor.transform(input_df)
+    )
+
+    cluster = int(
+        workload_model.predict(workload_input)[0]
+    )
+
+    workload_prediction = cluster_mapping[cluster]
+
+    # Descriptive scores based on project formulas
+    productivity_score = (
+        completion * 0.35
+        + float(record["Task_Accuracy"]) * 0.25
+        + float(record["Attendance"]) * 0.15
+        + float(record["Deadline_Success"]) * 0.25
+    )
+
+    workload_score = (
+        (tasks_assigned / 50) * 25
+        + (working_hours / 12) * 20
+        + (overtime / 4) * 20
+        + (tasks_pending / tasks_assigned) * 20
+        + (float(record["Task_Complexity"]) / 10) * 15
+    )
+
+    return {
+        **input_data,
+        "Productivity_Score": round(
+            float(np.clip(productivity_score, 0, 100)), 2
+        ),
+        "Workload_Score": round(
+            float(np.clip(workload_score, 0, 100)), 2
+        ),
+        "Performance_Category": str(performance_prediction),
+        "Workload_Category": str(workload_prediction),
+        "Predicted_Workload_Cluster": cluster
+    }
+
+# ------------------------------------------------------------
+# 6. LOGIN SYSTEM
+# ------------------------------------------------------------
+
+if "logged_in" not in st.session_state:
+    st.session_state.logged_in = False
+
+if "role" not in st.session_state:
+    st.session_state.role = None
+
+if "employee_id" not in st.session_state:
+    st.session_state.employee_id = None
+
+if not st.session_state.logged_in:
+
+    st.markdown(
+        "<h1 style='text-align:center;color:#14243A;'>"
+        "WorkPulse AI</h1>",
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
+        "<p style='text-align:center;color:#718096;'>"
+        "Employee Productivity & Workload Intelligence"
+        "</p>",
+        unsafe_allow_html=True
+    )
+
+    st.divider()
+
+    left, center, right = st.columns([1, 1.2, 1])
+
+    with center:
+
+        st.subheader("Welcome Back")
+        st.write("Login to access your workspace.")
+
+        role = st.selectbox(
+            "Select Login Role",
+            ["HR / Admin", "Employee"]
+        )
+
+        if role == "HR / Admin":
+
+            username = st.text_input("Username")
+            password = st.text_input(
+                "Password",
+                type="password"
+            )
+
+            if st.button("Login as HR", use_container_width=True):
+
+                if username == "admin" and password == "admin123":
+
+                    st.session_state.logged_in = True
+                    st.session_state.role = "HR"
+                    st.rerun()
+
+                else:
+                    st.error("Invalid HR login credentials.")
+
+        else:
+
+            employee_id = st.text_input("Employee ID")
+            password = st.text_input(
+                "Password",
+                type="password"
+            )
+
+            if st.button(
+                "Login as Employee",
+                use_container_width=True
+            ):
+
+                if password == "employee123":
+
+                    employees = get_employees()
+
+                    if (
+                        not employees.empty
+                        and employee_id in employees["Employee_ID"].astype(str).values
+                    ):
+
+                        st.session_state.logged_in = True
+                        st.session_state.role = "Employee"
+                        st.session_state.employee_id = employee_id
+                        st.rerun()
+
+                    else:
+                        st.error("Employee ID not found.")
+
+                else:
+                    st.error("Invalid employee credentials.")
+
+        st.info(
+            "Demo HR: admin / admin123\n\n"
+            "Demo Employee: EMP0001 / employee123"
+        )
+
+    st.stop()
+
+# ------------------------------------------------------------
+# 7. SIDEBAR NAVIGATION
+# ------------------------------------------------------------
+
+st.sidebar.title("WorkPulse AI")
+st.sidebar.caption("EMPLOYEE INTELLIGENCE PLATFORM")
+st.sidebar.divider()
+
+if st.session_state.role == "HR":
+
+    pages = [
+        "HR Dashboard",
+        "Add Employee",
+        "Employee Directory",
+        "AI Analysis",
+        "Evaluation Reports"
+    ]
+
+else:
+
+    pages = [
+        "My Employee Portal"
+    ]
+
+selected_page = st.sidebar.radio(
+    "NAVIGATION",
+    pages
+)
+
+st.sidebar.divider()
+
+st.sidebar.write(
+    f"Logged in as: {st.session_state.role}"
+)
+
+if st.sidebar.button("Logout", use_container_width=True):
+
+    st.session_state.logged_in = False
+    st.session_state.role = None
+    st.session_state.employee_id = None
+    st.rerun()
+
+employees = get_employees()
+
+# ------------------------------------------------------------
+# 8. HR DASHBOARD
+# ------------------------------------------------------------
+
+if selected_page == "HR Dashboard":
+
+    st.markdown(
+        "<div class='main-title'>HR Analytics Dashboard</div>",
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
+        "<div class='subtitle'>"
+        "Monitor employee productivity, workload and performance."
+        "</div>",
+        unsafe_allow_html=True
+    )
+
+    st.write("")
+
+    if employees.empty:
+        st.warning("No employee records available.")
+        st.stop()
+
+    total = len(employees)
+
+    avg_productivity = employees[
+        "Productivity_Score"
+    ].mean()
+
+    avg_workload = employees[
+        "Workload_Score"
+    ].mean()
+
+    overloaded = (
+        employees["Workload_Category"] == "Overloaded"
+    ).sum()
+
+    c1, c2, c3, c4 = st.columns(4)
+
+    c1.metric("Total Employees", f"{total:,}")
+
+    c2.metric(
+        "Avg Productivity",
+        f"{avg_productivity:.1f}/100"
+    )
+
+    c3.metric(
+        "Avg Workload",
+        f"{avg_workload:.1f}/100"
+    )
+
+    c4.metric(
+        "Overloaded Employees",
+        int(overloaded)
+    )
+
+    st.divider()
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+
+        st.subheader("Performance Distribution")
+
+        fig = px.pie(
+            employees,
+            names="Performance_Category",
+            hole=0.55,
+            title="Employee Performance"
+        )
+
+        st.plotly_chart(fig, use_container_width=True)
+
+    with col2:
+
+        st.subheader("Workload Distribution")
+
+        fig = px.bar(
+            employees["Workload_Category"].value_counts().reset_index(),
+            x="Workload_Category",
+            y="count",
+            color="Workload_Category",
+            title="Workload Categories"
+        )
+
+        st.plotly_chart(fig, use_container_width=True)
+
+    st.subheader("Department Productivity")
+
+    department_data = (
+        employees.groupby("Department")[
+            "Productivity_Score"
+        ].mean().reset_index()
+    )
+
+    fig = px.bar(
+        department_data,
+        x="Department",
+        y="Productivity_Score",
+        color="Productivity_Score",
+        title="Average Productivity by Department"
+    )
+
+    st.plotly_chart(fig, use_container_width=True)
+
+    st.subheader("Recent Employee Records")
+
+    st.dataframe(
+        employees.tail(10),
+        use_container_width=True,
+        hide_index=True
+    )
+
+# ------------------------------------------------------------
+# 9. ADD EMPLOYEE
+# ------------------------------------------------------------
+
+elif selected_page == "Add Employee":
+
+    st.markdown(
+        "<div class='main-title'>Employee Registration</div>",
+        unsafe_allow_html=True
+    )
+
+    st.write("Register an employee and evaluate their work profile.")
+
+    departments = [
+        "IT", "HR", "Sales", "Finance", "Marketing"
+    ]
+
+    role_options = {
+        "IT": [
+            "Python Developer", "Web Developer",
+            "Software Tester", "Data Analyst"
+        ],
+        "HR": [
+            "HR Executive", "Recruiter", "HR Analyst"
+        ],
+        "Sales": [
+            "Sales Executive", "Business Analyst",
+            "Sales Associate"
+        ],
+        "Finance": [
+            "Accountant", "Financial Analyst",
+            "Finance Executive"
+        ],
+        "Marketing": [
+            "Digital Marketer", "SEO Analyst",
+            "Marketing Executive"
+        ]
+    }
+
+    with st.form("employee_registration"):
+
+        st.subheader("Personal Information")
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+
+            employee_id = st.text_input("Employee ID")
+            employee_name = st.text_input("Employee Name")
+
+            department = st.selectbox(
+                "Department",
+                departments
+            )
+
+            job_role = st.selectbox(
+                "Job Role",
+                role_options[department]
+            )
+
+        with col2:
+
+            experience_type = st.selectbox(
+                "Experience Type",
+                ["Fresher", "Experienced"]
+            )
+
+            if experience_type == "Fresher":
+                experience_years = st.number_input(
+                    "Experience Years",
+                    min_value=0.0,
+                    max_value=0.9,
+                    value=0.0,
+                    step=0.1
+                )
+            else:
+                experience_years = st.number_input(
+                    "Experience Years",
+                    min_value=1.0,
+                    max_value=40.0,
+                    value=2.0,
+                    step=0.5
+                )
+
+            evaluation_days = st.selectbox(
+                "Evaluation Period",
+                [30, 60, 90]
+            )
+
+        st.divider()
+
+        st.subheader("Employee Work Information")
+
+        col1, col2, col3 = st.columns(3)
+
+        with col1:
+            tasks_assigned = st.number_input(
+                "Tasks Assigned",
+                min_value=1,
+                max_value=200,
+                value=30
+            )
+
+            tasks_completed = st.number_input(
+                "Tasks Completed",
+                min_value=0,
+                max_value=200,
+                value=25
+            )
+
+        with col2:
+            attendance = st.slider(
+                "Attendance %",
+                0.0, 100.0, 95.0
+            )
+
+            working_hours = st.number_input(
+                "Daily Working Hours",
+                0.0, 24.0, 8.0
+            )
+
+        with col3:
+            task_accuracy = st.slider(
+                "Task Accuracy %",
+                0.0, 100.0, 90.0
+            )
+
+            deadline_success = st.slider(
+                "Deadline Success %",
+                0.0, 100.0, 85.0
+            )
+
+        overtime_hours = st.number_input(
+            "Daily Overtime Hours",
+            0.0, 12.0, 1.0
+        )
+
+        task_complexity = st.slider(
+            "Average Task Complexity",
+            1.0, 10.0, 5.0
+        )
+
+        submit = st.form_submit_button(
+            "Register & Run AI Analysis",
+            use_container_width=True
+        )
+
+        if submit:
+
+            if not employee_id.strip() or not employee_name.strip():
+                st.error("Employee ID and Name are required.")
+
+            elif tasks_completed > tasks_assigned:
+                st.error(
+                    "Completed tasks cannot exceed assigned tasks."
+                )
+
+            elif (
+                employee_id in employees["Employee_ID"].astype(str).values
+                if not employees.empty else False
+            ):
+                st.error("This Employee ID already exists.")
+
+            else:
+
+                record = {
+                    "Employee_ID": employee_id.strip(),
+                    "Employee_Name": employee_name.strip(),
+                    "Department": department,
+                    "Job_Role": job_role,
+                    "Experience_Type": experience_type,
+                    "Experience_Years": experience_years,
+                    "Evaluation_Days": evaluation_days,
+                    "Tasks_Assigned": tasks_assigned,
+                    "Tasks_Completed": tasks_completed,
+                    "Attendance": attendance,
+                    "Working_Hours": working_hours,
+                    "Task_Accuracy": task_accuracy,
+                    "Deadline_Success": deadline_success,
+                    "Overtime_Hours": overtime_hours,
+                    "Task_Complexity": task_complexity
+                }
+
+                try:
+
+                    result = predict_employee(record)
+
+                    result["Employee_ID"] = employee_id.strip()
+                    result["Employee_Name"] = employee_name.strip()
+
+                    result["Evaluation_Status"] = (
+                        "Pending HR Review"
+                    )
+
+                    save_employee(result)
+
+                    st.success(
+                        "Employee registered and AI analysis completed!"
+                    )
+
+                    st.session_state["last_result"] = result
+
+                except Exception as e:
+
+                    st.error(f"AI Analysis Error: {e}")
+
+    if "last_result" in st.session_state:
+
+        result = st.session_state["last_result"]
+
+        st.divider()
+        st.subheader("AI Evaluation Result")
+
+        c1, c2, c3 = st.columns(3)
+
+        c1.metric(
+            "Productivity Score",
+            f"{result['Productivity_Score']}/100"
+        )
+
+        c2.metric(
+            "AI Performance",
+            result["Performance_Category"]
+        )
+
+        c3.metric(
+            "AI Workload",
+            result["Workload_Category"]
+        )
+
+        st.info(
+            "AI results are decision-support indicators. "
+            "HR must review the employee's context before "
+            "making employment decisions."
+        )
+
+# ------------------------------------------------------------
+# 10. EMPLOYEE DIRECTORY
+# ------------------------------------------------------------
+
+elif selected_page == "Employee Directory":
+
+    st.markdown(
+        "<div class='main-title'>Employee Directory</div>",
+        unsafe_allow_html=True
+    )
+
+    if employees.empty:
+        st.warning("No employee records available.")
+
+    else:
+
+        search = st.text_input(
+            "Search Employee by ID or Name"
+        )
+
+        filtered = employees.copy()
+
+        if search:
+            filtered = filtered[
+                filtered["Employee_ID"].astype(str).str.contains(
+                    search, case=False
+                )
+                |
+                filtered["Employee_Name"].astype(str).str.contains(
+                    search, case=False
+                )
+            ]
+
+        st.write(f"Showing {len(filtered)} employees")
+
+        st.dataframe(
+            filtered,
+            use_container_width=True,
+            hide_index=True
+        )
+
+        if not filtered.empty:
+
+            selected_id = st.selectbox(
+                "View Employee Profile",
+                filtered["Employee_ID"].astype(str).tolist()
+            )
+
+            profile = filtered[
+                filtered["Employee_ID"].astype(str) == selected_id
+            ].iloc[0]
+
+            st.subheader("Employee Profile")
+
+            st.write("Name:", profile["Employee_Name"])
+            st.write("Department:", profile["Department"])
+            st.write("Job Role:", profile["Job_Role"])
+            st.write("Experience:", profile["Experience_Type"])
+
+            st.metric(
+                "Productivity",
+                f"{profile['Productivity_Score']:.1f}/100"
+            )
+
+            st.metric(
+                "Workload",
+                f"{profile['Workload_Category']}"
+            )
+
+# ------------------------------------------------------------
+# 11. AI ANALYSIS
+# ------------------------------------------------------------
+
+elif selected_page == "AI Analysis":
+
+    st.markdown(
+        "<div class='main-title'>AI Employee Analysis</div>",
+        unsafe_allow_html=True
+    )
+
+    st.write(
+        "Explore AI predictions and workload patterns."
+    )
+
+    if employees.empty:
+        st.warning("No employee records available.")
+
+    else:
+
+        selected_id = st.selectbox(
+            "Select Employee",
+            employees["Employee_ID"].astype(str).tolist()
+        )
+
+        selected = employees[
+            employees["Employee_ID"].astype(str) == selected_id
+        ].iloc[0]
+
+        c1, c2, c3 = st.columns(3)
+
+        c1.metric(
+            "Productivity",
+            f"{selected['Productivity_Score']:.1f}/100"
+        )
+
+        c2.metric(
+            "Performance",
+            selected["Performance_Category"]
+        )
+
+        c3.metric(
+            "Workload",
+            selected["Workload_Category"]
+        )
+
+        st.subheader("Employee Work Profile")
+
+        metrics = pd.DataFrame({
+            "Metric": [
+                "Attendance",
+                "Task Accuracy",
+                "Deadline Success",
+                "Completion Percentage"
+            ],
+            "Score": [
+                selected["Attendance"],
+                selected["Task_Accuracy"],
+                selected["Deadline_Success"],
+                selected["Completion_Percentage"]
+            ]
+        })
+
+        fig = px.bar(
+            metrics,
+            x="Metric",
+            y="Score",
+            color="Metric",
+            range_y=[0, 100],
+            title="Employee Performance Indicators"
+        )
+
+        st.plotly_chart(fig, use_container_width=True)
+
+        st.info(
+            "These are model predictions based on the "
+            "available employee data, not a definitive "
+            "measure of an employee's ability."
+        )
+
+# ------------------------------------------------------------
+# 12. EVALUATION REPORTS
+# ------------------------------------------------------------
+
+elif selected_page == "Evaluation Reports":
+
+    st.markdown(
+        "<div class='main-title'>Evaluation Reports</div>",
+        unsafe_allow_html=True
+    )
+
+    if employees.empty:
+        st.warning("No employee data available.")
+
+    else:
+
+        evaluation = employees.copy()
+
+        if "Experience_Type" in evaluation.columns:
+
+            freshers = evaluation[
+                evaluation["Experience_Type"] == "Fresher"
+            ]
+
+            st.metric(
+                "Fresher Employees",
+                len(freshers)
+            )
+
+            if not freshers.empty:
+
+                st.subheader("Fresher Evaluation Summary")
+
+                st.dataframe(
+                    freshers[
+                        [
+                            "Employee_ID",
+                            "Employee_Name",
+                            "Evaluation_Days",
+                            "Productivity_Score",
+                            "Performance_Category",
+                            "Workload_Category",
+                            "Evaluation_Status"
+                        ]
+                    ],
+                    use_container_width=True,
+                    hide_index=True
+                )
+
+        st.subheader("Employee Report")
+
+        csv_data = evaluation.to_csv(
+            index=False
+        ).encode("utf-8")
+
+        st.download_button(
+            "Download Employee Report CSV",
+            data=csv_data,
+            file_name="employee_evaluation_report.csv",
+            mime="text/csv"
+        )
+
+# ------------------------------------------------------------
+# 13. EMPLOYEE SELF SERVICE PORTAL
+# ------------------------------------------------------------
+
+elif selected_page == "My Employee Portal":
+
+    st.markdown(
+        "<div class='main-title'>My Employee Portal</div>",
+        unsafe_allow_html=True
+    )
+
+    employee_id = st.session_state.employee_id
+
+    if employees.empty:
+        st.warning("Employee data not available.")
+
+    else:
+
+        profile = employees[
+            employees["Employee_ID"].astype(str) == employee_id
+        ]
+
+        if profile.empty:
+            st.error("Employee profile not found.")
+
+        else:
+
+            profile = profile.iloc[0]
+
+            st.subheader(
+                f"Welcome, {profile['Employee_Name']}!"
+            )
+
+            c1, c2, c3 = st.columns(3)
+
+            c1.metric(
+                "My Productivity",
+                f"{profile['Productivity_Score']:.1f}/100"
+            )
+
+            c2.metric(
+                "Performance",
+                profile["Performance_Category"]
+            )
+
+            c3.metric(
+                "Workload",
+                profile["Workload_Category"]
+            )
+
+            st.divider()
+
+            st.subheader("My Work Summary")
+
+            st.write("Employee ID:", employee_id)
+            st.write("Department:", profile["Department"])
+            st.write("Job Role:", profile["Job_Role"])
+            st.write("Experience:", profile["Experience_Type"])
+
+            st.write(
+                "Tasks Assigned:",
+                profile["Tasks_Assigned"]
+            )
+
+            st.write(
+                "Tasks Completed:",
+                profile["Tasks_Completed"]
+            )
+
+            st.write(
+                "Tasks Pending:",
+                profile["Tasks_Pending"]
+            )
+
+            st.write(
+                "Attendance:",
+                f"{profile['Attendance']}%"
+            )
+
+            st.write(
+                "Evaluation Period:",
+                f"{profile['Evaluation_Days']} days"
+            )
+
+            st.info(
+                "Your AI report is intended to support "
+                "development and workload discussions."
+            )
+
+# ------------------------------------------------------------
+# 14. FOOTER
+# ------------------------------------------------------------
+
+st.divider()
+
+st.caption(
+    "WorkPulse AI | AI Based Employee Productivity "
+    "and Workload Monitoring System | Final Year Project"
+)
+
+st.caption(
+    "AI predictions are advisory only. "
+    "Employment decisions require human review."
+)

@@ -1,0 +1,1001 @@
+Employee_ID,Employee_Name,Department,Job_Role,Experience_Type,Experience_Years,Evaluation_Days,Tasks_Assigned,Tasks_Completed,Tasks_Pending,Completion_Percentage,Attendance,Working_Hours,Task_Accuracy,Deadline_Success,Overtime_Hours,Task_Complexity,Productivity_Score,Workload_Score,Performance_Category,Workload_Category,Evaluation_Status
+EMP0001,Sneha Kumar,Sales,Sales Executive,Fresher,0.3,30,38,21,17,55.26,92.29,6.68,64.0,72.96,1.17,2.29,67.43,48.37,Medium,Moderate,Needs Improvement
+EMP0002,Manoj Sharma,Marketing,SEO Analyst,Fresher,0.6,30,11,9,2,81.82,97.85,10.36,60.03,99.61,2.16,6.5,83.22,46.95,High,Moderate,Positive Review
+EMP0003,Ravi Verma,Marketing,Marketing Executive,Fresher,0.0,30,34,21,13,61.76,86.41,7.53,74.65,72.8,2.75,2.8,71.44,55.15,Medium,Moderate,Needs Improvement
+EMP0004,Manoj Singh,HR,Recruiter,Experienced,6.7,60,12,11,1,91.67,88.81,7.18,78.02,50.66,3.3,6.07,77.57,45.24,Medium,Moderate,Positive Review
+EMP0005,Ananya Singh,Sales,Business Analyst,Fresher,0.3,60,35,18,17,51.43,88.95,6.88,79.81,51.72,3.18,3.33,64.22,59.58,Medium,Moderate,Needs Improvement
+EMP0006,Sneha Sharma,Finance,Accountant,Fresher,0.6,60,11,8,3,72.73,72.28,7.82,82.71,51.57,2.95,5.05,69.87,46.31,Medium,Moderate,Needs Improvement
+EMP0007,Teja Rao,IT,Data Analyst,Experienced,5.3,90,45,35,10,77.78,97.27,7.87,75.55,63.57,2.9,4.21,76.59,60.88,Medium,Moderate,Positive Review
+EMP0008,Priya Gupta,Sales,Sales Associate,Experienced,4.1,90,50,31,19,62.0,70.78,7.67,60.63,71.17,1.38,3.64,65.27,57.74,Medium,Moderate,Needs Improvement
+EMP0009,Sravani Verma,IT,Python Developer,Experienced,1.2,90,26,22,4,84.62,92.66,8.77,86.04,95.75,2.98,5.05,88.96,53.17,High,Moderate,Positive Review
+EMP0010,Priya Verma,IT,Data Analyst,Fresher,0.1,60,32,26,6,81.25,88.31,8.19,83.65,63.74,1.96,4.45,78.53,49.88,Medium,Moderate,Positive Review
+EMP0011,Ananya Patel,Sales,Sales Executive,Experienced,11.7,60,12,10,2,83.33,84.64,7.96,80.91,71.38,0.09,1.97,79.94,26.0,Medium,Underloaded,Positive Review
+EMP0012,Teja Reddy,Marketing,Marketing Executive,Fresher,0.0,60,48,34,14,70.83,84.71,9.72,87.82,56.97,2.12,5.86,73.7,65.42,Medium,Moderate,Needs Improvement
+EMP0013,Meghana Rao,Marketing,Digital Marketer,Experienced,3.2,60,22,11,11,50.0,75.14,8.55,94.86,90.18,0.65,9.03,75.03,52.05,Medium,Moderate,Positive Review
+EMP0014,Pooja Kumar,Sales,Business Analyst,Fresher,0.5,30,37,24,13,64.86,96.74,9.27,70.89,82.38,0.0,4.17,75.53,47.23,Medium,Moderate,Positive Review
+EMP0015,Sravani Patel,HR,HR Analyst,Experienced,4.4,90,15,11,4,73.33,79.61,7.56,73.5,97.15,1.13,5.67,80.27,39.59,High,Underloaded,Positive Review
+EMP0016,Kiran Rao,HR,HR Executive,Experienced,8.7,90,21,12,9,57.14,82.4,7.68,72.04,64.24,0.13,6.49,66.43,42.26,Medium,Moderate,Needs Improvement
+EMP0017,Sravani Singh,Marketing,SEO Analyst,Fresher,0.5,30,32,19,13,59.38,96.79,7.37,79.58,99.28,0.85,7.05,80.01,51.23,High,Moderate,Positive Review
+EMP0018,Keerthi Naidu,IT,Python Developer,Experienced,9.4,60,26,22,4,84.62,77.87,7.54,85.29,81.68,1.88,1.81,83.04,40.76,High,Moderate,Positive Review
+EMP0019,Ananya Singh,Marketing,Digital Marketer,Fresher,0.8,60,15,12,3,80.0,95.04,6.79,88.45,90.48,1.22,1.87,86.99,31.72,High,Underloaded,Positive Review
+EMP0020,Keerthi Rao,Marketing,Digital Marketer,Experienced,11.3,60,49,32,17,65.31,97.79,7.25,65.5,67.05,0.4,9.32,70.66,59.5,Medium,Moderate,Needs Improvement
+EMP0021,Manoj Rao,Sales,Sales Executive,Fresher,0.8,30,44,25,19,56.82,71.12,8.01,70.43,99.81,3.38,6.02,73.11,69.92,Medium,Moderate,Needs Improvement
+EMP0022,Harsha Kumar,Sales,Sales Associate,Experienced,10.7,60,18,11,7,61.11,89.51,8.42,93.87,92.82,1.42,8.99,81.49,51.4,High,Moderate,Positive Review
+EMP0023,Divya Gupta,Marketing,Digital Marketer,Fresher,0.8,30,17,15,2,88.24,88.41,5.97,97.61,98.68,0.99,3.75,93.22,31.38,High,Underloaded,Positive Review
+EMP0024,Manoj Gupta,IT,Software Tester,Experienced,6.3,60,44,36,8,81.82,72.85,9.29,88.49,61.86,1.14,7.72,77.15,58.4,Medium,Moderate,Positive Review
+EMP0025,Sai Rao,HR,HR Executive,Fresher,0.6,30,16,14,2,87.5,75.78,8.7,85.45,62.52,2.06,9.81,78.98,50.02,Medium,Moderate,Positive Review
+EMP0026,Priya Naidu,IT,Web Developer,Fresher,0.4,60,17,14,3,82.35,92.82,11.37,80.11,78.85,1.72,2.76,82.49,43.72,High,Moderate,Positive Review
+EMP0027,Manoj Reddy,Sales,Sales Associate,Experienced,8.9,90,28,21,7,75.0,91.9,6.04,95.34,87.39,3.34,3.98,85.72,51.74,High,Moderate,Positive Review
+EMP0028,Ravi Gupta,HR,HR Analyst,Fresher,0.5,60,40,39,1,97.5,94.86,7.73,71.78,69.25,2.98,3.85,83.61,54.06,High,Moderate,Positive Review
+EMP0029,Harsha Gupta,Finance,Accountant,Fresher,0.2,30,34,23,11,67.65,94.55,8.7,74.35,62.71,1.03,3.9,72.12,48.97,Medium,Moderate,Needs Improvement
+EMP0030,Tarun Kumar,Marketing,Marketing Executive,Fresher,0.8,30,18,15,3,83.33,77.58,6.81,71.74,90.47,2.84,8.8,81.36,51.08,High,Moderate,Positive Review
+EMP0031,Rahul Sharma,IT,Web Developer,Fresher,0.8,30,16,12,4,75.0,92.94,9.46,91.83,94.5,1.18,4.38,86.77,41.24,High,Moderate,Positive Review
+EMP0032,Tarun Sharma,Marketing,Digital Marketer,Fresher,0.1,60,32,26,6,81.25,76.49,9.09,66.2,99.09,2.94,8.74,81.23,62.71,High,Moderate,Positive Review
+EMP0033,Ravi Gupta,HR,HR Analyst,Experienced,3.8,90,15,9,6,60.0,83.8,9.06,70.86,98.26,1.6,8.58,75.85,51.47,Medium,Moderate,Positive Review
+EMP0034,Pooja Naidu,Finance,Accountant,Fresher,0.2,60,39,29,10,74.36,87.31,7.44,89.04,98.79,1.81,3.91,86.08,51.94,High,Moderate,Positive Review
+EMP0035,Sai Singh,Finance,Financial Analyst,Experienced,9.7,60,28,19,9,67.86,67.75,8.56,76.36,58.66,0.55,3.25,67.67,42.32,Medium,Moderate,Needs Improvement
+EMP0036,Sneha Kumar,Finance,Finance Executive,Fresher,0.5,30,34,28,6,82.35,74.8,8.95,98.19,86.89,1.94,6.51,86.31,54.91,High,Moderate,Positive Review
+EMP0037,Pooja Verma,HR,HR Analyst,Fresher,0.4,60,21,16,5,76.19,70.55,7.63,63.67,54.71,1.09,9.82,66.84,48.16,Medium,Moderate,Needs Improvement
+EMP0038,Ananya Rao,Finance,Accountant,Experienced,2.9,60,25,13,12,52.0,82.21,7.1,78.94,58.66,1.52,4.59,64.93,48.42,Medium,Moderate,Needs Improvement
+EMP0039,Harsha Gupta,IT,Python Developer,Experienced,7.8,60,14,13,1,92.86,74.13,11.51,87.36,80.79,3.3,9.5,85.66,58.36,High,Moderate,Positive Review
+EMP0040,Priya Verma,HR,Recruiter,Experienced,10.5,60,41,40,1,97.56,85.14,8.09,75.53,82.16,1.6,5.91,86.34,51.34,High,Moderate,Positive Review
+EMP0041,Meghana Kumar,HR,Recruiter,Fresher,0.8,60,12,11,1,91.67,87.8,7.26,68.58,68.86,0.14,6.56,79.61,30.31,Medium,Underloaded,Positive Review
+EMP0042,Vikram Naidu,Sales,Business Analyst,Experienced,4.7,90,35,22,13,62.86,94.57,7.05,60.93,90.72,0.99,2.06,74.1,44.72,Medium,Moderate,Needs Improvement
+EMP0043,Kiran Verma,Sales,Sales Executive,Experienced,8.7,60,20,19,1,95.0,90.73,7.31,67.1,87.53,2.82,9.91,85.52,52.15,High,Moderate,Positive Review
+EMP0044,Tarun Kumar,IT,Data Analyst,Experienced,5.5,60,27,16,11,59.26,85.32,8.96,94.68,78.09,0.84,7.12,76.73,51.46,Medium,Moderate,Positive Review
+EMP0045,Arjun Gupta,IT,Web Developer,Fresher,0.7,30,44,22,22,50.0,96.59,9.44,72.8,94.78,1.36,1.1,73.88,56.18,Medium,Moderate,Needs Improvement
+EMP0046,Pooja Singh,IT,Web Developer,Experienced,11.0,60,21,14,7,66.67,98.49,8.02,87.07,74.13,1.73,1.75,78.41,41.81,Medium,Moderate,Positive Review
+EMP0047,Teja Sharma,Finance,Finance Executive,Experienced,2.0,90,21,13,8,61.9,88.54,8.85,91.58,54.56,1.73,1.52,71.48,43.8,Medium,Moderate,Needs Improvement
+EMP0048,Vikram Verma,Sales,Sales Executive,Fresher,0.5,30,14,12,2,85.71,84.11,8.73,88.23,98.43,2.41,8.53,89.28,49.25,High,Moderate,Positive Review
+EMP0049,Divya Naidu,Sales,Sales Executive,Fresher,0.8,30,47,23,24,48.94,89.53,7.48,63.39,99.33,1.31,4.34,71.24,59.24,Medium,Moderate,Needs Improvement
+EMP0050,Priya Gupta,HR,HR Analyst,Fresher,0.7,60,16,16,0,100.0,91.37,8.26,75.05,54.18,2.72,6.03,81.01,44.41,High,Moderate,Positive Review
+EMP0051,Priya Verma,Sales,Business Analyst,Fresher,0.4,60,35,22,13,62.86,80.21,7.37,82.86,87.05,2.69,8.41,76.51,63.28,Medium,Moderate,Positive Review
+EMP0052,Teja Gupta,IT,Software Tester,Experienced,9.2,60,12,9,3,75.0,98.68,6.36,74.99,64.29,3.04,3.01,75.87,41.31,Medium,Moderate,Positive Review
+EMP0053,Kiran Rao,IT,Python Developer,Experienced,11.6,60,41,31,10,75.61,76.29,7.82,87.82,53.77,0.58,2.95,73.3,45.74,Medium,Moderate,Needs Improvement
+EMP0054,Vikram Rao,Marketing,Digital Marketer,Experienced,4.2,60,10,8,2,80.0,85.45,8.31,96.05,52.27,0.98,9.55,77.9,42.08,Medium,Moderate,Positive Review
+EMP0055,Vikram Gupta,Finance,Financial Analyst,Experienced,10.8,60,21,11,10,52.38,76.75,8.51,75.53,61.47,0.93,4.24,64.1,45.22,Medium,Moderate,Needs Improvement
+EMP0056,Priya Singh,Sales,Sales Executive,Fresher,0.2,30,36,30,6,83.33,83.76,6.86,72.38,90.69,2.4,2.46,82.5,48.46,High,Moderate,Positive Review
+EMP0057,Vikram Reddy,Finance,Finance Executive,Experienced,11.0,60,15,15,0,100.0,90.4,6.55,97.31,93.3,0.16,1.24,96.21,21.08,High,Underloaded,Positive Review
+EMP0058,Sneha Sharma,HR,HR Analyst,Fresher,0.3,60,10,7,3,70.0,99.49,10.01,75.07,87.48,1.38,8.46,80.06,47.27,High,Moderate,Positive Review
+EMP0059,Sravani Gupta,HR,Recruiter,Fresher,0.5,60,42,30,12,71.43,79.52,7.88,94.59,90.65,3.5,9.97,83.24,72.3,High,Overloaded,Positive Review
+EMP0060,Sai Kumar,Sales,Sales Executive,Experienced,7.1,60,46,39,7,84.78,91.5,7.94,75.11,62.05,0.72,3.26,77.69,47.77,Medium,Moderate,Positive Review
+EMP0061,Sai Gupta,Finance,Finance Executive,Experienced,4.0,60,13,7,6,53.85,88.51,6.31,64.54,83.58,1.82,7.95,69.15,47.27,Medium,Moderate,Needs Improvement
+EMP0062,Ananya Reddy,Finance,Accountant,Fresher,0.5,60,21,19,2,90.48,98.88,9.41,63.54,89.59,2.06,5.32,84.78,46.37,High,Moderate,Positive Review
+EMP0063,Akhil Verma,Sales,Sales Executive,Experienced,5.6,60,46,36,10,78.26,89.64,7.52,60.58,67.53,2.06,4.53,72.86,56.98,Medium,Moderate,Needs Improvement
+EMP0064,Meghana Kumar,Finance,Accountant,Fresher,0.4,60,43,28,15,65.12,82.99,7.62,91.35,69.83,2.18,8.76,75.53,65.22,Medium,Moderate,Positive Review
+EMP0065,Sai Rao,HR,HR Executive,Fresher,0.9,30,13,9,4,69.23,94.47,8.14,73.9,60.46,2.03,4.07,71.99,42.48,Medium,Moderate,Needs Improvement
+EMP0066,Meghana Patel,Sales,Sales Executive,Experienced,6.9,90,32,17,15,53.12,70.32,7.47,65.55,82.04,0.64,4.11,66.04,47.19,Medium,Moderate,Needs Improvement
+EMP0067,Sai Gupta,Finance,Finance Executive,Experienced,10.9,90,12,9,3,75.0,99.06,6.5,92.87,67.25,1.22,1.29,81.14,29.87,High,Underloaded,Positive Review
+EMP0068,Rahul Sharma,Sales,Sales Executive,Experienced,7.0,90,14,10,4,71.43,72.22,8.55,74.57,75.17,2.42,1.35,73.27,41.09,Medium,Moderate,Needs Improvement
+EMP0069,Arjun Sharma,Marketing,SEO Analyst,Fresher,0.7,60,31,15,16,48.39,95.58,8.94,89.93,59.23,0.73,4.33,68.56,50.87,Medium,Moderate,Needs Improvement
+EMP0070,Akhil Krishna,Marketing,Digital Marketer,Fresher,0.4,30,35,30,5,85.71,83.59,7.32,88.82,53.12,0.52,2.2,78.02,38.46,Medium,Underloaded,Positive Review
+EMP0071,Vikram Kumar,Finance,Accountant,Experienced,8.6,60,32,23,9,71.88,83.62,7.86,81.3,62.12,0.94,4.4,73.55,46.02,Medium,Moderate,Needs Improvement
+EMP0072,Sai Singh,IT,Software Tester,Experienced,1.2,60,26,15,11,57.69,76.46,6.95,64.79,94.53,2.08,7.11,71.49,54.11,Medium,Moderate,Needs Improvement
+EMP0073,Divya Gupta,Sales,Sales Associate,Fresher,0.7,60,27,13,14,48.15,83.8,9.68,77.27,56.38,0.99,4.27,62.83,51.36,Medium,Moderate,Needs Improvement
+EMP0074,Divya Gupta,HR,HR Executive,Fresher,0.6,60,43,25,18,58.14,82.44,8.59,73.21,96.68,0.03,3.03,75.19,48.88,Medium,Moderate,Positive Review
+EMP0075,Ananya Krishna,Marketing,SEO Analyst,Fresher,0.3,30,13,12,1,92.31,68.08,8.88,60.21,98.75,1.72,7.51,82.26,42.7,High,Moderate,Positive Review
+EMP0076,Divya Rao,HR,Recruiter,Experienced,10.0,90,11,8,3,72.73,85.01,8.16,71.2,88.47,0.65,3.91,78.12,33.67,Medium,Underloaded,Positive Review
+EMP0077,Harsha Naidu,Finance,Finance Executive,Fresher,0.4,60,42,36,6,85.71,83.54,9.09,63.49,75.31,3.26,3.89,77.23,61.14,Medium,Moderate,Positive Review
+EMP0078,Ananya Sharma,Sales,Sales Associate,Experienced,7.5,90,15,10,5,66.67,69.7,8.84,62.53,99.5,1.13,8.29,74.3,46.98,Medium,Moderate,Needs Improvement
+EMP0079,Priya Verma,Sales,Sales Executive,Experienced,3.8,60,46,21,25,45.65,69.08,10.63,91.77,55.33,2.98,7.71,63.12,78.05,Medium,Overloaded,Needs Improvement
+EMP0080,Rahul Kumar,HR,Recruiter,Experienced,5.5,60,20,19,1,95.0,71.34,7.34,62.66,87.06,2.01,8.58,81.38,46.15,High,Moderate,Positive Review
+EMP0081,Harsha Singh,Marketing,Digital Marketer,Experienced,2.5,90,50,43,7,86.0,92.98,7.51,69.43,81.69,3.18,3.85,81.83,61.99,High,Moderate,Positive Review
+EMP0082,Nikhil Singh,HR,HR Executive,Experienced,7.5,60,27,24,3,88.89,80.37,8.5,75.08,73.13,1.05,7.73,80.22,46.73,High,Moderate,Positive Review
+EMP0083,Sneha Singh,HR,HR Executive,Experienced,6.5,90,34,22,12,64.71,78.7,7.18,69.16,77.14,1.51,4.0,71.03,49.58,Medium,Moderate,Needs Improvement
+EMP0084,Arjun Gupta,HR,HR Executive,Experienced,9.0,90,24,22,2,91.67,82.34,8.06,89.66,78.66,3.49,7.77,86.51,56.21,High,Moderate,Positive Review
+EMP0085,Keerthi Gupta,Marketing,SEO Analyst,Experienced,8.8,90,36,31,5,86.11,66.17,9.66,95.07,67.1,2.87,2.0,80.61,54.23,High,Moderate,Positive Review
+EMP0086,Teja Gupta,Finance,Finance Executive,Fresher,0.8,30,33,26,7,78.79,82.58,8.44,81.59,74.32,1.43,7.95,78.94,53.88,Medium,Moderate,Positive Review
+EMP0087,Nikhil Naidu,Sales,Sales Executive,Experienced,1.1,90,45,34,11,75.56,73.81,6.84,96.34,79.17,1.4,5.16,81.39,53.53,High,Moderate,Positive Review
+EMP0088,Keerthi Naidu,HR,Recruiter,Fresher,0.9,60,21,20,1,95.24,69.87,7.44,64.03,62.8,2.54,6.34,75.52,46.06,Medium,Moderate,Positive Review
+EMP0089,Pooja Rao,Sales,Business Analyst,Experienced,2.1,60,13,11,2,84.62,65.81,9.33,74.98,53.45,0.27,1.94,71.59,29.39,Medium,Underloaded,Needs Improvement
+EMP0090,Kiran Reddy,HR,Recruiter,Experienced,10.2,60,20,14,6,70.0,68.96,8.74,99.39,91.94,0.44,9.29,82.68,46.7,High,Moderate,Positive Review
+EMP0091,Priya Singh,Finance,Financial Analyst,Experienced,10.6,90,49,38,11,77.55,78.28,7.12,91.51,80.19,0.4,4.73,81.81,49.95,High,Moderate,Positive Review
+EMP0092,Arjun Verma,Finance,Financial Analyst,Experienced,10.5,60,47,30,17,63.83,77.14,8.73,89.5,72.61,0.79,5.07,74.44,56.84,Medium,Moderate,Needs Improvement
+EMP0093,Sravani Singh,Finance,Accountant,Experienced,2.5,90,33,25,8,75.76,70.79,7.21,68.8,60.63,1.8,9.78,69.49,57.04,Medium,Moderate,Needs Improvement
+EMP0094,Meghana Singh,Marketing,Marketing Executive,Experienced,6.0,60,29,20,9,68.97,67.99,9.0,99.87,75.11,2.08,1.6,78.08,48.51,Medium,Moderate,Positive Review
+EMP0095,Nikhil Verma,Sales,Business Analyst,Experienced,9.2,90,28,18,10,64.29,81.39,6.42,93.46,79.37,1.03,7.43,77.92,48.14,Medium,Moderate,Positive Review
+EMP0096,Tarun Singh,HR,Recruiter,Experienced,6.8,60,37,26,11,70.27,82.4,9.61,90.61,55.15,1.17,1.68,73.39,48.83,Medium,Moderate,Needs Improvement
+EMP0097,Meghana Krishna,Marketing,Marketing Executive,Fresher,0.7,60,19,11,8,57.89,87.54,7.6,66.25,85.8,2.31,1.24,71.41,44.0,Medium,Moderate,Needs Improvement
+EMP0098,Kiran Naidu,HR,HR Executive,Fresher,0.2,60,33,18,15,54.55,82.69,7.92,83.8,66.96,1.99,8.99,69.18,62.23,Medium,Moderate,Needs Improvement
+EMP0099,Ravi Naidu,Sales,Business Analyst,Experienced,7.1,90,17,9,8,52.94,73.51,8.78,93.21,69.86,2.34,2.84,70.32,48.51,Medium,Moderate,Needs Improvement
+EMP0100,Vikram Singh,Sales,Sales Executive,Experienced,4.2,60,27,12,15,44.44,67.99,8.49,68.32,51.33,0.64,6.25,55.67,51.34,Low,Moderate,Needs Improvement
+EMP0101,Sai Verma,IT,Python Developer,Experienced,5.6,60,11,10,1,90.91,86.87,9.11,74.52,51.71,2.91,4.11,76.41,43.22,Medium,Moderate,Positive Review
+EMP0102,Ravi Kumar,Marketing,Digital Marketer,Fresher,0.7,60,18,12,6,66.67,75.31,7.44,97.94,88.18,0.49,8.82,81.16,43.75,High,Moderate,Positive Review
+EMP0103,Sneha Krishna,HR,Recruiter,Experienced,6.4,90,32,28,4,87.5,79.88,10.37,70.32,56.97,2.92,9.86,74.43,65.17,Medium,Moderate,Needs Improvement
+EMP0104,Ananya Krishna,Marketing,Marketing Executive,Experienced,6.8,60,43,26,17,60.47,65.64,8.74,96.57,55.89,2.02,3.47,69.12,59.28,Medium,Moderate,Needs Improvement
+EMP0105,Divya Sharma,Marketing,Digital Marketer,Experienced,7.1,90,34,25,9,73.53,90.21,7.01,89.29,62.54,2.22,5.45,77.22,53.25,Medium,Moderate,Positive Review
+EMP0106,Meghana Verma,IT,Web Developer,Fresher,0.5,60,26,18,8,69.23,78.41,7.0,80.76,52.35,0.58,7.64,69.27,45.18,Medium,Moderate,Needs Improvement
+EMP0107,Teja Sharma,Marketing,Digital Marketer,Fresher,0.1,60,45,39,6,86.67,67.39,7.75,96.62,86.08,2.14,9.54,86.12,63.09,High,Moderate,Positive Review
+EMP0108,Sai Sharma,Marketing,Marketing Executive,Fresher,0.4,60,33,32,1,96.97,90.64,9.33,68.6,51.56,0.92,6.36,77.58,46.8,Medium,Moderate,Positive Review
+EMP0109,Nikhil Sharma,Finance,Financial Analyst,Experienced,1.6,90,43,34,9,79.07,81.6,6.61,76.51,85.25,2.09,5.14,80.35,54.86,High,Moderate,Positive Review
+EMP0110,Kiran Singh,HR,HR Analyst,Experienced,1.8,90,46,21,25,45.65,98.87,6.54,60.21,55.15,1.1,8.27,59.65,62.67,Low,Moderate,Needs Improvement
+EMP0111,Teja Gupta,Finance,Financial Analyst,Fresher,0.9,60,26,25,1,96.15,80.61,8.2,94.92,86.61,2.82,6.93,91.13,51.93,High,Moderate,Positive Review
+EMP0112,Tarun Verma,IT,Software Tester,Experienced,8.6,60,15,15,0,100.0,96.62,6.53,85.87,84.66,0.18,7.03,92.13,29.83,High,Underloaded,Positive Review
+EMP0113,Harsha Krishna,Marketing,Marketing Executive,Fresher,0.0,30,25,24,1,96.0,71.32,8.9,61.36,84.87,1.04,9.32,80.86,47.31,High,Moderate,Positive Review
+EMP0114,Nikhil Patel,HR,Recruiter,Fresher,0.9,60,32,28,4,87.5,91.08,8.15,62.2,72.76,1.83,6.8,78.03,51.43,Medium,Moderate,Positive Review
+EMP0115,Tarun Rao,Marketing,Marketing Executive,Experienced,8.2,60,33,19,14,57.58,69.22,8.24,73.59,86.24,0.23,3.84,70.49,45.63,Medium,Moderate,Needs Improvement
+EMP0116,Keerthi Verma,IT,Web Developer,Experienced,6.9,90,38,31,7,81.58,90.82,7.47,80.81,71.34,3.07,4.76,80.21,57.62,High,Moderate,Positive Review
+EMP0117,Manoj Verma,Finance,Finance Executive,Experienced,6.1,90,43,20,23,46.51,95.61,8.78,91.95,99.9,1.23,7.9,78.58,64.83,Medium,Moderate,Positive Review
+EMP0118,Rahul Sharma,Sales,Sales Executive,Fresher,0.4,30,25,23,2,92.0,99.44,8.05,90.73,70.89,1.47,7.64,87.52,46.33,High,Moderate,Positive Review
+EMP0119,Divya Krishna,Sales,Business Analyst,Experienced,3.6,90,12,8,4,66.67,75.4,8.5,83.56,63.86,3.19,1.41,71.5,44.9,Medium,Moderate,Needs Improvement
+EMP0120,Akhil Gupta,Sales,Business Analyst,Experienced,2.2,90,33,17,16,51.52,98.47,8.82,91.92,62.95,2.06,9.84,71.52,65.96,Medium,Moderate,Needs Improvement
+EMP0121,Divya Rao,HR,HR Executive,Experienced,10.7,90,33,23,10,69.7,86.47,9.28,80.51,61.53,0.62,2.98,72.87,45.6,Medium,Moderate,Needs Improvement
+EMP0122,Sneha Gupta,HR,HR Executive,Fresher,0.2,60,12,11,1,91.67,93.03,9.78,85.19,60.82,1.81,6.38,82.54,42.59,High,Moderate,Positive Review
+EMP0123,Vikram Krishna,Marketing,Marketing Executive,Fresher,0.5,30,44,38,6,86.36,89.36,8.38,68.98,61.19,1.88,6.34,76.17,57.6,Medium,Moderate,Positive Review
+EMP0124,Ravi Rao,HR,Recruiter,Fresher,0.5,30,43,30,13,69.77,78.69,7.59,70.92,73.83,0.16,8.67,72.41,54.0,Medium,Moderate,Needs Improvement
+EMP0125,Manoj Reddy,Sales,Sales Executive,Experienced,1.4,90,24,19,5,79.17,84.28,7.81,74.91,62.99,2.53,5.46,74.83,50.02,Medium,Moderate,Needs Improvement
+EMP0126,Kiran Naidu,IT,Python Developer,Experienced,1.9,90,22,21,1,95.45,99.7,7.12,62.46,94.15,1.81,9.16,87.52,46.57,High,Moderate,Positive Review
+EMP0127,Nikhil Naidu,Sales,Sales Executive,Experienced,7.3,90,49,40,9,81.63,84.8,8.64,91.9,82.92,2.98,8.81,85.0,70.69,High,Overloaded,Positive Review
+EMP0128,Nikhil Sharma,IT,Data Analyst,Experienced,8.8,60,34,33,1,97.06,68.7,7.6,87.96,59.46,3.09,9.65,81.13,60.18,High,Moderate,Positive Review
+EMP0129,Kiran Reddy,Marketing,SEO Analyst,Fresher,0.4,30,40,36,4,90.0,69.51,9.33,66.43,90.9,2.91,5.57,81.26,60.45,High,Moderate,Positive Review
+EMP0130,Sneha Gupta,Finance,Finance Executive,Experienced,1.1,60,41,20,21,48.78,76.43,7.1,82.39,55.79,1.32,1.08,63.08,50.8,Medium,Moderate,Needs Improvement
+EMP0131,Keerthi Singh,Finance,Financial Analyst,Fresher,0.7,60,15,9,6,60.0,65.64,9.31,75.69,58.97,2.64,8.1,64.51,56.37,Medium,Moderate,Needs Improvement
+EMP0132,Divya Krishna,Marketing,Digital Marketer,Experienced,2.9,60,45,22,23,48.89,75.53,7.74,88.33,53.37,2.04,4.11,63.87,61.99,Medium,Moderate,Needs Improvement
+EMP0133,Ravi Verma,Sales,Sales Associate,Fresher,0.6,30,27,25,2,92.59,99.07,8.4,60.98,51.11,1.13,5.4,75.29,42.73,Medium,Moderate,Positive Review
+EMP0134,Ananya Gupta,IT,Web Developer,Fresher,0.7,60,32,22,10,68.75,74.58,7.42,99.88,71.31,1.58,2.47,78.05,46.22,Medium,Moderate,Positive Review
+EMP0135,Teja Naidu,Sales,Sales Executive,Fresher,0.7,60,38,23,15,60.53,94.4,7.2,65.25,93.4,3.37,1.28,75.01,57.66,Medium,Moderate,Positive Review
+EMP0136,Harsha Sharma,HR,Recruiter,Experienced,9.0,60,25,23,2,92.0,98.76,8.8,90.4,72.11,1.09,3.89,87.64,40.05,High,Moderate,Positive Review
+EMP0137,Akhil Sharma,Marketing,Digital Marketer,Experienced,9.0,90,43,24,19,55.81,66.09,6.62,94.57,73.66,3.39,2.67,71.51,62.33,Medium,Moderate,Needs Improvement
+EMP0138,Kiran Sharma,IT,Web Developer,Experienced,10.6,90,17,15,2,88.24,94.57,9.59,90.44,81.31,0.46,1.29,88.01,31.07,High,Underloaded,Positive Review
+EMP0139,Harsha Sharma,Finance,Finance Executive,Fresher,0.8,60,12,7,5,58.33,81.17,6.43,82.34,61.28,0.56,6.86,68.5,38.14,Medium,Underloaded,Needs Improvement
+EMP0140,Vikram Gupta,Marketing,SEO Analyst,Fresher,0.3,30,11,10,1,90.91,75.86,8.67,78.21,50.58,0.25,4.53,75.39,29.81,Medium,Underloaded,Positive Review
+EMP0141,Akhil Patel,Marketing,SEO Analyst,Fresher,0.4,30,40,34,6,85.0,87.99,8.28,89.97,57.3,0.36,6.14,79.77,47.81,Medium,Moderate,Positive Review
+EMP0142,Sravani Krishna,IT,Software Tester,Experienced,1.2,60,31,18,13,58.06,77.11,8.52,91.03,97.06,0.25,5.81,78.91,48.05,Medium,Moderate,Positive Review
+EMP0143,Nikhil Gupta,Finance,Financial Analyst,Fresher,0.8,60,39,18,21,46.15,67.75,6.9,82.7,84.47,2.8,2.8,68.11,59.97,Medium,Moderate,Needs Improvement
+EMP0144,Nikhil Sharma,Finance,Financial Analyst,Fresher,0.2,60,49,39,10,79.59,89.73,7.69,61.26,96.81,0.18,5.87,80.83,51.1,High,Moderate,Positive Review
+EMP0145,Sneha Reddy,Sales,Business Analyst,Experienced,8.8,90,17,17,0,100.0,86.89,8.57,79.38,83.04,1.94,6.38,88.64,42.05,High,Moderate,Positive Review
+EMP0146,Meghana Gupta,IT,Data Analyst,Fresher,0.7,60,12,6,6,50.0,70.74,9.44,77.54,86.24,2.08,6.85,69.06,52.41,Medium,Moderate,Needs Improvement
+EMP0147,Tarun Sharma,Finance,Finance Executive,Experienced,6.3,60,28,28,0,100.0,76.79,8.58,86.35,74.91,1.94,7.47,86.83,49.2,High,Moderate,Positive Review
+EMP0148,Manoj Naidu,Finance,Accountant,Fresher,0.2,60,41,31,10,75.61,82.26,7.37,63.26,70.16,0.77,4.77,72.16,48.67,Medium,Moderate,Needs Improvement
+EMP0149,Teja Naidu,Finance,Accountant,Fresher,0.2,30,16,11,5,68.75,95.39,9.03,77.02,67.3,1.3,9.89,74.45,50.63,Medium,Moderate,Needs Improvement
+EMP0150,Divya Naidu,Finance,Accountant,Fresher,0.0,30,41,32,9,78.05,66.03,8.96,75.82,80.31,2.09,8.14,76.25,62.48,Medium,Moderate,Positive Review
+EMP0151,Ananya Rao,Marketing,Digital Marketer,Experienced,8.2,60,21,14,7,66.67,81.3,7.46,91.04,70.27,2.11,6.69,75.86,50.19,Medium,Moderate,Positive Review
+EMP0152,Pooja Sharma,Finance,Accountant,Experienced,5.1,60,11,6,5,54.55,94.9,8.68,79.69,62.36,3.05,5.01,68.84,51.82,Medium,Moderate,Needs Improvement
+EMP0153,Nikhil Rao,Marketing,Marketing Executive,Fresher,0.5,60,34,28,6,82.35,68.33,6.54,75.96,92.9,0.03,6.3,81.29,41.03,High,Moderate,Positive Review
+EMP0154,Nikhil Verma,Finance,Finance Executive,Fresher,0.5,30,45,44,1,97.78,80.88,9.18,69.44,53.67,0.59,5.68,77.13,49.71,Medium,Moderate,Positive Review
+EMP0155,Teja Gupta,HR,HR Executive,Fresher,0.3,60,39,21,18,53.85,80.73,8.65,70.1,67.96,1.33,6.45,65.47,59.47,Medium,Moderate,Needs Improvement
+EMP0156,Tarun Gupta,Sales,Sales Executive,Fresher,0.3,60,21,15,6,71.43,94.55,8.13,92.23,79.27,3.04,2.85,82.06,49.24,High,Moderate,Positive Review
+EMP0157,Sravani Krishna,Finance,Accountant,Fresher,0.1,60,23,11,12,47.83,83.59,7.86,97.36,65.81,1.78,1.37,70.07,45.99,Medium,Moderate,Needs Improvement
+EMP0158,Sai Patel,Marketing,Marketing Executive,Fresher,0.1,60,33,27,6,81.82,65.61,6.86,72.93,98.65,2.03,3.29,81.37,46.65,High,Moderate,Positive Review
+EMP0159,Ravi Verma,Marketing,SEO Analyst,Fresher,0.5,60,32,26,6,81.25,69.89,6.97,86.94,98.5,0.33,7.05,85.28,43.59,High,Moderate,Positive Review
+EMP0160,Arjun Patel,Finance,Finance Executive,Experienced,5.9,90,14,14,0,100.0,73.94,8.71,86.47,98.93,1.31,1.16,92.44,29.81,High,Underloaded,Positive Review
+EMP0161,Meghana Reddy,Finance,Accountant,Fresher,0.2,60,35,32,3,91.43,84.97,9.22,68.63,82.94,1.38,6.86,82.64,51.77,High,Moderate,Positive Review
+EMP0162,Sneha Naidu,IT,Data Analyst,Fresher,0.1,30,37,20,17,54.05,86.17,9.31,72.72,93.32,3.48,7.77,73.35,72.26,Medium,Overloaded,Needs Improvement
+EMP0163,Akhil Reddy,IT,Data Analyst,Experienced,2.0,90,40,34,6,85.0,95.75,6.15,86.7,90.39,2.67,8.18,88.38,58.87,High,Moderate,Positive Review
+EMP0164,Tarun Krishna,Finance,Finance Executive,Fresher,0.4,60,20,13,7,65.0,75.39,6.97,85.96,66.42,2.21,6.49,72.15,49.4,Medium,Moderate,Needs Improvement
+EMP0165,Manoj Singh,Sales,Sales Associate,Experienced,7.2,90,28,19,9,67.86,80.7,7.3,69.09,53.66,2.11,7.01,66.54,53.66,Medium,Moderate,Needs Improvement
+EMP0166,Manoj Kumar,Marketing,Digital Marketer,Fresher,0.6,60,18,12,6,66.67,95.22,6.54,80.76,73.96,0.09,4.07,76.3,33.12,Medium,Underloaded,Positive Review
+EMP0167,Pooja Sharma,Finance,Accountant,Experienced,5.2,60,43,32,11,74.42,73.61,5.34,81.98,87.34,2.5,5.69,79.42,56.55,Medium,Moderate,Positive Review
+EMP0168,Harsha Reddy,Sales,Sales Executive,Fresher,0.7,30,25,20,5,80.0,96.43,7.41,69.74,96.35,0.21,9.41,83.99,44.02,High,Moderate,Positive Review
+EMP0169,Divya Patel,Sales,Business Analyst,Fresher,0.3,60,43,23,20,53.49,86.61,10.25,97.18,76.61,2.03,1.81,75.16,60.75,Medium,Moderate,Positive Review
+EMP0170,Sravani Reddy,HR,HR Executive,Fresher,0.6,60,11,7,4,63.64,79.47,8.31,64.88,59.06,2.38,2.63,65.18,42.47,Medium,Moderate,Needs Improvement
+EMP0171,Teja Verma,Finance,Finance Executive,Fresher,0.5,60,16,10,6,62.5,92.77,7.1,92.63,68.68,1.84,2.01,76.12,39.55,Medium,Underloaded,Positive Review
+EMP0172,Vikram Naidu,Sales,Sales Associate,Fresher,0.0,60,31,28,3,90.32,95.95,7.83,69.12,60.6,2.14,4.7,78.44,48.24,Medium,Moderate,Positive Review
+EMP0173,Divya Gupta,HR,HR Executive,Fresher,0.8,60,17,15,2,88.24,84.48,7.06,89.28,92.56,2.35,8.29,89.01,46.8,High,Moderate,Positive Review
+EMP0174,Sravani Rao,Finance,Finance Executive,Fresher,0.7,60,19,13,6,68.42,85.53,6.84,66.72,86.84,3.02,2.95,75.17,46.74,Medium,Moderate,Positive Review
+EMP0175,Ravi Singh,Finance,Accountant,Fresher,0.1,60,46,37,9,80.43,86.25,6.31,75.64,79.72,1.74,9.89,79.93,60.96,Medium,Moderate,Positive Review
+EMP0176,Sravani Rao,Sales,Sales Executive,Experienced,2.5,90,30,25,5,83.33,80.5,8.29,77.83,86.23,0.06,4.07,82.26,38.56,High,Underloaded,Positive Review
+EMP0177,Vikram Kumar,Marketing,Marketing Executive,Experienced,10.0,60,13,11,2,84.62,85.24,7.58,63.43,94.71,0.67,3.91,81.94,31.43,High,Underloaded,Positive Review
+EMP0178,Teja Naidu,Sales,Sales Executive,Experienced,3.5,90,50,39,11,78.0,80.48,7.78,93.27,83.48,0.24,6.76,83.56,53.71,High,Moderate,Positive Review
+EMP0179,Pooja Verma,Marketing,SEO Analyst,Experienced,4.0,60,17,14,3,82.35,83.65,6.71,86.78,99.71,2.32,6.02,87.99,43.84,High,Moderate,Positive Review
+EMP0180,Sneha Kumar,Sales,Business Analyst,Fresher,0.7,60,39,25,14,64.1,85.32,6.64,63.55,98.08,2.22,7.79,75.64,60.53,Medium,Moderate,Positive Review
+EMP0181,Kiran Sharma,Sales,Business Analyst,Experienced,2.9,60,39,27,12,69.23,91.47,9.45,91.82,96.36,0.82,4.59,85.0,52.39,High,Moderate,Positive Review
+EMP0182,Ravi Reddy,Marketing,SEO Analyst,Experienced,2.7,90,14,12,2,85.71,91.9,6.66,69.75,83.58,0.33,3.31,82.12,27.57,High,Underloaded,Positive Review
+EMP0183,Ananya Rao,Finance,Financial Analyst,Experienced,9.7,90,41,21,20,51.22,93.91,8.78,61.45,65.16,0.92,4.24,63.67,55.85,Medium,Moderate,Needs Improvement
+EMP0184,Sneha Naidu,IT,Web Developer,Experienced,2.0,60,36,21,15,58.33,82.84,9.05,93.01,63.99,3.3,8.86,72.09,71.21,Medium,Overloaded,Needs Improvement
+EMP0185,Meghana Gupta,Sales,Sales Executive,Experienced,2.8,60,31,22,9,70.97,99.73,7.58,97.22,55.82,2.86,4.43,78.06,54.88,Medium,Moderate,Positive Review
+EMP0186,Vikram Gupta,IT,Data Analyst,Fresher,0.8,60,39,33,6,84.62,69.94,8.51,68.48,90.94,1.13,1.21,79.96,44.23,Medium,Moderate,Positive Review
+EMP0187,Sravani Singh,Sales,Sales Executive,Experienced,2.7,90,44,28,16,63.64,99.15,9.19,65.3,93.1,3.23,5.38,76.75,68.81,Medium,Moderate,Positive Review
+EMP0188,Rahul Krishna,Marketing,SEO Analyst,Experienced,7.7,60,12,12,0,100.0,93.88,8.52,86.65,56.09,1.67,5.55,84.77,36.88,High,Underloaded,Positive Review
+EMP0189,Priya Naidu,Sales,Sales Associate,Fresher,0.2,30,21,21,0,100.0,80.14,8.07,77.58,55.28,2.24,2.94,80.24,39.56,High,Underloaded,Positive Review
+EMP0190,Arjun Kumar,Sales,Business Analyst,Fresher,0.6,30,32,17,15,53.12,67.15,5.83,91.23,72.99,0.2,9.95,69.72,51.02,Medium,Moderate,Needs Improvement
+EMP0191,Manoj Reddy,Finance,Financial Analyst,Fresher,0.1,60,24,24,0,100.0,73.37,7.33,87.69,53.11,1.78,9.97,81.21,48.07,High,Moderate,Positive Review
+EMP0192,Sravani Reddy,Finance,Finance Executive,Fresher,0.7,60,48,27,21,56.25,71.08,7.67,86.23,92.4,2.54,8.13,75.01,70.43,Medium,Overloaded,Positive Review
+EMP0193,Teja Singh,Sales,Sales Executive,Experienced,5.5,60,44,29,15,65.91,79.49,8.6,90.77,50.55,1.46,5.33,70.32,58.45,Medium,Moderate,Needs Improvement
+EMP0194,Harsha Naidu,HR,Recruiter,Fresher,0.0,60,24,18,6,75.0,88.83,8.84,67.59,80.95,1.13,8.51,76.71,50.15,Medium,Moderate,Positive Review
+EMP0195,Manoj Patel,IT,Data Analyst,Fresher,0.6,30,27,13,14,48.15,66.49,6.47,85.84,74.97,0.93,2.34,67.03,42.81,Medium,Moderate,Needs Improvement
+EMP0196,Harsha Sharma,HR,HR Analyst,Experienced,2.4,60,43,27,16,62.79,90.81,7.16,79.04,68.79,1.38,5.14,72.56,55.49,Medium,Moderate,Needs Improvement
+EMP0197,Arjun Patel,HR,HR Executive,Experienced,9.6,60,22,12,10,54.55,68.58,8.51,92.36,53.82,0.98,9.37,65.92,53.23,Medium,Moderate,Needs Improvement
+EMP0198,Priya Gupta,HR,HR Analyst,Fresher,0.2,30,49,34,15,69.39,87.3,8.18,86.37,94.76,2.23,6.53,82.66,65.2,High,Moderate,Positive Review
+EMP0199,Tarun Reddy,Marketing,Digital Marketer,Fresher,0.1,30,33,31,2,93.94,68.7,7.97,61.91,51.9,2.61,6.93,71.64,54.44,Medium,Moderate,Needs Improvement
+EMP0200,Kiran Gupta,Sales,Sales Executive,Fresher,0.7,30,44,20,24,45.45,98.48,8.29,89.5,67.66,1.04,4.15,69.97,58.15,Medium,Moderate,Needs Improvement
+EMP0201,Kiran Kumar,Sales,Sales Executive,Experienced,9.5,60,16,14,2,87.5,77.42,9.37,93.22,53.44,1.49,1.74,78.9,36.18,Medium,Underloaded,Positive Review
+EMP0202,Ananya Rao,IT,Web Developer,Experienced,6.7,60,26,16,10,61.54,91.92,5.58,84.99,69.1,0.72,2.09,73.85,36.73,Medium,Underloaded,Needs Improvement
+EMP0203,Priya Naidu,Finance,Financial Analyst,Experienced,7.8,60,23,11,12,47.83,98.59,9.06,72.89,56.26,1.66,2.03,63.82,48.38,Medium,Moderate,Needs Improvement
+EMP0204,Harsha Gupta,HR,HR Analyst,Fresher,0.4,60,41,35,6,85.37,93.41,7.94,86.26,56.4,1.18,9.35,79.55,56.59,Medium,Moderate,Positive Review
+EMP0205,Harsha Kumar,IT,Data Analyst,Experienced,3.5,90,34,22,12,64.71,84.25,6.77,70.95,96.42,2.37,5.46,77.13,55.38,Medium,Moderate,Positive Review
+EMP0206,Sneha Naidu,Finance,Accountant,Experienced,1.1,90,30,18,12,60.0,93.56,7.59,94.45,92.33,3.22,3.27,81.73,56.66,High,Moderate,Positive Review
+EMP0207,Teja Reddy,IT,Web Developer,Fresher,0.7,60,30,30,0,100.0,91.19,6.58,62.15,66.0,2.64,3.42,80.72,44.3,High,Moderate,Positive Review
+EMP0208,Meghana Krishna,Marketing,SEO Analyst,Experienced,6.9,90,22,12,10,54.55,69.61,8.26,89.04,90.89,0.75,5.55,74.51,45.93,Medium,Moderate,Needs Improvement
+EMP0209,Sneha Sharma,Marketing,Marketing Executive,Experienced,10.2,90,22,15,7,68.18,91.54,8.73,64.24,57.58,0.33,6.19,68.05,42.85,Medium,Moderate,Needs Improvement
+EMP0210,Harsha Verma,Finance,Financial Analyst,Experienced,10.6,90,46,25,21,54.35,81.15,9.58,60.37,62.33,2.54,9.93,61.87,75.69,Medium,Overloaded,Needs Improvement
+EMP0211,Akhil Sharma,Sales,Business Analyst,Fresher,0.1,60,41,38,3,92.68,88.01,9.21,92.6,80.75,2.41,4.38,88.98,55.93,High,Moderate,Positive Review
+EMP0212,Sai Reddy,Finance,Accountant,Fresher,0.5,30,45,20,25,44.44,91.63,7.06,61.41,87.29,0.71,9.62,66.48,63.36,Medium,Moderate,Needs Improvement
+EMP0213,Priya Singh,IT,Software Tester,Experienced,5.0,60,20,17,3,85.0,94.47,8.25,64.99,69.27,2.25,8.02,77.49,50.03,Medium,Moderate,Positive Review
+EMP0214,Sravani Gupta,Marketing,SEO Analyst,Experienced,3.4,90,35,23,12,65.71,79.44,4.31,87.82,50.16,2.17,4.2,69.41,48.69,Medium,Moderate,Needs Improvement
+EMP0215,Sai Singh,IT,Software Tester,Experienced,9.7,90,29,19,10,65.52,95.6,9.97,64.17,61.27,2.46,1.48,68.63,52.53,Medium,Moderate,Needs Improvement
+EMP0216,Sneha Krishna,Marketing,Digital Marketer,Fresher,0.4,60,39,35,4,89.74,74.44,8.09,93.0,74.91,0.27,1.53,84.55,38.68,High,Underloaded,Positive Review
+EMP0217,Pooja Sharma,Sales,Sales Associate,Fresher,0.3,60,39,39,0,100.0,72.34,8.09,74.94,56.12,2.57,3.12,78.62,50.51,Medium,Moderate,Positive Review
+EMP0218,Sravani Verma,Finance,Finance Executive,Experienced,5.1,60,37,32,5,86.49,99.94,9.44,97.32,82.13,1.47,6.73,90.12,54.38,High,Moderate,Positive Review
+EMP0219,Teja Rao,IT,Web Developer,Fresher,0.7,60,36,30,6,83.33,99.69,8.94,98.01,60.15,1.98,9.82,83.66,60.86,High,Moderate,Positive Review
+EMP0220,Tarun Patel,IT,Web Developer,Experienced,2.8,90,39,35,4,89.74,74.56,8.96,80.72,64.94,3.29,3.33,79.01,57.93,Medium,Moderate,Positive Review
+EMP0221,Priya Reddy,IT,Python Developer,Experienced,5.7,60,14,13,1,92.86,71.51,7.79,79.32,56.67,0.28,7.55,77.22,34.14,Medium,Underloaded,Positive Review
+EMP0222,Meghana Singh,Finance,Financial Analyst,Fresher,0.4,60,10,9,1,90.0,65.25,9.53,62.29,61.26,0.46,4.59,72.17,32.07,Medium,Underloaded,Needs Improvement
+EMP0223,Tarun Krishna,Marketing,Digital Marketer,Experienced,11.1,60,34,33,1,97.06,67.41,7.89,70.47,62.35,3.17,3.25,77.29,51.46,Medium,Moderate,Positive Review
+EMP0224,Ananya Krishna,IT,Python Developer,Fresher,0.2,60,40,28,12,70.0,92.18,7.78,62.61,74.38,0.12,1.56,72.57,41.91,Medium,Moderate,Needs Improvement
+EMP0225,Nikhil Krishna,Finance,Financial Analyst,Fresher,0.8,30,30,22,8,73.33,79.39,8.81,60.87,83.19,3.37,6.04,73.59,60.93,Medium,Moderate,Needs Improvement
+EMP0226,Sai Singh,IT,Software Tester,Experienced,11.3,90,35,24,11,68.57,74.11,7.69,89.23,99.06,0.9,6.89,82.19,51.44,High,Moderate,Positive Review
+EMP0227,Keerthi Rao,IT,Web Developer,Fresher,0.2,30,33,21,12,63.64,75.8,7.33,63.55,84.19,1.91,9.82,70.58,60.27,Medium,Moderate,Needs Improvement
+EMP0228,Rahul Verma,Sales,Sales Executive,Experienced,3.5,90,37,31,6,83.78,67.37,9.79,88.31,77.18,0.29,5.12,80.8,47.19,High,Moderate,Positive Review
+EMP0229,Divya Patel,IT,Python Developer,Experienced,6.3,90,30,16,14,53.33,88.25,7.78,94.48,73.01,2.62,3.62,73.78,55.83,Medium,Moderate,Needs Improvement
+EMP0230,Ananya Reddy,Finance,Finance Executive,Experienced,9.7,90,47,42,5,89.36,81.07,7.84,62.08,89.31,0.7,3.33,81.28,47.19,High,Moderate,Positive Review
+EMP0231,Priya Singh,IT,Data Analyst,Fresher,0.1,30,13,11,2,84.62,83.18,8.36,95.18,93.53,0.84,5.06,89.27,35.3,High,Underloaded,Positive Review
+EMP0232,Tarun Krishna,Finance,Finance Executive,Fresher,0.9,60,35,26,9,74.29,84.34,7.72,63.77,67.18,0.99,4.52,71.39,47.24,Medium,Moderate,Needs Improvement
+EMP0233,Divya Sharma,Finance,Accountant,Experienced,9.8,60,48,39,9,81.25,93.77,9.44,98.58,60.19,1.83,3.58,82.2,58.0,High,Moderate,Positive Review
+EMP0234,Teja Naidu,Sales,Sales Executive,Fresher,0.7,30,45,27,18,60.0,75.93,7.38,85.71,59.79,3.14,5.68,68.76,67.02,Medium,Moderate,Needs Improvement
+EMP0235,Pooja Singh,Marketing,SEO Analyst,Experienced,5.9,90,15,13,2,86.67,76.09,7.63,67.37,94.7,2.29,2.37,82.26,37.89,High,Underloaded,Positive Review
+EMP0236,Divya Patel,HR,Recruiter,Experienced,5.8,60,15,15,0,100.0,94.99,7.56,64.71,86.99,1.12,9.9,87.17,40.55,High,Moderate,Positive Review
+EMP0237,Keerthi Sharma,Marketing,Marketing Executive,Fresher,0.4,60,30,25,5,83.33,76.31,7.05,87.47,54.65,0.1,8.41,76.14,43.2,Medium,Moderate,Positive Review
+EMP0238,Sai Reddy,HR,HR Executive,Fresher,0.2,30,14,14,0,100.0,76.79,8.4,71.86,95.91,0.39,7.84,88.46,34.71,High,Underloaded,Positive Review
+EMP0239,Ananya Krishna,HR,HR Analyst,Fresher,0.9,60,11,10,1,90.91,81.07,7.9,93.13,66.76,0.61,7.41,83.95,34.65,High,Underloaded,Positive Review
+EMP0240,Harsha Krishna,Marketing,SEO Analyst,Experienced,10.1,90,42,24,18,57.14,69.97,5.54,73.92,72.52,2.62,6.86,67.11,62.19,Medium,Moderate,Needs Improvement
+EMP0241,Tarun Reddy,Finance,Accountant,Experienced,7.8,90,31,27,4,87.1,93.22,7.48,61.24,86.96,0.37,3.83,81.52,38.14,High,Underloaded,Positive Review
+EMP0242,Vikram Krishna,IT,Software Tester,Experienced,1.0,90,48,26,22,54.17,87.93,8.73,99.67,53.63,0.27,4.06,70.47,55.16,Medium,Moderate,Needs Improvement
+EMP0243,Harsha Naidu,IT,Python Developer,Fresher,0.8,60,47,30,17,63.83,67.4,7.45,90.37,95.18,0.81,8.27,78.84,59.61,Medium,Moderate,Positive Review
+EMP0244,Priya Sharma,Marketing,Marketing Executive,Experienced,1.7,90,24,14,10,58.33,96.75,9.59,86.83,78.02,0.39,5.02,76.14,45.8,Medium,Moderate,Positive Review
+EMP0245,Sravani Gupta,IT,Data Analyst,Experienced,6.1,60,45,30,15,66.67,69.51,9.44,79.16,50.9,1.48,1.24,66.27,54.16,Medium,Moderate,Needs Improvement
+EMP0246,Tarun Krishna,Finance,Finance Executive,Fresher,0.9,30,31,29,2,93.55,75.23,7.58,96.43,87.7,2.82,1.16,90.06,45.26,High,Moderate,Positive Review
+EMP0247,Harsha Sharma,Sales,Sales Associate,Fresher,0.9,30,18,11,7,61.11,94.03,8.73,64.5,85.18,1.89,1.87,72.91,43.58,Medium,Moderate,Needs Improvement
+EMP0248,Arjun Verma,Finance,Financial Analyst,Experienced,3.7,60,42,30,12,71.43,75.54,7.57,83.93,64.86,1.05,7.69,73.53,56.12,Medium,Moderate,Needs Improvement
+EMP0249,Sai Patel,Sales,Business Analyst,Fresher,0.0,60,13,12,1,92.31,95.7,6.68,99.56,81.31,1.86,8.54,91.88,41.28,High,Moderate,Positive Review
+EMP0250,Teja Kumar,Sales,Sales Executive,Fresher,0.3,60,21,16,5,76.19,99.84,6.6,94.23,76.07,0.22,8.48,84.22,40.08,High,Moderate,Positive Review
+EMP0251,Divya Rao,Marketing,Digital Marketer,Fresher,0.5,30,42,36,6,85.71,83.38,6.77,73.63,58.24,0.6,9.53,75.47,52.44,Medium,Moderate,Positive Review
+EMP0252,Sai Rao,Finance,Accountant,Experienced,5.9,60,38,30,8,78.95,88.67,7.88,65.27,61.71,2.75,9.74,72.68,64.7,Medium,Moderate,Needs Improvement
+EMP0253,Divya Gupta,Finance,Finance Executive,Experienced,3.9,60,33,26,7,78.79,91.03,10.52,62.84,62.72,1.27,5.25,72.62,52.5,Medium,Moderate,Needs Improvement
+EMP0254,Keerthi Sharma,Finance,Finance Executive,Fresher,0.0,60,17,10,7,58.82,81.44,8.12,78.02,73.65,2.18,5.23,70.72,49.01,Medium,Moderate,Needs Improvement
+EMP0255,Divya Reddy,HR,Recruiter,Experienced,5.9,90,29,16,13,55.17,83.08,7.66,92.1,78.6,1.79,3.64,74.45,50.64,Medium,Moderate,Needs Improvement
+EMP0256,Ravi Verma,HR,HR Executive,Fresher,0.8,30,18,16,2,88.89,74.96,7.17,92.73,76.58,3.08,6.17,84.68,47.83,High,Moderate,Positive Review
+EMP0257,Keerthi Gupta,Marketing,Digital Marketer,Experienced,1.3,60,20,9,11,45.0,80.77,9.63,95.29,83.55,0.9,7.07,72.58,52.16,Medium,Moderate,Needs Improvement
+EMP0258,Teja Singh,HR,HR Executive,Fresher,0.3,30,35,34,1,97.14,93.74,7.22,60.06,81.82,0.18,3.32,83.53,35.98,High,Underloaded,Positive Review
+EMP0259,Harsha Kumar,Finance,Financial Analyst,Experienced,1.7,60,29,24,5,82.76,69.01,7.08,74.76,56.05,1.47,7.76,72.02,48.74,Medium,Moderate,Needs Improvement
+EMP0260,Harsha Krishna,Sales,Sales Associate,Experienced,1.8,60,24,21,3,87.5,79.44,5.57,85.84,82.32,3.11,6.39,84.58,48.92,High,Moderate,Positive Review
+EMP0261,Manoj Verma,Sales,Business Analyst,Experienced,6.5,60,18,14,4,77.78,95.58,7.33,96.1,53.32,1.87,2.28,78.91,38.43,Medium,Underloaded,Positive Review
+EMP0262,Sai Krishna,Finance,Financial Analyst,Experienced,1.1,90,21,13,8,61.9,82.01,8.4,83.09,52.19,0.43,6.03,67.79,43.31,Medium,Moderate,Needs Improvement
+EMP0263,Keerthi Gupta,Finance,Accountant,Experienced,4.8,60,32,29,3,90.62,67.36,9.15,76.16,53.88,1.9,8.76,74.33,55.77,Medium,Moderate,Needs Improvement
+EMP0264,Vikram Kumar,Finance,Financial Analyst,Experienced,7.5,60,43,28,15,65.12,80.75,7.63,83.17,87.97,0.35,9.01,77.69,56.46,Medium,Moderate,Positive Review
+EMP0265,Keerthi Sharma,Sales,Sales Executive,Experienced,1.1,90,45,30,15,66.67,83.4,6.61,85.83,52.24,2.67,9.52,70.36,67.81,Medium,Moderate,Needs Improvement
+EMP0266,Harsha Gupta,HR,Recruiter,Fresher,0.3,30,19,15,4,78.95,87.29,8.05,73.62,53.59,1.43,3.8,72.53,39.98,Medium,Underloaded,Needs Improvement
+EMP0267,Harsha Patel,IT,Data Analyst,Fresher,0.6,60,14,10,4,71.43,94.46,9.67,64.21,58.37,3.4,3.06,69.81,50.42,Medium,Moderate,Needs Improvement
+EMP0268,Pooja Singh,IT,Software Tester,Fresher,0.9,60,12,12,0,100.0,78.45,10.24,61.56,51.55,1.36,2.44,75.05,33.53,Medium,Underloaded,Positive Review
+EMP0269,Sneha Patel,HR,HR Executive,Fresher,0.0,60,24,17,7,70.83,69.55,7.54,74.99,73.7,1.55,9.95,72.4,53.07,Medium,Moderate,Needs Improvement
+EMP0270,Kiran Naidu,Finance,Finance Executive,Fresher,0.5,30,38,23,15,60.53,98.64,9.18,75.58,69.28,1.19,5.87,72.2,56.95,Medium,Moderate,Needs Improvement
+EMP0271,Rahul Rao,HR,HR Executive,Experienced,2.7,90,22,16,6,72.73,91.67,7.76,72.09,62.97,0.68,1.52,72.97,35.07,Medium,Underloaded,Needs Improvement
+EMP0272,Sneha Rao,HR,Recruiter,Fresher,0.3,30,30,29,1,96.67,84.52,9.35,73.89,79.02,0.49,5.0,84.74,41.2,High,Moderate,Positive Review
+EMP0273,Akhil Krishna,Finance,Accountant,Fresher,0.6,60,20,11,9,55.0,92.38,7.01,73.03,89.63,1.62,7.58,73.77,50.15,Medium,Moderate,Needs Improvement
+EMP0274,Teja Gupta,IT,Web Developer,Experienced,2.6,90,14,10,4,71.43,84.01,9.17,69.11,98.2,3.18,7.5,79.43,55.15,Medium,Moderate,Positive Review
+EMP0275,Akhil Kumar,Marketing,SEO Analyst,Fresher,0.5,60,21,10,11,47.62,91.11,7.25,87.23,73.34,0.12,9.73,70.48,48.25,Medium,Moderate,Needs Improvement
+EMP0276,Ananya Sharma,Marketing,SEO Analyst,Fresher,0.9,30,35,35,0,100.0,81.92,8.08,94.54,79.44,1.31,3.57,90.78,42.87,High,Moderate,Positive Review
+EMP0277,Meghana Naidu,IT,Data Analyst,Experienced,3.2,90,33,23,10,69.7,86.2,7.76,89.03,94.72,1.6,4.99,83.26,50.98,High,Moderate,Positive Review
+EMP0278,Rahul Patel,IT,Software Tester,Fresher,0.5,30,13,12,1,92.31,81.68,8.74,99.84,52.97,0.01,6.76,82.76,32.8,High,Underloaded,Positive Review
+EMP0279,Sravani Patel,HR,HR Executive,Fresher,0.3,60,17,8,9,47.06,95.92,8.65,85.06,96.32,0.07,5.29,76.2,41.79,Medium,Moderate,Positive Review
+EMP0280,Ananya Naidu,Finance,Finance Executive,Fresher,0.6,30,12,10,2,83.33,69.71,4.77,71.98,67.94,2.82,3.51,74.6,36.65,Medium,Underloaded,Needs Improvement
+EMP0281,Priya Naidu,IT,Software Tester,Fresher,0.2,30,39,18,21,46.15,99.92,9.05,71.78,50.72,2.58,8.51,61.77,71.02,Medium,Overloaded,Needs Improvement
+EMP0282,Arjun Patel,Sales,Sales Associate,Fresher,0.7,60,46,21,25,45.65,97.8,8.56,92.88,90.46,3.1,7.3,76.48,74.59,Medium,Overloaded,Positive Review
+EMP0283,Vikram Kumar,HR,Recruiter,Fresher,0.1,30,32,23,9,71.88,67.72,6.2,62.64,67.44,0.39,8.27,67.83,46.31,Medium,Moderate,Needs Improvement
+EMP0284,Tarun Rao,IT,Software Tester,Fresher,0.9,60,43,19,24,44.19,68.53,6.2,94.76,84.09,0.4,8.58,70.46,57.87,Medium,Moderate,Needs Improvement
+EMP0285,Harsha Singh,Sales,Sales Executive,Experienced,3.7,90,47,22,25,46.81,67.55,6.23,69.3,64.05,2.81,9.36,59.85,72.61,Low,Overloaded,Needs Improvement
+EMP0286,Sai Gupta,Sales,Sales Executive,Experienced,5.5,60,36,17,19,47.22,85.41,7.16,93.69,77.45,0.77,1.3,72.12,46.29,Medium,Moderate,Needs Improvement
+EMP0287,Akhil Krishna,HR,HR Analyst,Fresher,0.2,30,28,23,5,82.14,69.3,8.01,77.97,79.29,2.19,1.65,78.46,44.35,Medium,Moderate,Positive Review
+EMP0288,Priya Patel,Sales,Business Analyst,Fresher,0.6,60,23,16,7,69.57,73.21,9.1,72.13,64.5,1.97,2.08,69.49,45.72,Medium,Moderate,Needs Improvement
+EMP0289,Ananya Naidu,Sales,Business Analyst,Fresher,0.8,60,17,10,7,58.82,82.38,7.24,85.18,52.72,2.62,3.86,67.42,47.69,Medium,Moderate,Needs Improvement
+EMP0290,Teja Singh,Sales,Sales Associate,Experienced,1.0,60,38,18,20,47.37,74.67,7.55,88.28,53.13,2.94,1.03,63.13,58.35,Medium,Moderate,Needs Improvement
+EMP0291,Priya Singh,Sales,Sales Associate,Experienced,3.7,60,38,37,1,97.37,93.94,8.2,94.66,78.59,3.18,9.49,91.48,63.33,High,Moderate,Positive Review
+EMP0292,Rahul Reddy,Marketing,Marketing Executive,Experienced,5.6,60,15,10,5,66.67,98.74,6.84,63.57,84.35,1.73,4.49,75.12,40.95,Medium,Moderate,Positive Review
+EMP0293,Kiran Sharma,HR,HR Analyst,Fresher,0.6,60,19,10,9,52.63,73.9,7.81,71.14,56.48,2.37,9.5,61.41,58.09,Medium,Moderate,Needs Improvement
+EMP0294,Sravani Kumar,Marketing,Digital Marketer,Experienced,4.0,90,29,26,3,89.66,87.55,8.22,61.93,68.0,3.35,5.5,76.99,55.27,Medium,Moderate,Positive Review
+EMP0295,Sai Naidu,IT,Web Developer,Experienced,5.8,90,27,22,5,81.48,91.98,8.24,76.63,85.98,1.3,8.83,82.97,50.68,High,Moderate,Positive Review
+EMP0296,Tarun Rao,HR,HR Executive,Fresher,0.7,30,31,18,13,58.06,88.72,6.54,84.31,64.77,0.48,6.86,70.9,47.48,Medium,Moderate,Needs Improvement
+EMP0297,Nikhil Gupta,Finance,Finance Executive,Fresher,0.7,60,37,36,1,97.3,66.83,7.62,83.17,54.27,0.15,7.0,78.44,42.99,Medium,Moderate,Positive Review
+EMP0298,Harsha Verma,Marketing,SEO Analyst,Experienced,10.1,90,19,14,5,73.68,68.5,10.16,87.52,62.09,3.19,8.54,73.47,60.46,Medium,Moderate,Needs Improvement
+EMP0299,Ravi Sharma,HR,HR Executive,Experienced,8.8,90,23,16,7,69.57,82.25,8.86,83.81,50.5,1.62,9.67,70.26,54.96,Medium,Moderate,Needs Improvement
+EMP0300,Priya Patel,Sales,Sales Associate,Fresher,0.5,60,47,41,6,87.23,80.92,5.35,70.69,60.99,0.46,8.71,75.59,50.33,Medium,Moderate,Positive Review
+EMP0301,Divya Reddy,HR,Recruiter,Experienced,7.3,60,39,25,14,64.1,71.36,5.92,73.67,86.95,0.78,6.78,73.29,50.62,Medium,Moderate,Needs Improvement
+EMP0302,Ravi Reddy,HR,Recruiter,Fresher,0.5,60,25,15,10,60.0,87.63,7.2,98.97,92.35,0.08,9.09,81.97,46.53,High,Moderate,Positive Review
+EMP0303,Harsha Gupta,HR,HR Analyst,Experienced,9.6,60,34,21,13,61.76,72.25,8.34,84.13,73.67,0.21,7.04,71.91,50.16,Medium,Moderate,Needs Improvement
+EMP0304,Divya Singh,Finance,Finance Executive,Fresher,0.5,60,49,47,2,95.92,92.48,8.16,99.65,77.22,3.37,1.68,91.66,58.29,High,Moderate,Positive Review
+EMP0305,Sravani Sharma,HR,Recruiter,Experienced,5.0,90,35,20,15,57.14,69.93,9.41,83.13,57.35,2.84,6.72,65.61,66.03,Medium,Moderate,Needs Improvement
+EMP0306,Harsha Gupta,Sales,Sales Executive,Experienced,5.3,60,37,30,7,81.08,93.35,8.61,97.9,66.87,2.54,5.85,83.57,58.11,High,Moderate,Positive Review
+EMP0307,Kiran Singh,Marketing,Digital Marketer,Experienced,1.7,60,35,19,16,54.29,65.27,7.08,65.37,97.9,1.85,3.18,69.61,52.46,Medium,Moderate,Needs Improvement
+EMP0308,Divya Reddy,HR,Recruiter,Experienced,6.5,60,30,29,1,96.67,86.73,10.3,97.15,88.04,1.91,2.62,93.14,46.31,High,Moderate,Positive Review
+EMP0309,Sai Gupta,Sales,Sales Executive,Fresher,0.4,60,12,6,6,50.0,80.59,8.49,69.68,98.03,0.69,9.56,71.52,47.94,Medium,Moderate,Needs Improvement
+EMP0310,Kiran Rao,Marketing,Marketing Executive,Fresher,0.9,30,35,26,9,74.29,72.67,8.41,78.36,95.97,0.62,2.93,80.48,44.15,High,Moderate,Positive Review
+EMP0311,Sravani Krishna,HR,HR Executive,Experienced,1.1,90,15,8,7,53.33,92.74,8.03,99.09,87.87,0.57,5.29,79.32,41.0,Medium,Moderate,Positive Review
+EMP0312,Sravani Kumar,IT,Python Developer,Fresher,0.6,60,39,31,8,79.49,88.33,8.63,66.51,78.25,2.7,5.49,77.26,59.72,Medium,Moderate,Positive Review
+EMP0313,Ravi Krishna,Finance,Finance Executive,Experienced,1.1,90,19,17,2,89.47,78.19,9.5,61.84,90.4,0.62,5.63,81.1,38.98,High,Underloaded,Positive Review
+EMP0314,Manoj Rao,Sales,Business Analyst,Fresher,0.7,60,31,21,10,67.74,66.02,8.26,79.24,83.12,0.41,3.6,74.2,43.17,Medium,Moderate,Needs Improvement
+EMP0315,Divya Naidu,IT,Python Developer,Fresher,0.4,60,36,35,1,97.22,82.31,4.81,85.42,54.54,0.11,1.52,81.36,29.4,High,Underloaded,Positive Review
+EMP0316,Nikhil Naidu,HR,Recruiter,Experienced,5.9,90,35,23,12,65.71,92.56,10.2,70.04,78.2,1.26,6.91,73.94,58.02,Medium,Moderate,Needs Improvement
+EMP0317,Tarun Patel,Finance,Accountant,Experienced,3.6,60,35,33,2,94.29,68.56,6.32,61.56,51.8,0.61,8.8,71.62,45.43,Medium,Moderate,Needs Improvement
+EMP0318,Tarun Verma,Finance,Accountant,Fresher,0.3,30,38,26,12,68.42,90.17,8.04,82.53,71.38,1.14,8.56,75.95,57.26,Medium,Moderate,Positive Review
+EMP0319,Kiran Sharma,IT,Software Tester,Experienced,2.6,90,16,15,1,93.75,98.13,7.79,91.21,73.82,1.74,2.84,88.79,35.19,High,Underloaded,Positive Review
+EMP0320,Pooja Reddy,Sales,Sales Associate,Experienced,7.5,60,50,31,19,62.0,85.78,9.01,61.31,81.8,1.28,3.66,70.34,59.51,Medium,Moderate,Needs Improvement
+EMP0321,Ananya Naidu,Marketing,SEO Analyst,Experienced,10.7,90,10,7,3,70.0,93.38,7.47,87.74,88.56,2.29,2.36,82.58,38.44,High,Underloaded,Positive Review
+EMP0322,Nikhil Kumar,IT,Data Analyst,Experienced,10.6,60,32,15,17,46.88,75.15,9.05,97.24,69.59,1.91,5.79,69.39,59.94,Medium,Moderate,Needs Improvement
+EMP0323,Ravi Krishna,Sales,Sales Executive,Fresher,0.5,60,15,7,8,46.67,99.06,7.2,72.16,61.52,0.01,7.56,64.61,41.56,Medium,Moderate,Needs Improvement
+EMP0324,Teja Naidu,Sales,Sales Associate,Fresher,0.9,30,47,40,7,85.11,87.42,6.87,76.64,87.95,2.13,9.06,84.05,62.17,High,Moderate,Positive Review
+EMP0325,Akhil Reddy,Sales,Sales Associate,Fresher,0.7,60,36,22,14,61.11,69.39,6.49,90.5,77.12,0.52,4.43,73.7,45.84,Medium,Moderate,Needs Improvement
+EMP0326,Sai Kumar,Finance,Accountant,Experienced,5.6,60,19,9,10,47.37,74.42,7.49,80.7,63.44,2.2,5.34,63.78,51.52,Medium,Moderate,Needs Improvement
+EMP0327,Sai Gupta,Sales,Sales Executive,Fresher,0.3,60,34,18,16,52.94,84.6,8.78,66.88,98.62,1.57,2.43,72.59,52.54,Medium,Moderate,Needs Improvement
+EMP0328,Manoj Rao,Marketing,Marketing Executive,Experienced,3.0,60,48,34,14,70.83,97.23,9.06,87.78,86.45,3.02,3.47,82.93,65.24,High,Moderate,Positive Review
+EMP0329,Sneha Singh,Sales,Business Analyst,Experienced,9.9,90,38,20,18,52.63,72.47,6.96,64.75,88.24,2.35,4.92,67.54,59.2,Medium,Moderate,Needs Improvement
+EMP0330,Kiran Verma,Marketing,Marketing Executive,Fresher,0.5,30,26,17,9,65.38,70.71,8.5,91.45,86.72,1.35,1.23,78.03,42.68,Medium,Moderate,Positive Review
+EMP0331,Arjun Kumar,HR,HR Analyst,Fresher,0.8,60,49,44,5,89.8,86.56,8.06,88.25,76.71,1.89,4.87,85.65,56.73,High,Moderate,Positive Review
+EMP0332,Keerthi Naidu,HR,HR Analyst,Experienced,4.4,60,25,23,2,92.0,71.27,11.22,92.0,77.64,1.39,2.19,85.3,43.04,High,Moderate,Positive Review
+EMP0333,Tarun Krishna,Sales,Sales Executive,Fresher,0.8,60,29,24,5,82.76,86.88,9.06,80.06,53.54,1.1,9.42,75.4,52.68,Medium,Moderate,Positive Review
+EMP0334,Sravani Patel,Marketing,Marketing Executive,Experienced,10.4,90,28,22,6,78.57,73.66,7.38,66.51,59.35,0.07,4.52,70.01,37.72,Medium,Underloaded,Needs Improvement
+EMP0335,Nikhil Kumar,Sales,Business Analyst,Experienced,3.1,90,21,17,4,80.95,76.69,7.31,62.73,89.19,1.0,4.89,77.82,38.83,Medium,Underloaded,Positive Review
+EMP0336,Sravani Rao,IT,Data Analyst,Fresher,0.6,30,14,7,7,50.0,72.19,9.69,75.26,99.1,2.75,7.6,71.92,58.3,Medium,Moderate,Needs Improvement
+EMP0337,Arjun Krishna,Finance,Accountant,Experienced,2.3,90,32,22,10,68.75,91.28,7.68,71.05,71.6,3.43,1.61,73.42,54.62,Medium,Moderate,Needs Improvement
+EMP0338,Kiran Verma,IT,Python Developer,Fresher,0.5,60,26,13,13,50.0,84.17,7.42,99.16,77.77,0.66,6.24,74.36,48.03,Medium,Moderate,Needs Improvement
+EMP0339,Tarun Singh,HR,Recruiter,Experienced,3.2,90,21,10,11,47.62,86.19,9.88,85.23,77.48,2.41,2.3,70.27,52.94,Medium,Moderate,Needs Improvement
+EMP0340,Keerthi Krishna,Finance,Finance Executive,Experienced,7.5,60,36,18,18,50.0,98.3,8.13,71.89,54.6,2.1,6.61,63.87,61.97,Medium,Moderate,Needs Improvement
+EMP0341,Keerthi Verma,Marketing,SEO Analyst,Experienced,8.1,90,39,31,8,79.49,89.63,9.11,78.03,83.6,2.04,5.73,81.67,57.58,High,Moderate,Positive Review
+EMP0342,Keerthi Singh,Sales,Sales Executive,Experienced,3.7,90,11,10,1,90.91,98.14,5.79,64.24,57.74,3.31,7.63,77.03,44.96,Medium,Moderate,Positive Review
+EMP0343,Manoj Patel,Sales,Sales Associate,Experienced,10.7,60,31,25,6,80.65,78.07,8.16,75.42,96.81,1.9,9.46,82.99,56.66,High,Moderate,Positive Review
+EMP0344,Vikram Gupta,Sales,Sales Executive,Experienced,3.4,90,18,16,2,88.89,71.6,7.45,86.9,98.85,0.36,1.07,88.29,27.04,High,Underloaded,Positive Review
+EMP0345,Divya Verma,Finance,Financial Analyst,Experienced,5.8,90,44,41,3,93.18,67.95,8.39,92.69,75.64,1.53,9.97,84.89,59.95,High,Moderate,Positive Review
+EMP0346,Divya Sharma,Marketing,Marketing Executive,Experienced,3.5,90,50,29,21,58.0,89.99,8.33,63.66,59.96,3.07,7.65,64.7,74.11,Medium,Overloaded,Needs Improvement
+EMP0347,Sai Reddy,Sales,Sales Executive,Fresher,0.0,30,42,24,18,57.14,74.48,9.88,84.27,83.64,0.28,9.56,73.15,61.78,Medium,Moderate,Needs Improvement
+EMP0348,Sai Naidu,Sales,Sales Associate,Experienced,10.2,60,47,31,16,65.96,82.27,7.67,71.33,89.34,1.39,5.62,75.59,58.47,Medium,Moderate,Positive Review
+EMP0349,Manoj Rao,Marketing,Marketing Executive,Fresher,0.2,30,36,27,9,75.0,67.4,8.75,83.38,76.92,0.94,4.32,76.44,48.76,Medium,Moderate,Positive Review
+EMP0350,Teja Krishna,HR,HR Executive,Fresher,0.8,30,18,8,10,44.44,92.56,7.77,76.45,93.69,2.23,8.5,71.97,56.96,Medium,Moderate,Needs Improvement
+EMP0351,Pooja Kumar,IT,Data Analyst,Fresher,0.4,60,46,41,5,89.13,79.68,9.65,83.95,60.05,2.07,4.67,79.15,58.61,Medium,Moderate,Positive Review
+EMP0352,Sneha Reddy,IT,Web Developer,Fresher,0.4,60,33,32,1,96.97,68.69,8.0,90.58,70.48,2.29,3.34,84.51,46.9,High,Moderate,Positive Review
+EMP0353,Nikhil Verma,Sales,Business Analyst,Fresher,0.1,30,38,19,19,50.0,71.5,8.87,92.57,84.26,0.39,3.6,72.43,51.13,Medium,Moderate,Needs Improvement
+EMP0354,Priya Krishna,HR,HR Analyst,Experienced,4.4,60,36,26,10,72.22,83.74,8.37,74.28,67.69,2.9,8.1,73.33,64.16,Medium,Moderate,Needs Improvement
+EMP0355,Ananya Singh,HR,HR Executive,Experienced,4.4,90,41,37,4,90.24,92.52,6.48,70.86,61.59,1.12,9.13,78.58,52.55,Medium,Moderate,Positive Review
+EMP0356,Nikhil Reddy,Sales,Sales Executive,Fresher,0.1,30,44,28,16,63.64,83.26,9.59,91.78,94.22,1.21,5.16,81.26,59.05,High,Moderate,Positive Review
+EMP0357,Tarun Rao,Finance,Finance Executive,Experienced,5.6,90,31,19,12,61.29,81.07,9.75,75.39,74.47,1.5,7.67,71.08,58.5,Medium,Moderate,Needs Improvement
+EMP0358,Kiran Gupta,Finance,Financial Analyst,Fresher,0.8,30,46,39,7,84.78,83.02,7.3,66.45,54.18,0.07,2.49,72.28,42.3,Medium,Moderate,Needs Improvement
+EMP0359,Tarun Reddy,Finance,Finance Executive,Fresher,0.8,30,23,12,11,52.17,87.21,6.93,68.48,65.55,0.58,3.19,64.85,40.3,Medium,Moderate,Needs Improvement
+EMP0360,Rahul Patel,Sales,Sales Associate,Experienced,3.9,60,24,21,3,87.5,85.02,8.23,99.45,70.74,2.64,8.84,85.93,54.68,High,Moderate,Positive Review
+EMP0361,Ananya Krishna,Finance,Financial Analyst,Experienced,8.5,60,49,41,8,83.67,71.01,5.1,94.82,81.57,1.86,2.04,84.03,48.63,High,Moderate,Positive Review
+EMP0362,Meghana Sharma,HR,HR Executive,Experienced,7.7,60,38,26,12,68.42,99.32,8.0,80.49,55.71,2.68,7.11,72.9,62.71,Medium,Moderate,Needs Improvement
+EMP0363,Rahul Rao,Finance,Accountant,Fresher,0.7,60,48,33,15,68.75,65.63,10.88,85.14,84.43,0.89,1.09,76.3,54.47,Medium,Moderate,Positive Review
+EMP0364,Tarun Rao,Marketing,Marketing Executive,Experienced,9.0,90,10,7,3,70.0,95.6,6.78,68.14,56.37,1.0,5.78,69.97,35.97,Medium,Underloaded,Needs Improvement
+EMP0365,Sai Verma,IT,Python Developer,Experienced,6.6,60,28,26,2,92.86,95.89,7.12,75.51,90.18,3.16,2.83,88.31,47.34,High,Moderate,Positive Review
+EMP0366,Meghana Gupta,Sales,Sales Associate,Fresher,0.1,60,31,22,9,70.97,71.36,7.93,89.72,92.4,1.91,9.84,81.07,58.83,High,Moderate,Positive Review
+EMP0367,Sai Krishna,HR,HR Executive,Experienced,6.0,90,22,20,2,90.91,80.17,6.81,74.02,68.63,0.24,4.33,79.51,31.86,Medium,Underloaded,Positive Review
+EMP0368,Kiran Naidu,Marketing,SEO Analyst,Fresher,0.4,60,20,16,4,80.0,89.81,7.24,60.33,60.88,2.32,5.36,71.77,45.71,Medium,Moderate,Needs Improvement
+EMP0369,Manoj Verma,HR,HR Analyst,Experienced,1.1,60,43,38,5,88.37,84.19,9.54,90.07,90.15,1.81,2.26,88.61,52.17,High,Moderate,Positive Review
+EMP0370,Keerthi Naidu,Marketing,Marketing Executive,Fresher,0.6,30,38,25,13,65.79,88.19,8.46,73.88,69.54,0.56,3.32,72.11,47.72,Medium,Moderate,Needs Improvement
+EMP0371,Arjun Gupta,Marketing,Digital Marketer,Experienced,7.7,60,30,24,6,80.0,96.12,10.05,66.26,73.7,2.51,3.44,77.41,53.46,Medium,Moderate,Positive Review
+EMP0372,Ananya Patel,Marketing,SEO Analyst,Fresher,0.2,30,49,38,11,77.55,95.15,9.22,94.75,86.22,2.61,6.02,86.66,66.44,High,Moderate,Positive Review
+EMP0373,Sravani Naidu,IT,Data Analyst,Experienced,7.4,90,21,15,6,71.43,80.78,7.91,81.97,76.66,2.23,7.73,76.77,52.14,Medium,Moderate,Positive Review
+EMP0374,Kiran Gupta,Finance,Financial Analyst,Experienced,3.5,90,39,23,16,58.97,71.68,8.6,87.79,60.94,2.08,3.38,68.58,57.51,Medium,Moderate,Needs Improvement
+EMP0375,Divya Kumar,Finance,Financial Analyst,Experienced,8.3,60,24,22,2,91.67,81.15,8.81,66.02,60.86,1.62,3.38,75.98,41.52,Medium,Moderate,Positive Review
+EMP0376,Sravani Sharma,IT,Data Analyst,Fresher,0.4,30,41,24,17,58.54,84.51,8.9,61.56,83.34,1.13,9.08,69.39,62.9,Medium,Moderate,Needs Improvement
+EMP0377,Manoj Kumar,IT,Data Analyst,Fresher,0.8,60,49,42,7,85.71,80.27,7.26,89.92,90.64,2.47,9.71,87.18,66.37,High,Moderate,Positive Review
+EMP0378,Ananya Reddy,Finance,Financial Analyst,Experienced,10.1,90,21,13,8,61.9,91.19,8.3,92.27,92.9,3.49,3.17,81.64,54.16,High,Moderate,Positive Review
+EMP0379,Harsha Singh,Finance,Accountant,Experienced,1.4,60,22,11,11,50.0,65.78,9.34,82.65,65.64,2.29,3.09,64.44,52.65,Medium,Moderate,Needs Improvement
+EMP0380,Sai Sharma,HR,HR Analyst,Fresher,0.0,30,23,22,1,95.65,89.72,7.34,72.36,56.63,1.79,1.05,79.18,35.13,Medium,Underloaded,Positive Review
+EMP0381,Pooja Kumar,IT,Software Tester,Experienced,11.3,90,14,13,1,92.86,85.54,8.16,90.27,72.11,2.48,4.5,85.93,41.18,High,Moderate,Positive Review
+EMP0382,Manoj Singh,HR,HR Executive,Experienced,3.5,60,28,26,2,92.86,78.27,8.03,74.86,80.93,2.22,5.22,83.19,47.74,High,Moderate,Positive Review
+EMP0383,Vikram Verma,IT,Python Developer,Experienced,5.9,90,13,12,1,92.31,81.14,8.01,97.97,91.64,1.27,8.77,91.88,40.89,High,Moderate,Positive Review
+EMP0384,Teja Kumar,HR,HR Executive,Fresher,0.1,30,20,11,9,55.0,82.51,8.79,87.64,84.86,2.27,3.48,74.75,50.22,Medium,Moderate,Needs Improvement
+EMP0385,Harsha Krishna,IT,Web Developer,Experienced,2.7,90,16,12,4,75.0,71.28,7.56,86.71,91.87,0.59,1.17,81.59,30.3,High,Underloaded,Positive Review
+EMP0386,Harsha Verma,Marketing,Digital Marketer,Experienced,9.6,60,24,22,2,91.67,93.1,10.0,98.44,76.8,1.71,4.62,89.86,45.81,High,Moderate,Positive Review
+EMP0387,Kiran Gupta,Sales,Sales Executive,Experienced,2.7,90,46,42,4,91.3,87.49,8.19,63.8,79.7,2.46,1.6,80.96,53.09,High,Moderate,Positive Review
+EMP0388,Sravani Krishna,Sales,Sales Executive,Fresher,0.2,30,26,20,6,76.92,95.83,7.67,95.32,82.95,0.74,8.77,85.87,47.25,High,Moderate,Positive Review
+EMP0389,Keerthi Verma,Finance,Financial Analyst,Fresher,0.8,30,36,31,5,86.11,75.03,8.32,78.6,92.37,0.22,4.02,84.14,41.77,High,Moderate,Positive Review
+EMP0390,Akhil Gupta,Finance,Accountant,Experienced,1.7,90,21,19,2,90.48,94.84,8.08,97.52,54.26,1.35,1.64,83.84,35.08,High,Underloaded,Positive Review
+EMP0391,Keerthi Patel,Finance,Financial Analyst,Fresher,0.2,60,43,31,12,72.09,66.93,9.36,99.41,58.3,0.4,1.08,74.7,46.3,Medium,Moderate,Needs Improvement
+EMP0392,Ananya Gupta,Finance,Accountant,Experienced,2.7,90,20,13,7,65.0,75.48,5.21,69.3,56.48,0.9,4.2,65.52,36.48,Medium,Underloaded,Needs Improvement
+EMP0393,Kiran Naidu,IT,Data Analyst,Experienced,8.4,60,41,40,1,97.56,70.95,8.22,63.06,99.34,0.95,1.89,85.39,42.27,High,Moderate,Positive Review
+EMP0394,Meghana Verma,Sales,Sales Executive,Fresher,0.7,30,20,15,5,75.0,93.13,8.32,65.49,79.03,1.77,2.3,76.35,41.17,Medium,Moderate,Positive Review
+EMP0395,Harsha Patel,IT,Web Developer,Fresher,0.6,60,32,16,16,50.0,81.09,9.01,62.28,70.93,1.6,7.53,62.97,60.31,Medium,Moderate,Needs Improvement
+EMP0396,Teja Krishna,IT,Python Developer,Fresher,0.5,30,21,18,3,85.71,95.18,7.4,72.56,76.9,2.94,9.91,81.64,55.26,High,Moderate,Positive Review
+EMP0397,Nikhil Verma,Sales,Business Analyst,Experienced,10.8,60,29,13,16,44.83,83.3,10.32,82.38,84.35,2.3,2.05,69.87,57.31,Medium,Moderate,Needs Improvement
+EMP0398,Ravi Verma,IT,Data Analyst,Experienced,9.8,60,25,16,9,64.0,80.89,7.57,90.5,56.3,0.69,9.56,71.23,50.11,Medium,Moderate,Needs Improvement
+EMP0399,Meghana Verma,Marketing,SEO Analyst,Experienced,2.9,90,28,24,4,85.71,82.95,7.71,98.81,96.62,2.6,3.51,91.3,47.97,High,Moderate,Positive Review
+EMP0400,Harsha Gupta,Sales,Business Analyst,Fresher,0.1,60,37,20,17,54.05,94.9,9.1,79.63,70.33,3.16,6.43,70.64,68.3,Medium,Moderate,Needs Improvement
+EMP0401,Harsha Sharma,Finance,Financial Analyst,Experienced,7.3,90,17,11,6,64.71,92.5,7.66,89.18,78.66,1.18,9.9,78.48,49.08,Medium,Moderate,Positive Review
+EMP0402,Tarun Singh,IT,Web Developer,Experienced,1.3,60,40,23,17,57.5,95.59,8.81,69.99,63.16,0.0,8.84,67.75,56.44,Medium,Moderate,Needs Improvement
+EMP0403,Vikram Gupta,Marketing,Marketing Executive,Experienced,9.7,90,29,19,10,65.52,73.12,8.42,67.98,64.7,0.83,9.54,67.07,53.89,Medium,Moderate,Needs Improvement
+EMP0404,Kiran Verma,Sales,Sales Executive,Fresher,0.9,30,17,10,7,58.82,73.34,6.17,96.34,73.4,1.63,7.85,74.02,46.94,Medium,Moderate,Needs Improvement
+EMP0405,Nikhil Gupta,Sales,Business Analyst,Experienced,2.7,90,11,10,1,90.91,82.95,8.4,75.03,85.41,1.66,7.07,84.37,40.22,High,Moderate,Positive Review
+EMP0406,Nikhil Naidu,HR,HR Analyst,Experienced,9.4,60,26,19,7,73.08,86.53,8.19,96.42,75.49,1.75,1.45,81.53,42.96,High,Moderate,Positive Review
+EMP0407,Kiran Gupta,Finance,Accountant,Experienced,1.4,60,42,39,3,92.86,97.49,7.14,73.44,73.28,2.71,9.23,83.8,61.72,High,Moderate,Positive Review
+EMP0408,Keerthi Kumar,IT,Python Developer,Experienced,3.1,90,36,20,16,55.56,78.29,8.76,92.06,69.6,2.63,2.13,71.6,57.83,Medium,Moderate,Needs Improvement
+EMP0409,Kiran Verma,IT,Web Developer,Fresher,0.7,60,41,31,10,75.61,94.98,6.42,89.98,71.56,0.31,3.55,81.1,42.95,High,Moderate,Positive Review
+EMP0410,Sai Kumar,Marketing,Marketing Executive,Experienced,5.6,90,33,15,18,45.45,98.65,6.84,86.71,96.66,0.93,6.5,76.55,53.21,Medium,Moderate,Positive Review
+EMP0411,Nikhil Kumar,IT,Data Analyst,Fresher,0.6,60,47,29,18,61.7,86.69,8.18,74.02,95.65,1.19,5.1,77.02,58.39,Medium,Moderate,Positive Review
+EMP0412,Manoj Rao,IT,Data Analyst,Experienced,8.5,60,26,22,4,84.62,86.79,10.79,99.6,65.59,1.19,1.71,83.93,42.58,High,Moderate,Positive Review
+EMP0413,Sneha Sharma,Marketing,Digital Marketer,Fresher,0.4,60,10,5,5,50.0,99.71,8.36,97.56,72.64,0.69,2.48,75.01,36.1,Medium,Underloaded,Positive Review
+EMP0414,Sai Rao,Finance,Accountant,Fresher,0.2,60,21,13,8,61.9,76.95,8.03,77.95,95.66,0.66,1.05,76.61,36.38,Medium,Underloaded,Positive Review
+EMP0415,Harsha Krishna,HR,HR Analyst,Fresher,0.1,30,18,16,2,88.89,91.39,8.95,92.7,87.85,0.19,1.06,89.96,28.68,High,Underloaded,Positive Review
+EMP0416,Arjun Sharma,Finance,Financial Analyst,Fresher,0.2,60,35,30,5,85.71,94.96,8.18,74.27,87.87,1.03,3.69,84.78,44.68,High,Moderate,Positive Review
+EMP0417,Arjun Kumar,HR,HR Executive,Experienced,2.2,90,34,29,5,85.29,97.91,9.12,92.9,58.67,1.7,2.05,82.43,46.72,High,Moderate,Positive Review
+EMP0418,Tarun Krishna,IT,Python Developer,Fresher,0.6,60,24,17,7,70.83,70.75,8.32,64.66,77.33,3.16,4.1,70.9,53.65,Medium,Moderate,Needs Improvement
+EMP0419,Vikram Kumar,IT,Software Tester,Experienced,9.1,60,13,10,3,76.92,68.7,8.07,87.99,70.54,1.96,9.48,76.86,48.59,Medium,Moderate,Positive Review
+EMP0420,Ananya Patel,IT,Web Developer,Experienced,1.9,90,20,18,2,90.0,68.66,9.18,83.07,73.2,0.42,9.83,80.87,44.15,High,Moderate,Positive Review
+EMP0421,Priya Rao,HR,HR Analyst,Fresher,0.2,60,18,17,1,94.44,92.42,8.98,94.54,61.15,3.06,8.11,85.84,52.54,High,Moderate,Positive Review
+EMP0422,Manoj Patel,Finance,Finance Executive,Fresher,0.7,30,37,37,0,100.0,74.09,9.67,98.79,71.56,1.22,1.45,88.7,42.89,High,Moderate,Positive Review
+EMP0423,Keerthi Patel,IT,Python Developer,Fresher,0.0,30,21,15,6,71.43,72.64,8.03,65.52,84.44,3.14,7.71,73.39,56.86,Medium,Moderate,Needs Improvement
+EMP0424,Tarun Krishna,Marketing,Marketing Executive,Fresher,0.1,60,44,28,16,63.64,77.69,8.22,92.23,66.41,0.73,1.76,73.59,49.26,Medium,Moderate,Needs Improvement
+EMP0425,Rahul Rao,Finance,Financial Analyst,Fresher,0.4,60,23,22,1,95.65,84.8,7.67,83.06,88.09,2.74,3.48,88.99,44.07,High,Moderate,Positive Review
+EMP0426,Akhil Reddy,Marketing,Marketing Executive,Fresher,0.2,60,15,12,3,80.0,67.68,7.71,76.83,80.08,3.28,3.81,77.38,46.47,Medium,Moderate,Positive Review
+EMP0427,Pooja Sharma,IT,Software Tester,Fresher,0.2,30,27,17,10,62.96,97.48,7.52,69.57,75.62,2.71,1.4,72.96,49.09,Medium,Moderate,Needs Improvement
+EMP0428,Meghana Patel,Sales,Sales Executive,Fresher,0.6,60,44,28,16,63.64,84.27,8.6,76.13,91.68,2.85,6.51,76.87,67.62,Medium,Moderate,Positive Review
+EMP0429,Harsha Patel,Sales,Sales Executive,Fresher,0.3,30,10,7,3,70.0,91.25,10.57,71.12,60.85,1.01,6.01,71.18,42.68,Medium,Moderate,Needs Improvement
+EMP0430,Akhil Naidu,Marketing,Marketing Executive,Experienced,1.3,60,25,12,13,48.0,79.67,10.15,66.73,93.97,1.95,3.08,68.93,54.19,Medium,Moderate,Needs Improvement
+EMP0431,Rahul Sharma,Sales,Sales Associate,Fresher,0.5,60,40,39,1,97.5,72.72,8.25,85.19,70.16,2.63,5.78,83.87,56.07,High,Moderate,Positive Review
+EMP0432,Meghana Kumar,Sales,Business Analyst,Fresher,0.6,30,38,25,13,65.79,80.54,8.76,95.74,82.9,0.03,9.49,79.77,54.83,Medium,Moderate,Positive Review
+EMP0433,Manoj Verma,Marketing,Marketing Executive,Fresher,0.2,60,13,11,2,84.62,82.52,6.28,81.9,63.72,3.16,2.94,78.4,40.25,Medium,Moderate,Positive Review
+EMP0434,Ananya Reddy,Sales,Business Analyst,Fresher,0.8,30,12,11,1,91.67,89.95,7.54,87.87,66.22,0.82,2.9,84.1,28.68,High,Underloaded,Positive Review
+EMP0435,Priya Reddy,Finance,Financial Analyst,Fresher,0.8,60,15,10,5,66.67,69.63,9.64,78.18,89.01,3.49,2.72,75.58,51.76,Medium,Moderate,Positive Review
+EMP0436,Priya Patel,Sales,Sales Executive,Experienced,6.1,90,27,14,13,51.85,97.85,6.38,67.25,81.14,0.78,3.76,69.92,43.3,Medium,Moderate,Needs Improvement
+EMP0437,Teja Krishna,HR,Recruiter,Fresher,0.5,60,39,34,5,87.18,69.57,6.08,91.89,86.21,2.42,4.06,85.47,50.39,High,Moderate,Positive Review
+EMP0438,Rahul Singh,Sales,Sales Associate,Fresher,0.7,60,34,28,6,82.35,86.09,10.18,66.52,61.69,0.08,8.51,73.79,50.66,Medium,Moderate,Needs Improvement
+EMP0439,Harsha Patel,Finance,Finance Executive,Experienced,11.7,60,26,15,11,57.69,95.39,7.85,62.02,51.97,2.01,4.54,63.0,51.4,Medium,Moderate,Needs Improvement
+EMP0440,Divya Patel,Marketing,Marketing Executive,Fresher,0.0,60,35,34,1,97.14,92.36,8.81,72.55,62.39,2.44,4.28,81.59,51.37,High,Moderate,Positive Review
+EMP0441,Ananya Singh,Sales,Business Analyst,Experienced,7.2,90,11,5,6,45.45,83.74,9.72,65.28,75.66,0.68,1.84,63.71,38.77,Medium,Underloaded,Needs Improvement
+EMP0442,Sravani Verma,Sales,Business Analyst,Fresher,0.4,60,26,15,11,57.69,76.11,8.45,70.38,54.38,0.31,2.74,62.8,41.2,Medium,Moderate,Needs Improvement
+EMP0443,Sai Sharma,Marketing,Digital Marketer,Experienced,1.6,60,21,13,8,61.9,74.79,9.33,94.83,87.95,2.55,5.36,78.58,54.46,Medium,Moderate,Positive Review
+EMP0444,Manoj Kumar,Finance,Finance Executive,Fresher,0.6,60,28,16,12,57.14,72.3,6.62,71.86,95.54,1.92,7.61,72.69,54.62,Medium,Moderate,Needs Improvement
+EMP0445,Priya Singh,Finance,Accountant,Experienced,4.8,60,11,7,4,63.64,88.79,9.72,67.74,82.08,0.91,8.97,73.05,46.98,Medium,Moderate,Needs Improvement
+EMP0446,Vikram Reddy,Finance,Financial Analyst,Fresher,0.8,60,45,23,22,51.11,68.89,7.05,85.92,93.76,2.77,2.27,73.14,61.28,Medium,Moderate,Needs Improvement
+EMP0447,Sravani Singh,Marketing,Marketing Executive,Experienced,7.0,90,27,13,14,48.15,87.97,7.08,61.4,99.49,0.11,5.0,70.27,43.72,Medium,Moderate,Needs Improvement
+EMP0448,Manoj Kumar,Sales,Sales Associate,Experienced,6.6,60,13,13,0,100.0,92.78,8.08,86.38,78.89,3.03,3.6,90.23,40.52,High,Moderate,Positive Review
+EMP0449,Sneha Verma,Sales,Sales Executive,Experienced,6.1,60,11,8,3,72.73,80.63,9.69,80.03,82.24,0.08,4.87,78.12,34.81,Medium,Underloaded,Positive Review
+EMP0450,Sravani Singh,Sales,Business Analyst,Fresher,0.3,30,20,15,5,75.0,92.28,9.22,60.65,90.92,0.14,9.01,77.98,44.58,Medium,Moderate,Positive Review
+EMP0451,Vikram Verma,Marketing,Marketing Executive,Experienced,11.9,60,10,8,2,80.0,92.33,8.51,80.47,53.05,1.01,1.84,75.23,30.99,Medium,Underloaded,Positive Review
+EMP0452,Harsha Patel,Finance,Financial Analyst,Experienced,11.6,60,12,8,4,66.67,88.68,9.44,83.77,80.16,2.39,6.18,77.62,49.62,Medium,Moderate,Positive Review
+EMP0453,Sai Kumar,Finance,Accountant,Fresher,0.4,30,47,25,22,53.19,65.64,8.75,72.95,83.06,2.28,3.26,67.47,63.74,Medium,Moderate,Needs Improvement
+EMP0454,Sneha Reddy,Sales,Business Analyst,Fresher,0.6,30,31,16,15,51.61,89.55,7.94,64.54,99.85,0.64,6.35,72.59,51.14,Medium,Moderate,Needs Improvement
+EMP0455,Keerthi Naidu,Sales,Business Analyst,Fresher,0.4,60,18,13,5,72.22,65.48,7.8,61.11,81.57,1.49,5.93,70.77,43.9,Medium,Moderate,Needs Improvement
+EMP0456,Tarun Sharma,Sales,Sales Executive,Experienced,2.9,60,36,29,7,80.56,93.19,7.65,75.92,90.3,2.07,2.49,83.73,48.72,High,Moderate,Positive Review
+EMP0457,Rahul Patel,IT,Web Developer,Experienced,1.3,60,30,15,15,50.0,68.15,6.16,96.69,70.33,0.5,7.43,69.48,48.91,Medium,Moderate,Needs Improvement
+EMP0458,Keerthi Reddy,Marketing,Digital Marketer,Fresher,0.3,60,23,20,3,86.96,99.8,9.16,84.22,65.39,2.93,6.53,82.81,53.82,High,Moderate,Positive Review
+EMP0459,Harsha Verma,Finance,Finance Executive,Fresher,0.5,60,32,14,18,43.75,74.52,8.72,85.35,79.67,0.06,7.56,67.75,53.42,Medium,Moderate,Needs Improvement
+EMP0460,Meghana Kumar,Marketing,Digital Marketer,Fresher,0.3,60,32,24,8,75.0,77.0,6.75,65.38,54.72,2.91,9.27,67.82,60.7,Medium,Moderate,Needs Improvement
+EMP0461,Meghana Kumar,HR,HR Executive,Fresher,0.6,30,36,24,12,66.67,90.51,7.58,60.0,85.61,1.25,3.29,73.31,48.48,Medium,Moderate,Needs Improvement
+EMP0462,Sravani Sharma,Marketing,Digital Marketer,Fresher,0.0,30,32,29,3,90.62,96.3,8.3,92.94,94.94,1.94,8.31,93.13,53.87,High,Moderate,Positive Review
+EMP0463,Harsha Sharma,Sales,Sales Associate,Experienced,5.2,90,11,9,2,81.82,78.61,7.64,72.6,54.83,0.62,9.89,72.29,39.8,Medium,Underloaded,Needs Improvement
+EMP0464,Teja Singh,Marketing,SEO Analyst,Experienced,5.9,90,38,19,19,50.0,67.3,7.77,95.65,73.19,1.12,5.29,69.81,55.48,Medium,Moderate,Needs Improvement
+EMP0465,Sai Naidu,Marketing,Digital Marketer,Experienced,4.5,90,11,9,2,81.82,88.88,7.13,85.3,56.42,2.02,7.24,77.4,41.98,Medium,Moderate,Positive Review
+EMP0466,Teja Krishna,IT,Web Developer,Fresher,0.6,30,18,16,2,88.89,79.91,7.56,99.79,54.63,2.73,7.06,81.7,48.06,High,Moderate,Positive Review
+EMP0467,Divya Sharma,HR,Recruiter,Experienced,9.4,90,37,26,11,70.27,86.6,7.6,65.02,98.17,0.38,5.31,78.38,46.98,Medium,Moderate,Positive Review
+EMP0468,Akhil Krishna,HR,HR Analyst,Fresher,0.5,30,37,32,5,86.49,87.82,8.46,93.3,98.77,1.66,1.6,91.46,46.0,High,Moderate,Positive Review
+EMP0469,Nikhil Gupta,HR,HR Analyst,Fresher,0.0,60,36,35,1,97.22,83.31,7.26,83.94,82.65,0.54,9.79,88.17,48.04,High,Moderate,Positive Review
+EMP0470,Kiran Reddy,Sales,Business Analyst,Experienced,7.0,90,16,13,3,81.25,81.32,6.32,67.6,85.09,1.95,4.23,78.81,38.38,Medium,Underloaded,Positive Review
+EMP0471,Rahul Naidu,HR,HR Executive,Experienced,11.0,90,33,32,1,96.97,99.13,7.43,98.66,81.41,3.26,7.08,93.83,56.41,High,Moderate,Positive Review
+EMP0472,Akhil Naidu,Finance,Finance Executive,Experienced,4.4,90,37,36,1,97.3,73.78,8.96,64.82,79.23,3.39,4.4,81.13,57.52,High,Moderate,Positive Review
+EMP0473,Ananya Sharma,Marketing,Digital Marketer,Experienced,1.7,60,28,14,14,50.0,70.81,8.0,64.25,55.71,3.29,8.85,58.11,67.06,Low,Moderate,Needs Improvement
+EMP0474,Divya Kumar,Sales,Sales Executive,Experienced,6.0,60,34,23,11,67.65,78.55,7.21,86.39,72.1,2.27,1.55,75.08,49.16,Medium,Moderate,Positive Review
+EMP0475,Harsha Krishna,Finance,Finance Executive,Experienced,10.0,60,16,13,3,81.25,98.41,7.91,84.07,79.09,1.41,4.04,83.99,38.04,High,Underloaded,Positive Review
+EMP0476,Vikram Gupta,Sales,Sales Associate,Experienced,2.4,60,43,20,23,46.51,86.7,6.69,87.93,60.75,0.15,4.27,66.45,50.5,Medium,Moderate,Needs Improvement
+EMP0477,Harsha Gupta,HR,Recruiter,Fresher,0.1,30,17,11,6,64.71,93.11,7.1,82.63,95.4,1.39,3.67,81.12,39.85,High,Underloaded,Positive Review
+EMP0478,Divya Kumar,Finance,Financial Analyst,Fresher,0.1,30,40,31,9,77.5,67.82,8.09,97.58,87.76,2.05,8.46,83.63,60.92,High,Moderate,Positive Review
+EMP0479,Harsha Sharma,HR,HR Executive,Experienced,1.9,90,20,18,2,90.0,97.05,6.47,67.81,83.92,1.13,9.89,83.99,43.27,High,Moderate,Positive Review
+EMP0480,Teja Singh,HR,HR Analyst,Fresher,0.3,30,15,13,2,86.67,66.41,6.89,76.22,75.81,2.03,9.42,78.3,45.93,Medium,Moderate,Positive Review
+EMP0481,Ravi Kumar,Marketing,SEO Analyst,Experienced,8.4,60,42,22,20,52.38,92.51,6.3,94.95,50.65,0.79,6.1,68.61,54.12,Medium,Moderate,Needs Improvement
+EMP0482,Tarun Rao,Sales,Sales Associate,Fresher,0.3,30,11,9,2,81.82,78.33,9.27,62.18,79.97,3.16,4.45,75.92,47.06,Medium,Moderate,Positive Review
+EMP0483,Kiran Singh,IT,Software Tester,Experienced,3.4,60,42,38,4,90.48,71.89,6.49,70.58,75.18,0.24,2.96,78.89,39.36,Medium,Underloaded,Positive Review
+EMP0484,Kiran Verma,HR,HR Analyst,Fresher,0.8,30,34,24,10,70.59,65.51,7.7,69.9,93.31,0.58,4.74,75.33,45.73,Medium,Moderate,Positive Review
+EMP0485,Meghana Naidu,HR,HR Analyst,Experienced,1.2,90,18,8,10,44.44,93.69,8.55,71.33,91.86,1.9,4.36,70.41,50.4,Medium,Moderate,Needs Improvement
+EMP0486,Meghana Naidu,IT,Python Developer,Fresher,0.6,60,12,7,5,58.33,72.08,8.62,75.47,52.56,1.39,5.61,63.24,44.06,Medium,Moderate,Needs Improvement
+EMP0487,Sai Naidu,Finance,Financial Analyst,Experienced,6.3,60,17,10,7,58.82,71.8,7.75,61.03,77.66,1.82,9.95,66.03,53.68,Medium,Moderate,Needs Improvement
+EMP0488,Harsha Patel,IT,Data Analyst,Fresher,0.2,60,23,22,1,95.65,66.7,7.99,63.92,52.2,0.65,5.87,72.51,37.74,Medium,Underloaded,Needs Improvement
+EMP0489,Ravi Naidu,Sales,Business Analyst,Experienced,8.1,90,10,6,4,60.0,85.62,5.73,97.48,99.2,2.79,7.81,83.01,48.21,High,Moderate,Positive Review
+EMP0490,Manoj Krishna,HR,HR Analyst,Experienced,8.5,90,45,29,16,64.44,99.63,5.86,87.37,97.45,0.5,4.44,83.71,48.54,High,Moderate,Positive Review
+EMP0491,Arjun Kumar,IT,Data Analyst,Fresher,0.5,30,27,22,5,81.48,70.95,7.83,90.64,70.68,2.29,6.22,79.49,51.03,Medium,Moderate,Positive Review
+EMP0492,Harsha Naidu,IT,Data Analyst,Fresher,0.0,30,43,20,23,46.51,98.87,7.54,81.99,98.16,0.4,5.41,76.15,54.88,Medium,Moderate,Positive Review
+EMP0493,Divya Reddy,Sales,Sales Executive,Experienced,2.9,90,29,16,13,55.17,92.91,8.56,79.0,96.12,0.25,3.53,77.03,44.28,Medium,Moderate,Positive Review
+EMP0494,Priya Patel,HR,HR Executive,Fresher,0.3,60,20,18,2,90.0,76.37,10.13,87.49,98.08,2.56,5.41,89.35,49.8,High,Moderate,Positive Review
+EMP0495,Pooja Singh,IT,Python Developer,Fresher,0.6,60,31,17,14,54.84,92.97,9.34,76.8,78.92,2.91,8.24,72.07,67.01,Medium,Moderate,Needs Improvement
+EMP0496,Priya Reddy,Marketing,Digital Marketer,Experienced,10.5,90,46,38,8,82.61,69.9,7.04,76.63,77.43,1.41,5.68,77.91,53.78,Medium,Moderate,Positive Review
+EMP0497,Rahul Kumar,Sales,Sales Executive,Experienced,12.0,90,25,20,5,80.0,91.91,8.56,77.36,56.38,1.43,4.19,75.22,44.2,Medium,Moderate,Positive Review
+EMP0498,Kiran Naidu,IT,Web Developer,Fresher,0.3,30,32,23,9,71.88,79.64,9.79,74.31,79.69,2.01,2.45,75.6,51.67,Medium,Moderate,Positive Review
+EMP0499,Sneha Patel,Sales,Business Analyst,Fresher,0.4,30,32,20,12,62.5,72.86,7.8,61.73,84.97,1.16,7.7,69.48,53.85,Medium,Moderate,Needs Improvement
+EMP0500,Kiran Sharma,Marketing,Marketing Executive,Fresher,0.4,30,30,26,4,86.67,86.35,6.16,79.53,56.66,0.91,4.77,77.33,39.64,Medium,Underloaded,Positive Review
+EMP0501,Harsha Patel,HR,HR Analyst,Experienced,7.6,90,50,28,22,56.0,76.17,8.92,69.7,54.57,1.12,1.94,62.09,57.18,Medium,Moderate,Needs Improvement
+EMP0502,Teja Naidu,HR,HR Executive,Experienced,2.4,60,44,21,23,47.73,66.08,7.81,88.58,68.08,0.44,3.28,65.78,52.59,Medium,Moderate,Needs Improvement
+EMP0503,Sneha Krishna,Finance,Financial Analyst,Experienced,8.1,90,34,16,18,47.06,95.16,9.03,83.88,90.51,1.5,7.75,74.34,61.76,Medium,Moderate,Needs Improvement
+EMP0504,Kiran Verma,Sales,Sales Associate,Fresher,0.8,60,10,6,4,60.0,70.76,8.2,67.25,89.53,1.35,4.92,70.81,40.8,Medium,Moderate,Needs Improvement
+EMP0505,Rahul Rao,HR,HR Analyst,Experienced,7.5,60,30,21,9,70.0,86.54,8.08,68.56,64.16,1.4,8.31,70.66,53.93,Medium,Moderate,Needs Improvement
+EMP0506,Meghana Rao,IT,Web Developer,Experienced,1.2,60,49,40,9,81.63,92.95,6.58,97.31,51.01,0.54,8.98,79.59,55.31,Medium,Moderate,Positive Review
+EMP0507,Pooja Naidu,Marketing,Digital Marketer,Experienced,6.0,60,29,26,3,89.66,96.01,7.08,65.32,81.92,1.12,1.51,82.59,36.23,High,Underloaded,Positive Review
+EMP0508,Sai Patel,HR,Recruiter,Experienced,2.5,90,20,11,9,55.0,69.83,8.74,94.36,75.0,2.36,3.15,72.06,50.09,Medium,Moderate,Needs Improvement
+EMP0509,Sai Gupta,HR,Recruiter,Experienced,9.3,60,16,10,6,62.5,79.37,8.62,72.14,89.09,2.68,7.22,74.09,54.1,Medium,Moderate,Needs Improvement
+EMP0510,Rahul Krishna,IT,Python Developer,Fresher,0.9,30,26,14,12,53.85,98.78,8.21,77.13,81.6,2.54,4.3,73.35,55.06,Medium,Moderate,Needs Improvement
+EMP0511,Arjun Singh,Marketing,SEO Analyst,Experienced,2.6,90,20,16,4,80.0,91.08,7.45,70.77,59.93,2.74,9.18,74.34,53.89,Medium,Moderate,Needs Improvement
+EMP0512,Akhil Singh,IT,Web Developer,Fresher,0.3,60,34,21,13,61.76,91.78,6.44,65.73,82.89,2.25,1.23,72.54,48.48,Medium,Moderate,Needs Improvement
+EMP0513,Priya Gupta,HR,HR Executive,Experienced,9.7,90,25,18,7,72.0,68.82,7.11,92.35,93.77,1.06,8.73,82.05,48.34,High,Moderate,Positive Review
+EMP0514,Sravani Sharma,Sales,Sales Associate,Fresher,0.8,30,43,26,17,60.47,96.91,6.77,63.9,92.67,1.15,1.48,74.84,48.66,Medium,Moderate,Needs Improvement
+EMP0515,Arjun Verma,IT,Data Analyst,Fresher,0.6,30,20,15,5,75.0,69.2,9.09,94.46,56.87,3.33,3.96,74.46,52.74,Medium,Moderate,Needs Improvement
+EMP0516,Divya Reddy,IT,Python Developer,Experienced,8.3,60,39,38,1,97.44,95.49,7.32,71.58,89.16,2.81,9.88,88.61,61.08,High,Moderate,Positive Review
+EMP0517,Ananya Naidu,Sales,Sales Associate,Experienced,7.6,90,17,14,3,82.35,73.83,7.93,62.15,85.87,1.66,8.64,76.9,46.51,Medium,Moderate,Positive Review
+EMP0518,Ananya Patel,HR,HR Analyst,Experienced,5.2,90,50,45,5,90.0,88.68,8.08,85.44,70.09,2.02,3.77,83.68,56.22,High,Moderate,Positive Review
+EMP0519,Sneha Kumar,Sales,Business Analyst,Fresher,0.4,30,14,14,0,100.0,97.64,7.83,78.75,85.28,3.23,2.28,90.65,39.62,High,Underloaded,Positive Review
+EMP0520,Vikram Krishna,IT,Data Analyst,Experienced,4.3,90,32,25,7,78.12,75.72,8.73,73.04,53.55,1.22,8.76,70.35,54.16,Medium,Moderate,Needs Improvement
+EMP0521,Arjun Naidu,Marketing,Digital Marketer,Fresher,0.2,60,24,14,10,58.33,97.97,9.1,75.72,56.96,0.04,5.9,68.28,44.55,Medium,Moderate,Needs Improvement
+EMP0522,Sneha Krishna,IT,Web Developer,Experienced,11.7,60,24,16,8,66.67,77.04,7.2,80.82,72.03,3.08,5.55,73.1,54.39,Medium,Moderate,Needs Improvement
+EMP0523,Arjun Kumar,HR,HR Executive,Experienced,6.6,90,47,23,24,48.94,78.89,5.12,94.77,76.5,1.64,4.7,71.78,57.5,Medium,Moderate,Needs Improvement
+EMP0524,Kiran Reddy,IT,Data Analyst,Fresher,0.7,30,46,41,5,89.13,87.71,6.46,76.76,72.9,0.9,7.77,81.77,52.1,High,Moderate,Positive Review
+EMP0525,Akhil Patel,Sales,Sales Executive,Experienced,6.6,60,43,37,6,86.05,75.91,7.48,60.07,68.82,2.0,5.31,73.73,54.72,Medium,Moderate,Needs Improvement
+EMP0526,Keerthi Kumar,HR,HR Executive,Experienced,10.5,60,11,5,6,45.45,97.03,8.75,93.76,87.11,0.59,2.08,75.68,37.06,Medium,Underloaded,Positive Review
+EMP0527,Meghana Sharma,Finance,Financial Analyst,Experienced,1.7,90,27,23,4,85.19,73.11,6.86,69.69,53.65,2.6,7.4,71.62,52.0,Medium,Moderate,Needs Improvement
+EMP0528,Tarun Sharma,Marketing,SEO Analyst,Fresher,0.2,30,45,43,2,95.56,68.78,9.22,69.31,87.51,0.96,6.62,82.97,53.49,High,Moderate,Positive Review
+EMP0529,Divya Krishna,Sales,Sales Associate,Experienced,1.9,90,22,19,3,86.36,89.03,8.22,90.93,83.58,0.11,5.81,87.21,36.69,High,Underloaded,Positive Review
+EMP0530,Sai Krishna,Finance,Accountant,Experienced,1.4,60,16,11,5,68.75,99.54,8.18,90.18,62.43,1.88,9.93,77.15,52.18,Medium,Moderate,Positive Review
+EMP0531,Kiran Kumar,Finance,Accountant,Fresher,0.8,60,38,32,6,84.21,77.1,8.73,73.49,91.38,0.0,3.77,82.26,42.36,High,Moderate,Positive Review
+EMP0532,Rahul Patel,IT,Data Analyst,Experienced,3.7,90,33,25,8,75.76,71.47,7.39,77.13,53.07,0.78,4.27,69.79,43.97,Medium,Moderate,Needs Improvement
+EMP0533,Sneha Verma,Marketing,Digital Marketer,Fresher,0.4,30,20,19,1,95.0,82.25,7.21,98.14,53.01,1.04,3.68,83.38,33.74,High,Underloaded,Positive Review
+EMP0534,Kiran Rao,IT,Python Developer,Experienced,4.5,90,34,31,3,91.18,97.05,7.66,88.72,64.18,1.14,1.19,84.69,39.02,High,Underloaded,Positive Review
+EMP0535,Sai Naidu,IT,Python Developer,Experienced,9.4,90,10,9,1,90.0,84.06,8.64,66.75,92.7,0.05,5.61,83.97,30.07,High,Underloaded,Positive Review
+EMP0536,Priya Krishna,Marketing,Digital Marketer,Fresher,0.7,30,19,14,5,73.68,65.5,7.55,92.12,99.04,2.12,5.53,83.4,46.24,High,Moderate,Positive Review
+EMP0537,Pooja Rao,Sales,Business Analyst,Experienced,10.7,90,13,11,2,84.62,80.59,9.81,67.77,72.36,2.9,6.89,76.74,50.76,Medium,Moderate,Positive Review
+EMP0538,Tarun Patel,Finance,Financial Analyst,Fresher,0.4,30,10,5,5,50.0,84.15,8.83,63.5,68.87,1.45,1.36,63.22,39.01,Medium,Underloaded,Needs Improvement
+EMP0539,Kiran Krishna,IT,Web Developer,Fresher,0.2,60,16,9,7,56.25,98.94,8.99,94.12,55.79,2.47,5.53,72.01,52.38,Medium,Moderate,Needs Improvement
+EMP0540,Harsha Patel,Finance,Accountant,Experienced,10.1,60,25,25,0,100.0,78.36,9.17,91.01,67.13,2.2,2.73,86.29,42.88,High,Moderate,Positive Review
+EMP0541,Harsha Rao,Finance,Financial Analyst,Experienced,2.6,60,50,37,13,74.0,91.1,8.59,96.96,91.02,1.97,7.04,86.56,64.93,High,Moderate,Positive Review
+EMP0542,Ananya Rao,Marketing,Digital Marketer,Fresher,0.8,60,19,10,9,52.63,85.88,8.98,92.58,69.11,0.46,2.77,71.73,40.4,Medium,Moderate,Needs Improvement
+EMP0543,Kiran Sharma,HR,Recruiter,Fresher,0.2,30,21,16,5,76.19,89.36,9.2,68.16,73.45,2.8,2.62,75.47,48.53,Medium,Moderate,Positive Review
+EMP0544,Divya Rao,HR,HR Executive,Experienced,2.2,90,16,11,5,68.75,71.98,7.49,76.49,53.61,2.02,8.68,67.38,49.85,Medium,Moderate,Needs Improvement
+EMP0545,Manoj Gupta,HR,HR Executive,Experienced,9.0,60,47,26,21,55.32,84.09,8.24,69.26,92.45,1.39,3.21,72.4,57.93,Medium,Moderate,Needs Improvement
+EMP0546,Sneha Kumar,IT,Web Developer,Fresher,0.7,60,13,12,1,92.31,70.66,6.43,98.63,60.29,2.6,5.92,82.64,40.64,High,Moderate,Positive Review
+EMP0547,Sai Sharma,Marketing,Marketing Executive,Fresher,0.8,30,33,16,17,48.48,95.68,6.98,83.97,60.06,3.12,2.03,67.33,57.08,Medium,Moderate,Needs Improvement
+EMP0548,Rahul Sharma,HR,HR Analyst,Fresher,0.0,30,29,22,7,75.86,85.26,9.18,62.18,65.7,1.75,2.95,71.31,47.8,Medium,Moderate,Needs Improvement
+EMP0549,Priya Patel,IT,Python Developer,Experienced,10.6,60,35,33,2,94.29,79.83,8.33,77.79,74.45,1.23,9.19,83.03,52.46,High,Moderate,Positive Review
+EMP0550,Ananya Krishna,Finance,Finance Executive,Fresher,0.5,30,42,29,13,69.05,75.93,7.89,89.0,89.82,2.92,9.87,80.26,69.75,High,Moderate,Positive Review
+EMP0551,Meghana Singh,HR,Recruiter,Fresher,0.7,30,16,10,6,62.5,84.06,7.59,62.5,69.37,2.04,5.18,67.45,46.12,Medium,Moderate,Needs Improvement
+EMP0552,Vikram Rao,Finance,Accountant,Fresher,0.6,30,29,16,13,55.17,91.23,7.95,81.83,60.2,1.02,7.74,68.5,53.43,Medium,Moderate,Needs Improvement
+EMP0553,Divya Naidu,Finance,Finance Executive,Experienced,6.3,60,12,12,0,100.0,90.03,7.9,79.0,94.9,1.84,7.37,91.98,39.42,High,Underloaded,Positive Review
+EMP0554,Vikram Singh,HR,Recruiter,Fresher,0.2,30,43,35,8,81.4,82.88,8.6,77.15,52.69,0.08,4.22,73.38,46.28,Medium,Moderate,Needs Improvement
+EMP0555,Manoj Kumar,Finance,Finance Executive,Fresher,0.3,60,26,24,2,92.31,84.27,8.52,84.01,86.56,2.69,9.78,87.59,56.86,High,Moderate,Positive Review
+EMP0556,Sai Krishna,Marketing,SEO Analyst,Fresher,0.5,30,43,42,1,97.67,83.05,7.21,79.89,58.92,0.38,8.58,81.35,48.75,High,Moderate,Positive Review
+EMP0557,Rahul Patel,Marketing,Digital Marketer,Fresher,0.6,60,49,35,14,71.43,94.91,8.94,63.53,88.84,2.97,2.64,77.33,63.92,Medium,Moderate,Positive Review
+EMP0558,Arjun Naidu,Marketing,SEO Analyst,Experienced,5.7,60,14,12,2,85.71,83.74,7.59,85.41,59.82,0.74,1.37,78.87,28.26,Medium,Underloaded,Positive Review
+EMP0559,Ananya Sharma,HR,HR Analyst,Fresher,0.3,30,20,17,3,85.0,97.5,7.03,70.6,84.81,0.68,1.83,83.23,30.86,High,Underloaded,Positive Review
+EMP0560,Pooja Krishna,Finance,Financial Analyst,Experienced,6.9,60,19,16,3,84.21,69.25,9.19,72.11,76.62,1.98,6.41,77.04,47.49,Medium,Moderate,Positive Review
+EMP0561,Ananya Verma,Marketing,SEO Analyst,Experienced,2.8,90,30,24,6,80.0,98.94,8.39,90.49,79.59,0.67,7.0,85.36,46.83,High,Moderate,Positive Review
+EMP0562,Sravani Kumar,Sales,Sales Associate,Experienced,7.9,60,21,15,6,71.43,83.5,8.21,73.38,75.97,0.69,8.25,74.86,45.72,Medium,Moderate,Needs Improvement
+EMP0563,Nikhil Gupta,Sales,Sales Executive,Experienced,3.0,60,38,25,13,65.79,82.73,8.47,92.2,56.84,0.24,9.04,72.7,54.72,Medium,Moderate,Needs Improvement
+EMP0564,Arjun Verma,Marketing,Digital Marketer,Fresher,0.3,60,18,11,7,61.11,90.8,8.67,61.47,73.74,1.18,9.28,68.81,51.05,Medium,Moderate,Needs Improvement
+EMP0565,Rahul Patel,Marketing,Digital Marketer,Experienced,1.1,90,26,21,5,80.77,67.21,9.3,73.49,58.98,0.98,5.12,71.47,44.93,Medium,Moderate,Needs Improvement
+EMP0566,Ananya Patel,IT,Python Developer,Fresher,0.4,30,27,13,14,48.15,68.72,6.68,93.5,61.99,0.68,5.54,66.03,46.71,Medium,Moderate,Needs Improvement
+EMP0567,Sneha Gupta,Sales,Sales Executive,Fresher,0.7,60,41,41,0,100.0,81.32,7.51,77.0,69.14,2.52,5.93,83.73,54.51,High,Moderate,Positive Review
+EMP0568,Sravani Sharma,Sales,Business Analyst,Fresher,0.8,30,11,7,4,63.64,79.76,9.45,61.6,72.45,2.02,6.14,67.75,47.83,Medium,Moderate,Needs Improvement
+EMP0569,Akhil Naidu,Sales,Sales Executive,Experienced,4.7,90,33,26,7,78.79,95.97,7.45,99.73,93.43,1.98,5.65,90.26,51.53,High,Moderate,Positive Review
+EMP0570,Pooja Krishna,HR,Recruiter,Fresher,0.3,60,34,21,13,61.76,87.08,6.45,78.23,74.1,2.65,3.54,72.76,53.96,Medium,Moderate,Needs Improvement
+EMP0571,Kiran Reddy,IT,Data Analyst,Experienced,4.5,60,33,22,11,66.67,68.97,8.2,66.58,53.19,1.11,2.98,63.62,46.85,Medium,Moderate,Needs Improvement
+EMP0572,Ananya Krishna,Sales,Sales Associate,Fresher,0.5,30,21,20,1,95.24,91.02,6.6,81.31,93.03,2.43,1.09,90.57,36.24,High,Underloaded,Positive Review
+EMP0573,Nikhil Reddy,Sales,Sales Associate,Fresher,0.4,60,35,27,8,77.14,69.41,9.61,76.26,93.99,2.27,9.09,79.97,63.07,Medium,Moderate,Positive Review
+EMP0574,Tarun Reddy,IT,Software Tester,Fresher,0.6,60,24,13,11,54.17,96.81,8.49,90.42,83.82,1.05,2.66,77.04,44.56,Medium,Moderate,Positive Review
+EMP0575,Ravi Verma,IT,Software Tester,Fresher,0.7,30,10,6,4,60.0,89.35,6.22,77.71,92.36,0.72,9.57,76.92,41.32,Medium,Moderate,Positive Review
+EMP0576,Rahul Kumar,Finance,Financial Analyst,Experienced,4.8,60,13,12,1,92.31,93.3,7.64,72.72,50.44,1.34,3.72,77.09,33.05,Medium,Underloaded,Positive Review
+EMP0577,Akhil Naidu,Finance,Financial Analyst,Experienced,1.4,60,18,13,5,72.22,96.96,9.25,65.35,96.77,2.63,9.47,80.35,57.33,High,Moderate,Positive Review
+EMP0578,Nikhil Krishna,HR,HR Executive,Experienced,8.4,60,23,12,11,52.17,80.0,7.57,85.14,60.76,2.2,9.31,66.74,58.65,Medium,Moderate,Needs Improvement
+EMP0579,Divya Kumar,Sales,Business Analyst,Experienced,12.0,60,24,21,3,87.5,67.23,6.35,72.18,99.15,2.25,7.46,83.54,47.52,High,Moderate,Positive Review
+EMP0580,Tarun Reddy,Finance,Accountant,Experienced,11.7,60,21,12,9,57.14,87.01,7.14,85.62,92.53,2.59,5.88,77.59,52.74,Medium,Moderate,Positive Review
+EMP0581,Tarun Krishna,Marketing,SEO Analyst,Experienced,8.2,90,43,37,6,86.05,78.78,6.81,89.69,61.42,0.2,3.7,79.71,42.19,Medium,Moderate,Positive Review
+EMP0582,Ananya Krishna,Finance,Accountant,Fresher,0.4,60,48,39,9,81.25,69.14,10.33,98.16,93.28,2.02,7.07,86.67,65.67,High,Moderate,Positive Review
+EMP0583,Ravi Verma,Finance,Finance Executive,Experienced,1.2,90,47,42,5,89.36,67.71,8.7,70.26,96.7,0.46,8.18,83.17,54.7,High,Moderate,Positive Review
+EMP0584,Divya Rao,HR,HR Executive,Fresher,0.5,60,49,30,19,61.22,83.01,6.21,94.27,73.34,1.26,5.83,75.78,57.65,Medium,Moderate,Positive Review
+EMP0585,Kiran Kumar,Sales,Sales Executive,Fresher,0.6,60,36,25,11,69.44,81.63,8.43,87.89,54.16,3.02,5.33,72.06,61.26,Medium,Moderate,Needs Improvement
+EMP0586,Teja Naidu,HR,HR Executive,Fresher,0.1,30,30,20,10,66.67,95.72,7.9,68.16,91.32,1.95,1.49,77.56,46.82,Medium,Moderate,Positive Review
+EMP0587,Divya Sharma,Finance,Accountant,Fresher,0.9,60,46,31,15,67.39,82.6,8.49,84.6,58.78,1.8,7.44,71.82,63.83,Medium,Moderate,Needs Improvement
+EMP0588,Nikhil Naidu,Sales,Sales Executive,Experienced,11.7,90,16,7,9,43.75,67.64,9.1,75.03,91.03,0.02,5.11,66.97,42.18,Medium,Moderate,Needs Improvement
+EMP0589,Ananya Patel,Finance,Financial Analyst,Fresher,0.3,30,48,45,3,93.75,81.11,6.93,67.37,51.97,0.08,7.97,74.81,49.15,Medium,Moderate,Needs Improvement
+EMP0590,Vikram Naidu,Finance,Financial Analyst,Fresher,0.1,60,40,27,13,67.5,97.75,9.08,78.28,64.51,1.97,2.01,73.98,54.5,Medium,Moderate,Needs Improvement
+EMP0591,Sravani Kumar,HR,HR Analyst,Experienced,7.7,60,38,34,4,89.47,99.53,8.07,96.35,89.26,1.71,9.51,92.65,57.37,High,Moderate,Positive Review
+EMP0592,Sai Gupta,Finance,Finance Executive,Fresher,0.1,30,32,15,17,46.88,84.16,6.17,95.62,63.14,1.65,3.92,68.72,51.04,Medium,Moderate,Needs Improvement
+EMP0593,Meghana Gupta,Finance,Finance Executive,Experienced,11.5,90,28,19,9,67.86,99.96,8.12,63.3,57.73,1.54,5.59,69.0,50.05,Medium,Moderate,Needs Improvement
+EMP0594,Sravani Verma,Finance,Financial Analyst,Fresher,0.2,30,43,27,16,62.79,98.83,7.31,97.79,66.74,2.0,9.19,77.93,64.91,Medium,Moderate,Positive Review
+EMP0595,Keerthi Krishna,Marketing,Marketing Executive,Experienced,1.1,60,11,11,0,100.0,88.79,10.15,97.69,89.41,0.08,5.81,95.09,31.53,High,Underloaded,Positive Review
+EMP0596,Sneha Naidu,HR,HR Executive,Experienced,8.6,60,28,24,4,85.71,99.84,9.37,71.5,76.91,1.87,4.65,82.08,48.8,High,Moderate,Positive Review
+EMP0597,Kiran Kumar,Finance,Accountant,Experienced,2.9,90,47,24,23,51.06,67.02,7.43,71.82,54.53,2.34,2.2,59.51,60.67,Low,Moderate,Needs Improvement
+EMP0598,Ravi Reddy,Marketing,SEO Analyst,Fresher,0.8,30,20,11,9,55.0,78.46,7.67,73.88,71.59,2.74,5.36,67.39,53.52,Medium,Moderate,Needs Improvement
+EMP0599,Priya Singh,Marketing,SEO Analyst,Experienced,9.7,90,31,28,3,90.32,76.83,7.01,90.02,61.8,0.5,2.67,81.09,35.62,High,Underloaded,Positive Review
+EMP0600,Keerthi Naidu,IT,Data Analyst,Fresher,0.2,30,31,22,9,70.97,98.84,8.65,82.85,93.17,0.49,6.12,83.67,47.35,High,Moderate,Positive Review
+EMP0601,Kiran Krishna,Marketing,Marketing Executive,Experienced,10.5,60,40,34,6,85.0,78.02,7.9,75.78,93.35,0.85,9.7,83.74,54.97,High,Moderate,Positive Review
+EMP0602,Sneha Krishna,IT,Software Tester,Experienced,11.5,90,14,10,4,71.43,89.15,7.02,93.5,66.15,3.11,2.45,78.28,43.64,Medium,Moderate,Positive Review
+EMP0603,Akhil Rao,Finance,Finance Executive,Experienced,2.9,90,40,24,16,60.0,90.78,6.27,72.63,74.55,1.12,2.73,71.41,48.14,Medium,Moderate,Needs Improvement
+EMP0604,Arjun Reddy,Sales,Business Analyst,Fresher,0.3,60,21,15,6,71.43,92.28,6.66,80.9,82.05,2.75,4.65,79.58,48.04,Medium,Moderate,Positive Review
+EMP0605,Arjun Singh,Sales,Sales Associate,Fresher,0.0,60,48,39,9,81.25,67.24,9.66,68.44,92.08,0.11,8.59,78.65,57.28,Medium,Moderate,Positive Review
+EMP0606,Vikram Patel,IT,Software Tester,Experienced,6.1,90,12,12,0,100.0,88.7,8.67,64.76,53.45,1.69,2.98,77.86,33.37,Medium,Underloaded,Positive Review
+EMP0607,Divya Rao,Finance,Finance Executive,Experienced,3.8,60,11,6,5,54.55,75.14,7.18,76.45,85.2,0.76,4.3,70.77,36.81,Medium,Underloaded,Needs Improvement
+EMP0608,Kiran Rao,Finance,Financial Analyst,Fresher,0.4,60,13,12,1,92.31,79.64,7.25,77.78,65.16,2.51,4.23,79.99,39.02,Medium,Underloaded,Positive Review
+EMP0609,Teja Sharma,HR,Recruiter,Fresher,0.2,60,34,30,4,88.24,95.04,7.55,87.49,65.64,0.21,7.31,83.42,43.95,High,Moderate,Positive Review
+EMP0610,Nikhil Gupta,Sales,Sales Executive,Experienced,1.1,60,11,7,4,63.64,89.27,9.11,90.65,65.2,2.84,3.65,74.63,47.63,Medium,Moderate,Needs Improvement
+EMP0611,Priya Rao,Marketing,SEO Analyst,Fresher,0.4,30,33,31,2,93.94,94.81,9.25,78.32,69.84,1.51,6.12,84.14,49.86,High,Moderate,Positive Review
+EMP0612,Ananya Verma,HR,HR Executive,Fresher,0.0,60,14,10,4,71.43,90.28,10.75,66.97,77.34,2.5,5.0,74.62,50.63,Medium,Moderate,Needs Improvement
+EMP0613,Arjun Patel,HR,Recruiter,Fresher,0.0,60,16,10,6,62.5,97.54,8.38,62.11,72.31,1.94,3.68,70.11,44.69,Medium,Moderate,Needs Improvement
+EMP0614,Keerthi Singh,IT,Python Developer,Fresher,0.4,60,15,13,2,86.67,68.72,7.07,91.04,90.4,2.69,2.03,86.0,38.45,High,Underloaded,Positive Review
+EMP0615,Teja Naidu,HR,Recruiter,Experienced,8.1,90,38,28,10,73.68,91.77,8.89,70.07,91.19,0.3,8.8,79.87,53.78,Medium,Moderate,Positive Review
+EMP0616,Sai Reddy,Sales,Sales Associate,Experienced,6.5,60,19,11,8,57.89,80.12,7.32,99.96,61.02,0.36,6.27,72.53,41.33,Medium,Moderate,Needs Improvement
+EMP0617,Divya Kumar,Finance,Accountant,Fresher,0.4,30,11,8,3,72.73,81.35,8.32,94.72,91.41,2.19,1.68,84.19,38.29,High,Underloaded,Positive Review
+EMP0618,Pooja Verma,HR,Recruiter,Experienced,2.2,60,36,21,15,58.33,80.57,7.15,95.98,56.68,1.35,8.39,70.67,57.59,Medium,Moderate,Needs Improvement
+EMP0619,Rahul Naidu,HR,HR Analyst,Fresher,0.9,30,41,34,7,82.93,68.94,7.01,85.56,67.05,3.49,3.37,77.52,58.1,Medium,Moderate,Positive Review
+EMP0620,Pooja Rao,Marketing,SEO Analyst,Experienced,4.1,90,20,9,11,45.0,89.38,9.04,89.01,91.82,3.41,9.78,74.36,67.79,Medium,Moderate,Needs Improvement
+EMP0621,Akhil Singh,Sales,Business Analyst,Fresher,0.1,60,20,16,4,80.0,95.78,11.26,70.2,88.39,2.63,6.3,82.01,55.37,High,Moderate,Positive Review
+EMP0622,Divya Gupta,Marketing,SEO Analyst,Experienced,3.3,60,11,10,1,90.91,89.55,9.18,78.37,52.76,1.49,5.22,78.03,37.9,Medium,Underloaded,Positive Review
+EMP0623,Keerthi Patel,Marketing,Marketing Executive,Experienced,11.2,90,19,11,8,57.89,78.93,7.78,96.56,99.05,2.32,8.35,81.01,55.01,High,Moderate,Positive Review
+EMP0624,Divya Sharma,Finance,Accountant,Fresher,0.7,60,35,30,5,85.71,74.39,8.59,72.63,56.26,2.29,1.36,73.38,48.16,Medium,Moderate,Needs Improvement
+EMP0625,Tarun Rao,Sales,Sales Associate,Experienced,7.6,90,40,39,1,97.5,99.41,9.21,89.47,75.05,2.0,2.24,90.17,49.21,High,Moderate,Positive Review
+EMP0626,Ravi Reddy,Marketing,Digital Marketer,Experienced,11.3,90,17,10,7,58.82,84.27,7.98,67.7,55.09,3.19,8.38,63.93,58.56,Medium,Moderate,Needs Improvement
+EMP0627,Tarun Reddy,IT,Data Analyst,Experienced,9.4,90,29,21,8,72.41,86.2,8.51,83.3,84.19,2.64,7.55,80.15,58.73,High,Moderate,Positive Review
+EMP0628,Akhil Singh,Finance,Finance Executive,Fresher,0.8,30,46,22,24,47.83,85.57,10.47,93.61,50.87,0.17,6.15,65.69,60.96,Medium,Moderate,Needs Improvement
+EMP0629,Tarun Verma,Marketing,Marketing Executive,Experienced,10.0,90,42,31,11,73.81,74.94,6.21,93.54,85.78,2.4,9.04,81.9,62.15,High,Moderate,Positive Review
+EMP0630,Keerthi Rao,HR,HR Analyst,Experienced,8.6,60,50,26,24,52.0,69.54,7.56,87.05,92.93,3.37,6.66,73.63,74.04,Medium,Overloaded,Needs Improvement
+EMP0631,Divya Sharma,Finance,Accountant,Experienced,3.0,60,12,9,3,75.0,76.28,9.17,86.91,74.86,3.33,3.7,78.13,48.48,Medium,Moderate,Positive Review
+EMP0632,Tarun Sharma,HR,Recruiter,Fresher,0.0,60,10,5,5,50.0,98.39,8.61,68.4,89.45,2.71,2.96,71.72,47.34,Medium,Moderate,Needs Improvement
+EMP0633,Akhil Patel,Sales,Business Analyst,Experienced,7.8,90,35,25,10,71.43,65.51,7.26,90.15,62.67,3.13,6.17,73.03,60.22,Medium,Moderate,Needs Improvement
+EMP0634,Sneha Naidu,IT,Python Developer,Experienced,4.9,60,10,9,1,90.0,75.83,7.3,77.92,70.27,3.44,3.63,79.92,41.81,Medium,Moderate,Positive Review
+EMP0635,Keerthi Sharma,Finance,Finance Executive,Fresher,0.3,30,32,29,3,90.62,81.02,8.61,67.87,97.36,0.72,6.52,85.18,45.6,High,Moderate,Positive Review
+EMP0636,Kiran Reddy,HR,Recruiter,Fresher,0.2,60,29,20,9,68.97,98.1,7.61,87.07,65.08,0.66,3.73,76.89,42.29,Medium,Moderate,Positive Review
+EMP0637,Kiran Patel,HR,HR Executive,Experienced,2.0,60,34,25,9,73.53,82.96,7.8,78.09,86.68,2.94,5.9,79.37,58.84,Medium,Moderate,Positive Review
+EMP0638,Tarun Kumar,IT,Data Analyst,Fresher,0.1,30,27,17,10,62.96,87.95,6.98,81.49,83.86,2.39,6.66,76.57,54.48,Medium,Moderate,Positive Review
+EMP0639,Sravani Reddy,Finance,Accountant,Fresher,0.2,60,35,25,10,71.43,96.18,9.34,99.66,58.18,2.42,7.07,78.89,61.49,Medium,Moderate,Positive Review
+EMP0640,Akhil Singh,Finance,Financial Analyst,Fresher,0.9,30,44,25,19,56.82,69.61,8.28,95.48,63.75,0.78,8.71,70.14,61.4,Medium,Moderate,Needs Improvement
+EMP0641,Manoj Verma,Sales,Sales Executive,Experienced,10.0,60,13,10,3,76.92,80.05,6.0,90.49,96.81,3.29,2.57,85.76,41.42,High,Moderate,Positive Review
+EMP0642,Rahul Kumar,HR,HR Executive,Experienced,10.6,90,18,14,4,77.78,81.59,7.34,95.03,63.57,0.01,2.46,79.11,29.42,Medium,Underloaded,Positive Review
+EMP0643,Divya Reddy,IT,Data Analyst,Experienced,4.8,90,15,13,2,86.67,65.98,9.59,65.84,91.15,0.82,6.87,79.48,40.56,Medium,Moderate,Positive Review
+EMP0644,Ananya Sharma,IT,Software Tester,Experienced,5.5,90,47,22,25,46.81,96.83,6.43,70.79,90.98,3.5,2.9,71.35,66.7,Medium,Moderate,Needs Improvement
+EMP0645,Keerthi Krishna,Marketing,SEO Analyst,Fresher,0.2,30,23,19,4,82.61,73.29,8.11,85.21,99.42,1.21,1.56,86.06,36.88,High,Underloaded,Positive Review
+EMP0646,Tarun Naidu,Sales,Sales Executive,Fresher,0.7,60,12,6,6,50.0,74.51,7.83,92.64,68.92,0.31,4.08,69.07,36.72,Medium,Underloaded,Needs Improvement
+EMP0647,Rahul Verma,HR,HR Analyst,Experienced,11.8,60,13,9,4,69.23,70.83,7.63,62.27,56.02,2.03,9.36,64.43,49.56,Medium,Moderate,Needs Improvement
+EMP0648,Rahul Krishna,Marketing,Digital Marketer,Fresher,0.4,30,14,10,4,71.43,89.8,7.81,89.27,58.7,1.26,6.74,75.46,42.14,Medium,Moderate,Positive Review
+EMP0649,Meghana Rao,Marketing,Marketing Executive,Fresher,0.1,30,15,12,3,80.0,75.5,8.11,94.36,67.24,1.37,9.02,79.73,45.4,Medium,Moderate,Positive Review
+EMP0650,Sneha Kumar,IT,Python Developer,Fresher,0.7,60,45,35,10,77.78,87.05,7.63,76.7,57.22,0.33,1.15,73.76,43.04,Medium,Moderate,Needs Improvement
+EMP0651,Sneha Gupta,Sales,Business Analyst,Experienced,10.6,60,39,22,17,56.41,90.76,8.07,66.5,97.99,2.98,8.77,74.48,69.72,Medium,Moderate,Needs Improvement
+EMP0652,Rahul Rao,Finance,Finance Executive,Fresher,0.4,60,24,11,13,45.83,89.14,5.78,97.82,81.61,1.52,5.73,74.27,48.66,Medium,Moderate,Needs Improvement
+EMP0653,Teja Krishna,HR,Recruiter,Experienced,3.2,60,38,26,12,68.42,90.13,9.83,69.32,90.66,2.06,2.9,77.46,56.35,Medium,Moderate,Positive Review
+EMP0654,Keerthi Krishna,IT,Software Tester,Fresher,0.2,30,37,18,19,48.65,85.24,7.55,83.91,86.95,0.1,5.87,72.53,50.66,Medium,Moderate,Needs Improvement
+EMP0655,Nikhil Verma,Marketing,Digital Marketer,Experienced,1.6,60,27,15,12,55.56,86.94,5.78,82.63,95.84,2.8,5.06,77.1,53.61,Medium,Moderate,Positive Review
+EMP0656,Sai Singh,Sales,Sales Executive,Fresher,0.6,60,36,30,6,83.33,86.66,4.88,63.27,60.89,0.88,8.49,73.21,46.6,Medium,Moderate,Needs Improvement
+EMP0657,Ravi Naidu,Sales,Sales Executive,Fresher,0.4,30,35,26,9,74.29,87.1,6.82,75.03,54.96,2.18,5.02,71.56,52.44,Medium,Moderate,Needs Improvement
+EMP0658,Sneha Krishna,Finance,Accountant,Experienced,9.6,60,18,10,8,55.56,79.22,8.14,97.06,85.52,1.47,5.66,76.97,47.3,Medium,Moderate,Positive Review
+EMP0659,Sneha Rao,HR,Recruiter,Experienced,1.9,90,15,10,5,66.67,87.09,7.39,72.26,98.11,3.38,3.6,78.99,48.78,Medium,Moderate,Positive Review
+EMP0660,Vikram Naidu,IT,Python Developer,Experienced,6.3,60,10,8,2,80.0,86.51,9.86,95.7,53.93,1.16,3.23,78.38,36.08,Medium,Underloaded,Positive Review
+EMP0661,Divya Patel,Sales,Business Analyst,Experienced,11.9,60,44,33,11,75.0,99.86,8.49,85.41,52.08,0.72,9.33,75.6,58.75,Medium,Moderate,Positive Review
+EMP0662,Arjun Kumar,HR,HR Analyst,Experienced,5.0,90,41,26,15,63.41,76.85,8.43,60.28,84.01,2.89,2.32,69.8,59.8,Medium,Moderate,Needs Improvement
+EMP0663,Sai Naidu,Marketing,SEO Analyst,Experienced,2.8,60,23,20,3,86.96,66.1,8.34,95.96,81.19,0.47,2.04,84.64,33.42,High,Underloaded,Positive Review
+EMP0664,Sai Patel,HR,HR Executive,Fresher,0.8,60,15,11,4,73.33,66.3,7.03,63.23,83.62,2.41,4.07,72.32,42.7,Medium,Moderate,Needs Improvement
+EMP0665,Vikram Singh,Finance,Financial Analyst,Experienced,3.4,60,48,42,6,87.5,72.03,8.45,71.57,97.61,0.17,2.35,83.72,44.96,High,Moderate,Positive Review
+EMP0666,Sneha Reddy,IT,Web Developer,Fresher,0.5,60,42,25,17,59.52,78.99,8.39,99.31,76.82,1.76,3.32,76.71,56.86,Medium,Moderate,Positive Review
+EMP0667,Sravani Naidu,HR,HR Analyst,Fresher,0.6,60,36,35,1,97.22,88.31,5.76,79.96,53.61,2.4,5.53,80.67,48.45,High,Moderate,Positive Review
+EMP0668,Teja Kumar,HR,Recruiter,Experienced,9.4,60,15,9,6,60.0,93.67,10.32,81.46,93.0,0.75,6.47,78.67,46.16,Medium,Moderate,Positive Review
+EMP0669,Akhil Naidu,IT,Python Developer,Fresher,0.1,60,44,32,12,72.73,67.55,6.5,92.15,90.89,3.43,5.52,81.35,63.72,High,Moderate,Positive Review
+EMP0670,Rahul Gupta,Marketing,Marketing Executive,Experienced,6.0,90,42,22,20,52.38,84.14,8.77,81.85,54.47,1.46,8.68,65.03,65.46,Medium,Moderate,Needs Improvement
+EMP0671,Keerthi Gupta,Marketing,Digital Marketer,Fresher,0.8,30,41,36,5,87.8,67.77,6.98,60.64,80.81,3.36,9.13,76.26,65.07,Medium,Moderate,Positive Review
+EMP0672,Nikhil Patel,Finance,Accountant,Experienced,8.7,60,14,8,6,57.14,89.98,7.87,94.95,56.34,3.03,6.34,71.32,53.35,Medium,Moderate,Needs Improvement
+EMP0673,Rahul Reddy,Marketing,SEO Analyst,Experienced,2.4,60,25,17,8,68.0,69.09,9.27,83.25,53.95,0.67,5.27,68.46,45.61,Medium,Moderate,Needs Improvement
+EMP0674,Priya Naidu,Sales,Sales Executive,Fresher,0.3,60,23,17,6,73.91,85.45,7.83,91.87,67.05,2.82,4.05,78.42,49.94,Medium,Moderate,Positive Review
+EMP0675,Arjun Gupta,HR,HR Analyst,Experienced,1.6,90,49,33,16,67.35,76.67,11.03,69.53,89.7,1.7,4.01,74.88,63.93,Medium,Moderate,Needs Improvement
+EMP0676,Pooja Sharma,Finance,Financial Analyst,Experienced,2.2,90,19,17,2,89.47,68.72,7.66,91.14,58.53,1.57,2.89,79.04,36.56,Medium,Underloaded,Positive Review
+EMP0677,Priya Naidu,Finance,Financial Analyst,Fresher,0.6,60,44,33,11,75.0,84.31,7.17,98.62,68.87,0.9,3.19,80.77,48.23,High,Moderate,Positive Review
+EMP0678,Rahul Sharma,Finance,Financial Analyst,Fresher,0.4,30,29,25,4,86.21,67.68,5.75,86.56,61.88,1.71,3.57,77.43,40.75,Medium,Moderate,Positive Review
+EMP0679,Priya Krishna,Marketing,Marketing Executive,Fresher,0.7,30,46,26,20,56.52,90.97,8.34,74.1,86.13,1.12,9.15,73.49,64.92,Medium,Moderate,Needs Improvement
+EMP0680,Harsha Patel,Sales,Sales Executive,Experienced,2.4,90,26,19,7,73.08,73.2,7.73,64.94,56.18,2.04,7.61,66.84,52.88,Medium,Moderate,Needs Improvement
+EMP0681,Tarun Gupta,Marketing,Marketing Executive,Experienced,4.5,90,27,14,13,51.85,97.01,4.65,61.52,86.43,1.85,2.82,69.69,44.36,Medium,Moderate,Needs Improvement
+EMP0682,Harsha Sharma,IT,Web Developer,Fresher,0.1,60,20,18,2,90.0,92.54,7.53,80.39,65.0,0.53,3.56,81.73,32.54,High,Underloaded,Positive Review
+EMP0683,Divya Gupta,Marketing,SEO Analyst,Experienced,5.1,60,24,22,2,91.67,71.82,9.08,85.53,84.97,0.39,8.65,85.48,43.73,High,Moderate,Positive Review
+EMP0684,Ananya Naidu,HR,HR Analyst,Experienced,6.9,90,37,24,13,64.86,68.79,6.34,95.04,89.16,0.59,5.61,79.07,47.46,Medium,Moderate,Positive Review
+EMP0685,Sneha Rao,Marketing,Digital Marketer,Fresher,0.4,60,44,44,0,100.0,71.12,6.93,88.99,75.27,2.38,2.83,86.73,49.69,High,Moderate,Positive Review
+EMP0686,Ravi Naidu,HR,HR Analyst,Fresher,0.7,60,24,13,11,54.17,94.26,8.57,66.19,65.06,0.87,4.35,65.91,46.32,Medium,Moderate,Needs Improvement
+EMP0687,Arjun Krishna,IT,Data Analyst,Experienced,3.8,60,23,16,7,69.57,72.17,10.12,72.1,73.0,0.98,4.32,71.45,45.83,Medium,Moderate,Needs Improvement
+EMP0688,Nikhil Kumar,Marketing,Marketing Executive,Fresher,0.1,60,15,11,4,73.33,84.66,8.94,66.83,59.88,1.12,6.34,70.04,42.84,Medium,Moderate,Needs Improvement
+EMP0689,Sravani Naidu,Marketing,Digital Marketer,Experienced,3.3,60,16,8,8,50.0,78.63,7.21,70.27,54.63,0.35,2.79,60.52,35.95,Medium,Underloaded,Needs Improvement
+EMP0690,Kiran Sharma,Finance,Finance Executive,Experienced,12.0,90,24,20,4,83.33,70.45,7.73,69.74,92.11,0.73,1.65,80.2,34.34,High,Underloaded,Positive Review
+EMP0691,Keerthi Singh,Finance,Finance Executive,Experienced,8.7,60,32,30,2,93.75,83.26,8.95,97.07,74.18,1.1,8.1,88.11,49.82,High,Moderate,Positive Review
+EMP0692,Vikram Singh,Sales,Business Analyst,Experienced,8.5,60,17,10,7,58.82,97.61,7.15,64.19,63.4,1.82,6.09,67.13,46.89,Medium,Moderate,Needs Improvement
+EMP0693,Kiran Singh,Marketing,Marketing Executive,Experienced,1.2,90,46,41,5,89.13,89.75,7.45,64.23,81.41,0.42,9.87,81.07,54.5,High,Moderate,Positive Review
+EMP0694,Manoj Patel,Marketing,Marketing Executive,Fresher,0.7,30,34,26,8,76.47,96.9,6.73,82.16,58.72,1.33,8.59,76.52,52.46,Medium,Moderate,Positive Review
+EMP0695,Teja Rao,Sales,Sales Associate,Fresher,0.6,30,20,14,6,70.0,78.67,6.77,68.84,86.46,1.75,4.74,75.13,43.14,Medium,Moderate,Positive Review
+EMP0696,Keerthi Gupta,Sales,Sales Associate,Fresher,0.2,60,34,29,5,85.29,68.01,8.72,78.55,58.7,1.18,1.16,74.37,42.11,Medium,Moderate,Needs Improvement
+EMP0697,Manoj Naidu,Marketing,Marketing Executive,Experienced,5.4,90,28,22,6,78.57,88.22,7.49,64.82,92.58,0.55,9.77,80.08,48.17,High,Moderate,Positive Review
+EMP0698,Manoj Rao,Finance,Accountant,Experienced,10.3,60,11,5,6,45.45,95.22,8.6,73.64,94.98,3.29,7.04,72.35,57.75,Medium,Moderate,Needs Improvement
+EMP0699,Meghana Reddy,IT,Python Developer,Fresher,0.6,30,38,29,9,76.32,85.68,6.62,74.58,92.18,0.68,8.44,81.25,50.83,High,Moderate,Positive Review
+EMP0700,Divya Rao,HR,HR Executive,Experienced,7.2,90,36,17,19,47.22,78.44,8.87,77.78,57.08,0.36,5.82,62.01,53.87,Medium,Moderate,Needs Improvement
+EMP0701,Ravi Gupta,IT,Software Tester,Experienced,1.9,60,18,10,8,55.56,78.63,7.86,94.72,94.06,1.23,1.75,78.43,39.76,Medium,Underloaded,Positive Review
+EMP0702,Teja Gupta,HR,HR Analyst,Experienced,9.0,90,31,27,4,87.1,80.49,8.34,79.41,88.9,1.34,4.99,84.63,46.17,High,Moderate,Positive Review
+EMP0703,Pooja Gupta,Sales,Sales Associate,Experienced,5.1,90,49,32,17,65.31,86.04,9.94,72.66,67.11,0.68,6.06,70.71,60.5,Medium,Moderate,Needs Improvement
+EMP0704,Meghana Singh,Sales,Sales Associate,Fresher,0.3,60,14,7,7,50.0,86.63,7.86,80.38,77.29,1.26,1.73,69.91,39.0,Medium,Underloaded,Needs Improvement
+EMP0705,Ravi Krishna,Finance,Accountant,Experienced,3.1,90,50,34,16,68.0,81.33,8.34,80.35,62.16,2.61,2.51,71.63,62.11,Medium,Moderate,Needs Improvement
+EMP0706,Sravani Gupta,Marketing,Digital Marketer,Experienced,3.1,60,13,12,1,92.31,88.27,9.96,64.21,83.6,2.22,8.25,82.5,48.11,High,Moderate,Positive Review
+EMP0707,Divya Naidu,HR,HR Analyst,Fresher,0.7,30,16,10,6,62.5,99.3,9.76,60.29,75.91,0.13,6.12,70.82,41.6,Medium,Moderate,Needs Improvement
+EMP0708,Keerthi Sharma,Finance,Accountant,Fresher,0.8,60,35,26,9,74.29,81.04,8.81,97.8,83.68,0.23,5.19,83.53,46.26,High,Moderate,Positive Review
+EMP0709,Kiran Reddy,Marketing,SEO Analyst,Fresher,0.2,60,22,18,4,81.82,73.99,8.57,80.14,53.01,3.21,6.54,73.02,54.78,Medium,Moderate,Needs Improvement
+EMP0710,Kiran Kumar,HR,Recruiter,Experienced,3.1,90,41,39,2,95.12,72.33,9.31,61.58,87.07,2.9,9.71,81.3,66.06,High,Moderate,Positive Review
+EMP0711,Nikhil Krishna,Marketing,SEO Analyst,Fresher,0.8,60,14,8,6,57.14,89.16,8.87,89.32,75.42,3.47,3.39,74.56,52.79,Medium,Moderate,Needs Improvement
+EMP0712,Keerthi Verma,HR,HR Analyst,Fresher,0.7,30,31,15,16,48.39,79.48,8.32,90.01,84.67,3.47,3.5,72.53,62.29,Medium,Moderate,Needs Improvement
+EMP0713,Akhil Gupta,Marketing,SEO Analyst,Fresher,0.4,30,17,12,5,70.59,94.99,8.8,68.14,93.67,0.21,9.0,79.41,43.6,Medium,Moderate,Positive Review
+EMP0714,Ravi Patel,Sales,Business Analyst,Fresher,0.3,60,47,32,15,68.09,75.47,8.39,89.92,60.41,0.72,2.71,72.73,51.53,Medium,Moderate,Needs Improvement
+EMP0715,Manoj Kumar,IT,Software Tester,Fresher,0.1,30,48,33,15,68.75,78.49,8.16,80.2,99.42,1.63,1.52,80.74,54.28,High,Moderate,Positive Review
+EMP0716,Arjun Patel,Finance,Accountant,Fresher,0.2,60,14,14,0,100.0,91.84,8.25,70.73,79.54,2.53,9.47,86.34,47.61,High,Moderate,Positive Review
+EMP0717,Rahul Gupta,Sales,Sales Associate,Experienced,10.7,90,21,10,11,47.62,86.63,6.78,98.18,93.71,2.48,7.42,77.63,55.81,Medium,Moderate,Positive Review
+EMP0718,Nikhil Kumar,Sales,Sales Associate,Fresher,0.2,30,29,14,15,48.28,85.83,9.67,81.57,98.44,1.69,1.57,74.77,51.77,Medium,Moderate,Needs Improvement
+EMP0719,Sneha Reddy,Marketing,Marketing Executive,Fresher,0.5,30,43,21,22,48.84,68.31,8.0,84.02,53.12,2.52,3.07,61.62,62.27,Medium,Moderate,Needs Improvement
+EMP0720,Ravi Verma,Finance,Accountant,Fresher,0.6,60,39,38,1,97.44,74.38,7.43,92.46,52.77,1.88,1.63,81.57,44.24,High,Moderate,Positive Review
+EMP0721,Priya Reddy,IT,Data Analyst,Experienced,11.3,60,45,38,7,84.44,72.69,9.55,81.88,82.5,2.64,6.6,81.55,64.63,High,Moderate,Positive Review
+EMP0722,Priya Sharma,IT,Web Developer,Experienced,6.9,60,21,11,10,52.38,85.74,7.73,79.3,81.13,0.04,2.75,71.3,37.23,Medium,Underloaded,Needs Improvement
+EMP0723,Sravani Verma,Sales,Business Analyst,Fresher,0.4,60,27,19,8,70.37,94.29,7.44,62.63,85.3,0.83,4.5,75.76,42.73,Medium,Moderate,Positive Review
+EMP0724,Akhil Patel,IT,Data Analyst,Experienced,5.9,60,33,22,11,66.67,70.08,7.15,80.97,98.15,2.13,9.85,78.63,60.51,Medium,Moderate,Positive Review
+EMP0725,Teja Sharma,Marketing,Digital Marketer,Experienced,10.3,60,18,9,9,50.0,93.27,8.16,94.18,84.16,0.18,8.05,76.08,45.58,Medium,Moderate,Positive Review
+EMP0726,Sai Gupta,IT,Software Tester,Experienced,10.3,90,16,8,8,50.0,94.91,8.11,85.22,87.36,0.73,5.83,74.88,43.91,Medium,Moderate,Needs Improvement
+EMP0727,Teja Sharma,Sales,Business Analyst,Fresher,0.7,30,13,7,6,53.85,92.74,7.53,93.66,77.73,3.16,9.34,75.6,58.09,Medium,Moderate,Positive Review
+EMP0728,Nikhil Reddy,Marketing,Digital Marketer,Fresher,0.0,60,16,15,1,93.75,95.38,9.16,79.99,53.07,2.5,6.61,80.38,46.93,High,Moderate,Positive Review
+EMP0729,Manoj Rao,HR,Recruiter,Experienced,11.7,90,46,29,17,63.04,83.17,6.74,89.74,87.51,1.11,5.35,78.85,55.2,Medium,Moderate,Positive Review
+EMP0730,Rahul Gupta,Marketing,Digital Marketer,Fresher,0.3,30,12,10,2,83.33,89.96,8.84,74.65,52.65,2.64,9.6,74.49,51.67,Medium,Moderate,Needs Improvement
+EMP0731,Sravani Krishna,Finance,Finance Executive,Experienced,3.6,60,31,24,7,77.42,79.12,6.89,92.75,55.83,2.3,4.07,76.11,49.1,Medium,Moderate,Positive Review
+EMP0732,Divya Verma,Sales,Sales Executive,Fresher,0.7,30,48,22,26,45.83,67.75,8.63,95.25,53.89,2.47,9.28,63.49,75.49,Medium,Overloaded,Needs Improvement
+EMP0733,Ananya Reddy,HR,HR Analyst,Experienced,4.0,60,37,35,2,94.59,82.61,8.71,94.95,75.09,1.53,4.06,88.01,47.84,High,Moderate,Positive Review
+EMP0734,Sneha Reddy,Marketing,Digital Marketer,Experienced,8.9,90,14,8,6,57.14,92.67,8.28,78.16,65.08,1.34,8.69,69.71,49.11,Medium,Moderate,Needs Improvement
+EMP0735,Manoj Sharma,Sales,Sales Associate,Fresher,0.7,30,23,11,12,47.83,91.92,7.87,82.03,97.22,0.74,5.68,75.34,47.27,Medium,Moderate,Positive Review
+EMP0736,Ravi Krishna,Finance,Financial Analyst,Fresher,0.4,30,19,10,9,52.63,83.79,9.0,97.46,65.42,3.04,7.88,71.71,60.99,Medium,Moderate,Needs Improvement
+EMP0737,Sneha Rao,Marketing,Digital Marketer,Experienced,3.7,90,15,12,3,80.0,83.56,9.06,76.91,60.04,1.07,5.72,74.77,40.53,Medium,Moderate,Needs Improvement
+EMP0738,Nikhil Naidu,Sales,Sales Associate,Experienced,8.2,60,44,33,11,75.0,93.64,9.91,66.87,90.39,2.43,6.0,79.61,64.67,Medium,Moderate,Positive Review
+EMP0739,Sravani Krishna,Sales,Business Analyst,Experienced,8.7,60,20,18,2,90.0,84.23,7.92,84.39,62.79,1.42,7.1,80.93,42.95,High,Moderate,Positive Review
+EMP0740,Rahul Patel,HR,HR Executive,Experienced,3.5,90,40,33,7,82.5,68.17,7.17,79.9,63.15,2.54,2.71,74.86,52.22,Medium,Moderate,Needs Improvement
+EMP0741,Vikram Patel,HR,HR Analyst,Experienced,10.8,90,16,9,7,56.25,80.33,6.36,83.42,76.06,0.52,1.59,71.61,32.34,Medium,Underloaded,Needs Improvement
+EMP0742,Harsha Naidu,Sales,Business Analyst,Experienced,9.0,60,10,8,2,80.0,80.46,5.9,73.87,87.32,3.13,7.81,80.37,46.2,High,Moderate,Positive Review
+EMP0743,Ananya Krishna,IT,Software Tester,Experienced,4.7,60,31,21,10,67.74,92.74,8.97,94.93,52.08,2.91,6.14,74.37,60.66,Medium,Moderate,Needs Improvement
+EMP0744,Manoj Verma,Sales,Sales Associate,Experienced,7.7,60,22,13,9,59.09,84.44,6.54,81.1,82.77,0.82,8.78,74.32,47.35,Medium,Moderate,Needs Improvement
+EMP0745,Priya Kumar,Marketing,Marketing Executive,Fresher,0.3,60,46,34,12,73.91,79.03,9.15,68.31,89.95,2.81,4.74,77.29,64.63,Medium,Moderate,Positive Review
+EMP0746,Sravani Verma,IT,Software Tester,Experienced,4.1,90,41,31,10,75.61,90.93,6.72,86.47,67.78,2.83,3.65,78.67,56.2,Medium,Moderate,Positive Review
+EMP0747,Kiran Patel,Finance,Accountant,Experienced,7.3,90,48,22,26,45.83,72.95,9.2,91.94,63.36,0.86,3.05,65.81,59.04,Medium,Moderate,Needs Improvement
+EMP0748,Kiran Naidu,Marketing,Marketing Executive,Fresher,0.3,60,18,10,8,55.56,89.81,7.68,92.95,92.85,1.45,1.8,79.37,40.64,Medium,Moderate,Positive Review
+EMP0749,Keerthi Kumar,HR,HR Analyst,Experienced,5.8,60,16,11,5,68.75,85.7,9.54,60.69,77.48,3.0,5.27,71.46,53.05,Medium,Moderate,Needs Improvement
+EMP0750,Harsha Reddy,HR,HR Analyst,Experienced,1.0,60,19,12,7,63.16,70.63,8.4,82.53,97.19,0.01,3.14,77.63,35.63,Medium,Underloaded,Positive Review
+EMP0751,Nikhil Patel,IT,Web Developer,Experienced,11.3,60,42,37,5,88.1,92.65,9.07,89.49,94.11,1.52,7.73,90.63,57.69,High,Moderate,Positive Review
+EMP0752,Priya Rao,Sales,Sales Executive,Fresher,0.9,30,14,9,5,64.29,84.53,8.42,72.17,54.32,0.0,5.05,66.8,35.75,Medium,Underloaded,Needs Improvement
+EMP0753,Keerthi Patel,Finance,Financial Analyst,Experienced,10.2,60,43,43,0,100.0,75.04,7.15,66.56,64.26,2.77,9.15,78.96,60.99,Medium,Moderate,Positive Review
+EMP0754,Arjun Patel,IT,Software Tester,Experienced,11.7,90,45,35,10,77.78,74.25,7.45,71.49,75.57,2.82,1.45,75.12,55.64,Medium,Moderate,Positive Review
+EMP0755,Sravani Gupta,Marketing,Digital Marketer,Fresher,0.5,60,49,26,23,53.06,65.53,8.88,65.53,71.31,1.93,6.39,62.61,67.92,Medium,Moderate,Needs Improvement
+EMP0756,Sai Krishna,IT,Software Tester,Fresher,0.2,30,29,27,2,93.1,97.86,6.13,92.2,92.53,1.93,8.43,93.45,48.39,High,Moderate,Positive Review
+EMP0757,Keerthi Singh,Sales,Business Analyst,Experienced,4.3,90,10,5,5,50.0,89.09,7.04,99.93,59.4,0.52,1.89,70.7,32.17,Medium,Underloaded,Needs Improvement
+EMP0758,Teja Kumar,Marketing,Digital Marketer,Fresher,0.5,30,37,21,16,56.76,81.25,7.06,77.33,89.98,2.59,4.84,73.88,59.13,Medium,Moderate,Needs Improvement
+EMP0759,Priya Gupta,Sales,Sales Executive,Fresher,0.3,30,14,7,7,50.0,66.91,9.16,80.35,52.74,1.87,9.42,60.81,55.75,Medium,Moderate,Needs Improvement
+EMP0760,Sai Krishna,IT,Web Developer,Fresher,0.5,60,31,22,9,70.97,83.21,8.63,99.01,98.29,0.75,8.3,86.65,51.89,High,Moderate,Positive Review
+EMP0761,Sneha Naidu,Finance,Financial Analyst,Fresher,0.2,30,25,21,4,84.0,79.18,8.93,96.16,57.83,1.28,6.57,79.77,46.84,Medium,Moderate,Positive Review
+EMP0762,Akhil Kumar,HR,HR Executive,Fresher,0.1,30,29,22,7,75.86,85.7,8.03,88.77,87.26,1.8,3.98,83.41,47.68,High,Moderate,Positive Review
+EMP0763,Kiran Gupta,IT,Web Developer,Fresher,0.8,60,13,9,4,69.23,79.04,7.76,75.44,84.49,2.11,1.97,76.07,39.09,Medium,Underloaded,Positive Review
+EMP0764,Ananya Gupta,Finance,Finance Executive,Experienced,6.6,60,25,15,10,60.0,96.84,9.23,85.36,53.6,3.18,9.62,70.27,66.21,Medium,Moderate,Needs Improvement
+EMP0765,Divya Sharma,HR,Recruiter,Experienced,1.9,90,50,28,22,56.0,90.03,6.74,66.09,63.2,1.5,7.6,65.43,63.93,Medium,Moderate,Needs Improvement
+EMP0766,Nikhil Reddy,HR,Recruiter,Experienced,4.7,60,43,40,3,93.02,80.21,6.8,67.71,59.56,2.69,3.39,76.41,52.76,Medium,Moderate,Positive Review
+EMP0767,Teja Gupta,Sales,Sales Executive,Experienced,9.4,90,50,25,25,50.0,83.75,7.93,86.37,75.53,1.67,8.51,70.54,69.33,Medium,Moderate,Needs Improvement
+EMP0768,Harsha Krishna,Marketing,Digital Marketer,Fresher,0.7,60,40,36,4,90.0,65.13,9.35,72.8,71.09,0.8,2.8,77.24,45.78,Medium,Moderate,Positive Review
+EMP0769,Kiran Sharma,IT,Web Developer,Experienced,1.4,90,40,35,5,87.5,91.78,6.53,92.05,68.86,3.16,1.63,84.62,51.63,High,Moderate,Positive Review
+EMP0770,Kiran Krishna,IT,Web Developer,Experienced,1.6,60,29,16,13,55.17,75.22,7.07,66.91,68.97,3.19,6.54,64.56,61.01,Medium,Moderate,Needs Improvement
+EMP0771,Manoj Gupta,IT,Python Developer,Experienced,5.5,60,36,20,16,55.56,84.81,7.51,76.12,82.46,2.44,6.74,71.81,61.72,Medium,Moderate,Needs Improvement
+EMP0772,Teja Gupta,IT,Data Analyst,Experienced,4.5,90,22,16,6,72.73,70.56,8.12,62.14,72.28,0.17,6.12,69.64,40.02,Medium,Moderate,Needs Improvement
+EMP0773,Arjun Gupta,Finance,Accountant,Experienced,5.2,90,31,19,12,61.29,85.75,7.82,62.9,64.52,3.09,2.32,66.17,55.21,Medium,Moderate,Needs Improvement
+EMP0774,Meghana Patel,Marketing,Marketing Executive,Experienced,8.8,60,25,22,3,88.0,81.58,8.01,77.87,50.35,2.87,4.24,75.09,48.96,Medium,Moderate,Positive Review
+EMP0775,Akhil Reddy,Sales,Business Analyst,Experienced,6.9,60,42,41,1,97.62,97.66,7.76,87.65,95.14,2.98,4.73,94.51,56.4,High,Moderate,Positive Review
+EMP0776,Divya Krishna,Marketing,SEO Analyst,Fresher,0.1,30,47,38,9,80.85,94.74,9.13,71.7,58.37,1.33,4.18,75.03,55.47,Medium,Moderate,Positive Review
+EMP0777,Rahul Krishna,Marketing,Digital Marketer,Experienced,2.5,90,28,16,12,57.14,83.78,7.47,77.18,73.54,0.55,1.28,70.25,39.69,Medium,Underloaded,Needs Improvement
+EMP0778,Ravi Patel,Finance,Financial Analyst,Fresher,0.9,60,24,15,9,62.5,89.29,8.93,66.39,94.81,1.42,5.1,75.57,49.13,Medium,Moderate,Positive Review
+EMP0779,Sravani Rao,Sales,Sales Associate,Fresher,0.6,60,48,38,10,79.17,66.36,8.49,90.67,67.53,1.32,5.8,77.21,57.62,Medium,Moderate,Positive Review
+EMP0780,Teja Rao,Finance,Accountant,Fresher,0.0,60,21,17,4,80.95,73.71,7.54,60.62,58.34,2.12,7.38,69.13,48.55,Medium,Moderate,Needs Improvement
+EMP0781,Ananya Patel,Marketing,Marketing Executive,Experienced,1.2,90,25,15,10,60.0,67.75,9.42,82.03,90.84,3.36,8.13,74.38,65.19,Medium,Moderate,Needs Improvement
+EMP0782,Sravani Patel,Finance,Finance Executive,Fresher,0.5,30,24,11,13,45.83,99.45,7.18,75.34,57.61,2.33,3.56,64.2,51.79,Medium,Moderate,Needs Improvement
+EMP0783,Pooja Naidu,HR,HR Executive,Fresher,0.5,60,50,35,15,70.0,95.22,8.66,80.23,50.9,3.26,1.7,71.57,64.28,Medium,Moderate,Needs Improvement
+EMP0784,Tarun Gupta,Marketing,Marketing Executive,Experienced,8.6,60,41,19,22,46.34,72.18,6.3,79.48,93.91,1.85,9.37,70.39,65.04,Medium,Moderate,Needs Improvement
+EMP0785,Ananya Singh,IT,Python Developer,Experienced,6.3,90,39,20,19,51.28,93.09,8.44,96.43,97.17,1.82,7.09,80.31,63.05,High,Moderate,Positive Review
+EMP0786,Teja Singh,IT,Python Developer,Fresher,0.7,60,33,23,10,69.7,76.82,7.72,75.52,62.11,3.24,5.7,70.32,60.18,Medium,Moderate,Needs Improvement
+EMP0787,Priya Krishna,IT,Data Analyst,Experienced,1.1,90,32,25,7,78.12,67.6,6.52,82.96,81.87,1.95,7.64,78.69,52.45,Medium,Moderate,Positive Review
+EMP0788,Teja Gupta,Sales,Sales Associate,Experienced,4.7,60,41,28,13,68.29,81.1,8.02,71.91,51.65,2.07,5.72,66.96,59.14,Medium,Moderate,Needs Improvement
+EMP0789,Ananya Naidu,Finance,Accountant,Fresher,0.3,60,19,9,10,47.37,68.18,8.25,65.08,67.84,2.07,8.52,60.04,56.91,Medium,Moderate,Needs Improvement
+EMP0790,Ravi Kumar,Marketing,Marketing Executive,Experienced,1.5,60,47,28,19,59.57,98.87,8.55,72.86,99.91,3.49,2.72,78.87,67.37,Medium,Moderate,Positive Review
+EMP0791,Teja Reddy,IT,Software Tester,Fresher,0.3,30,16,7,9,43.75,73.57,7.76,88.81,95.91,1.43,2.72,72.53,43.41,Medium,Moderate,Needs Improvement
+EMP0792,Ananya Sharma,Sales,Business Analyst,Fresher,0.5,60,21,19,2,90.48,67.3,9.07,87.7,78.59,3.18,2.1,83.33,46.57,High,Moderate,Positive Review
+EMP0793,Meghana Krishna,HR,HR Analyst,Fresher,0.5,30,33,25,8,75.76,67.89,6.58,90.09,95.58,1.94,5.74,83.12,50.63,High,Moderate,Positive Review
+EMP0794,Priya Gupta,Sales,Sales Associate,Experienced,9.4,90,31,27,4,87.1,95.34,7.91,85.05,83.45,0.44,9.51,86.91,47.73,High,Moderate,Positive Review
+EMP0795,Sai Rao,HR,HR Analyst,Experienced,2.5,90,40,24,16,60.0,97.68,9.05,68.76,72.15,2.16,7.93,70.88,65.78,Medium,Moderate,Needs Improvement
+EMP0796,Meghana Krishna,IT,Software Tester,Fresher,0.1,30,40,24,16,60.0,93.72,8.91,83.37,75.43,1.11,7.58,74.76,59.77,Medium,Moderate,Needs Improvement
+EMP0797,Manoj Sharma,Marketing,SEO Analyst,Fresher,0.3,30,29,25,4,86.21,79.38,9.59,88.44,52.6,3.01,5.12,77.34,55.97,Medium,Moderate,Positive Review
+EMP0798,Keerthi Rao,Marketing,Marketing Executive,Fresher,0.2,60,33,31,2,93.94,93.62,9.03,73.85,90.39,1.25,1.91,87.98,41.88,High,Moderate,Positive Review
+EMP0799,Meghana Krishna,Finance,Accountant,Experienced,11.6,90,27,15,12,55.56,82.55,7.46,91.2,88.56,0.8,9.3,76.77,52.77,Medium,Moderate,Positive Review
+EMP0800,Harsha Krishna,IT,Data Analyst,Fresher,0.5,30,34,25,9,73.53,86.18,6.42,82.4,74.32,1.77,2.59,77.84,45.73,Medium,Moderate,Positive Review
+EMP0801,Meghana Verma,HR,Recruiter,Fresher,0.7,60,13,7,6,53.85,91.82,6.95,80.74,55.63,3.27,2.65,66.71,47.64,Medium,Moderate,Needs Improvement
+EMP0802,Keerthi Gupta,IT,Software Tester,Fresher,0.2,30,16,14,2,87.5,79.71,7.62,97.74,95.13,3.05,1.64,90.8,40.91,High,Moderate,Positive Review
+EMP0803,Meghana Patel,IT,Web Developer,Experienced,10.4,90,50,39,11,78.0,84.8,8.31,96.49,97.3,0.86,2.18,88.47,50.82,High,Moderate,Positive Review
+EMP0804,Ravi Krishna,Sales,Sales Executive,Experienced,4.3,60,31,18,13,58.06,95.05,8.15,81.86,78.47,1.2,6.05,74.66,52.55,Medium,Moderate,Needs Improvement
+EMP0805,Nikhil Verma,HR,HR Analyst,Fresher,0.1,60,48,23,25,47.92,84.04,7.62,84.53,93.44,2.32,4.91,73.87,66.08,Medium,Moderate,Needs Improvement
+EMP0806,Ravi Verma,HR,HR Executive,Experienced,10.0,90,16,12,4,75.0,89.34,5.71,93.02,52.8,1.68,5.82,76.11,39.65,Medium,Underloaded,Positive Review
+EMP0807,Kiran Sharma,IT,Python Developer,Experienced,2.9,90,13,12,1,92.31,97.0,8.5,72.83,77.62,0.18,1.39,84.47,25.19,High,Underloaded,Positive Review
+EMP0808,Teja Kumar,Marketing,Digital Marketer,Experienced,8.9,90,22,19,3,86.36,76.4,7.71,92.68,70.44,1.14,7.7,82.47,43.83,High,Moderate,Positive Review
+EMP0809,Teja Patel,Finance,Finance Executive,Experienced,1.9,90,36,24,12,66.67,81.97,6.5,98.56,82.08,0.08,4.87,80.79,43.2,High,Moderate,Positive Review
+EMP0810,Ananya Gupta,Sales,Business Analyst,Fresher,0.8,30,39,27,12,69.23,91.73,6.78,99.7,82.95,0.18,1.94,83.65,40.76,High,Moderate,Positive Review
+EMP0811,Arjun Gupta,Finance,Financial Analyst,Experienced,10.7,60,46,26,20,56.52,82.64,6.05,97.94,92.12,2.53,1.7,79.69,56.98,Medium,Moderate,Positive Review
+EMP0812,Keerthi Patel,Finance,Finance Executive,Experienced,2.2,90,34,27,7,79.41,85.57,8.4,95.83,82.66,1.22,9.7,85.25,55.77,High,Moderate,Positive Review
+EMP0813,Sneha Gupta,Finance,Financial Analyst,Experienced,9.8,60,26,18,8,69.23,74.61,9.06,61.25,98.34,1.84,3.73,75.32,49.05,Medium,Moderate,Positive Review
+EMP0814,Ravi Singh,Marketing,Digital Marketer,Fresher,0.3,60,47,38,9,80.85,99.04,7.26,84.27,56.0,1.12,8.81,78.22,58.24,Medium,Moderate,Positive Review
+EMP0815,Ananya Gupta,Sales,Sales Executive,Fresher,0.2,60,34,23,11,67.65,72.27,8.65,86.46,61.82,0.34,6.19,71.59,48.87,Medium,Moderate,Needs Improvement
+EMP0816,Sai Reddy,Finance,Financial Analyst,Fresher,0.5,60,44,32,12,72.73,77.33,8.84,69.36,52.49,0.94,6.89,67.52,57.22,Medium,Moderate,Needs Improvement
+EMP0817,Sai Singh,Sales,Business Analyst,Fresher,0.5,30,29,19,10,65.52,89.29,11.1,70.71,72.75,1.65,7.36,72.19,59.19,Medium,Moderate,Needs Improvement
+EMP0818,Sravani Verma,IT,Software Tester,Experienced,11.3,90,46,37,9,80.43,65.47,5.37,66.49,99.25,0.27,7.11,79.41,47.88,Medium,Moderate,Positive Review
+EMP0819,Meghana Verma,HR,HR Analyst,Fresher,0.2,30,35,20,15,57.14,95.64,7.55,81.62,92.48,1.68,4.36,77.87,53.59,Medium,Moderate,Positive Review
+EMP0820,Ananya Singh,Finance,Accountant,Experienced,6.4,90,22,16,6,72.73,68.7,10.0,87.76,75.96,1.04,4.8,76.69,45.52,Medium,Moderate,Positive Review
+EMP0821,Nikhil Rao,Sales,Sales Associate,Experienced,4.3,60,26,13,13,50.0,83.46,9.71,63.57,71.55,0.61,9.88,63.8,57.05,Medium,Moderate,Needs Improvement
+EMP0822,Meghana Sharma,HR,HR Executive,Fresher,0.5,60,20,12,8,60.0,96.32,6.12,60.97,67.43,2.53,1.72,67.55,43.43,Medium,Moderate,Needs Improvement
+EMP0823,Nikhil Sharma,Finance,Finance Executive,Fresher,0.2,60,23,14,9,60.87,67.16,6.79,62.62,84.53,2.0,4.64,68.17,47.6,Medium,Moderate,Needs Improvement
+EMP0824,Sai Gupta,Marketing,SEO Analyst,Fresher,0.3,60,45,33,12,73.33,82.35,8.9,73.31,53.56,0.31,4.9,69.74,51.57,Medium,Moderate,Needs Improvement
+EMP0825,Sneha Patel,Marketing,Digital Marketer,Experienced,4.9,60,10,9,1,90.0,81.98,5.94,67.27,54.3,2.5,2.77,74.19,33.55,Medium,Underloaded,Needs Improvement
+EMP0826,Divya Patel,Sales,Sales Associate,Experienced,8.6,90,37,25,12,67.57,81.42,8.46,74.71,55.03,1.08,6.97,68.3,54.94,Medium,Moderate,Needs Improvement
+EMP0827,Priya Singh,Marketing,SEO Analyst,Experienced,8.3,60,27,15,12,55.56,71.42,9.41,93.72,76.02,3.01,1.05,72.59,54.7,Medium,Moderate,Needs Improvement
+EMP0828,Ananya Patel,Finance,Finance Executive,Experienced,1.4,90,38,30,8,78.95,67.63,7.7,65.37,82.24,1.19,7.37,74.68,53.05,Medium,Moderate,Needs Improvement
+EMP0829,Priya Sharma,HR,Recruiter,Fresher,0.5,60,32,17,15,53.12,94.18,8.13,78.35,83.85,1.74,1.85,73.27,50.4,Medium,Moderate,Needs Improvement
+EMP0830,Divya Rao,Marketing,Marketing Executive,Fresher,0.3,60,12,8,4,66.67,72.88,7.9,70.28,73.97,1.29,9.22,70.33,46.11,Medium,Moderate,Needs Improvement
+EMP0831,Sai Krishna,Marketing,SEO Analyst,Fresher,0.3,30,25,19,6,76.0,95.4,8.37,87.93,64.57,1.18,3.78,79.03,42.82,Medium,Moderate,Positive Review
+EMP0832,Rahul Reddy,HR,HR Analyst,Fresher,0.0,30,42,30,12,71.43,88.36,8.37,60.51,93.58,1.56,4.09,76.78,54.6,Medium,Moderate,Positive Review
+EMP0833,Ravi Reddy,Finance,Accountant,Fresher,0.1,60,37,18,19,48.65,90.08,8.58,92.53,97.89,3.09,9.4,78.14,72.62,Medium,Overloaded,Positive Review
+EMP0834,Manoj Kumar,IT,Data Analyst,Experienced,10.4,60,32,24,8,75.0,95.14,7.62,63.13,53.63,2.98,2.92,69.71,52.98,Medium,Moderate,Needs Improvement
+EMP0835,Sneha Rao,Marketing,Digital Marketer,Fresher,0.6,60,13,12,1,92.31,69.38,8.18,97.86,70.75,1.14,6.46,84.87,37.06,High,Underloaded,Positive Review
+EMP0836,Divya Verma,HR,HR Analyst,Fresher,0.8,30,29,17,12,58.62,82.28,6.83,98.46,88.48,1.71,4.04,79.59,48.77,Medium,Moderate,Positive Review
+EMP0837,Kiran Gupta,HR,HR Executive,Fresher,0.5,60,10,9,1,90.0,66.97,8.11,82.41,86.43,1.24,6.51,83.76,36.48,High,Underloaded,Positive Review
+EMP0838,Tarun Naidu,Finance,Finance Executive,Experienced,7.4,90,33,30,3,90.91,79.96,5.45,70.89,69.21,2.93,2.34,78.84,45.56,Medium,Moderate,Positive Review
+EMP0839,Kiran Gupta,HR,HR Analyst,Experienced,6.0,90,30,27,3,90.0,77.28,6.17,67.67,53.06,2.07,9.9,73.27,52.48,Medium,Moderate,Needs Improvement
+EMP0840,Keerthi Gupta,Sales,Business Analyst,Experienced,2.8,60,15,11,4,73.33,73.34,6.36,97.67,80.19,0.37,6.15,81.13,34.51,High,Underloaded,Positive Review
+EMP0841,Priya Naidu,Sales,Business Analyst,Fresher,0.5,30,17,13,4,76.47,73.93,8.52,69.32,78.68,2.88,1.26,74.85,43.7,Medium,Moderate,Needs Improvement
+EMP0842,Divya Kumar,IT,Web Developer,Fresher,0.6,60,16,14,2,87.5,82.51,10.16,95.76,95.99,0.19,8.39,90.94,40.97,High,Moderate,Positive Review
+EMP0843,Manoj Kumar,Finance,Financial Analyst,Fresher,0.0,60,28,27,1,96.43,86.78,6.86,76.48,61.19,3.26,5.39,81.18,50.53,High,Moderate,Positive Review
+EMP0844,Divya Krishna,HR,HR Executive,Experienced,7.9,60,42,34,8,80.95,78.8,9.17,60.05,56.01,1.87,7.08,69.17,60.06,Medium,Moderate,Needs Improvement
+EMP0845,Akhil Gupta,Finance,Financial Analyst,Fresher,0.4,60,27,24,3,88.89,86.29,8.73,61.91,92.51,3.49,8.98,82.66,61.19,High,Moderate,Positive Review
+EMP0846,Meghana Verma,Sales,Sales Executive,Fresher,0.7,30,17,8,9,47.06,99.91,7.91,71.24,83.4,0.62,6.22,70.12,44.7,Medium,Moderate,Needs Improvement
+EMP0847,Keerthi Krishna,Sales,Business Analyst,Experienced,10.9,90,27,25,2,92.59,94.67,8.46,92.23,80.13,1.04,8.99,89.7,47.77,High,Moderate,Positive Review
+EMP0848,Akhil Verma,IT,Web Developer,Fresher,0.8,30,31,18,13,58.06,80.69,8.33,72.82,87.22,3.4,4.94,72.44,62.18,Medium,Moderate,Needs Improvement
+EMP0849,Harsha Krishna,Finance,Financial Analyst,Experienced,10.5,90,14,7,7,50.0,90.53,9.45,74.92,57.28,1.42,2.01,64.13,42.87,Medium,Moderate,Needs Improvement
+EMP0850,Ravi Patel,IT,Web Developer,Fresher,0.5,30,26,19,7,73.08,96.02,6.77,93.51,94.14,3.23,1.94,86.89,48.73,High,Moderate,Positive Review
+EMP0851,Ananya Sharma,Sales,Business Analyst,Fresher,0.1,60,36,17,19,47.22,80.75,7.23,70.51,58.24,2.41,5.63,60.83,61.1,Medium,Moderate,Needs Improvement
+EMP0852,Rahul Verma,IT,Web Developer,Fresher,0.2,30,18,15,3,83.33,92.27,5.9,60.8,94.52,1.99,8.31,81.84,44.58,High,Moderate,Positive Review
+EMP0853,Tarun Singh,Sales,Business Analyst,Experienced,9.9,90,21,18,3,85.71,88.43,10.42,61.53,81.07,2.72,5.5,78.91,52.57,Medium,Moderate,Positive Review
+EMP0854,Arjun Patel,IT,Web Developer,Fresher,0.3,60,34,16,18,47.06,90.43,7.61,93.43,70.76,2.68,2.57,71.08,57.53,Medium,Moderate,Needs Improvement
+EMP0855,Priya Gupta,Finance,Accountant,Fresher,0.3,60,17,13,4,76.47,83.12,9.69,98.59,53.68,0.19,9.44,77.3,44.47,Medium,Moderate,Positive Review
+EMP0856,Meghana Kumar,IT,Web Developer,Fresher,0.5,60,44,33,11,75.0,90.89,8.53,79.97,63.61,0.59,6.59,75.78,54.05,Medium,Moderate,Positive Review
+EMP0857,Pooja Kumar,HR,Recruiter,Experienced,8.9,60,38,19,19,50.0,95.84,8.63,97.44,83.91,1.45,7.21,77.21,61.45,Medium,Moderate,Positive Review
+EMP0858,Keerthi Verma,Finance,Financial Analyst,Experienced,4.8,90,29,24,5,82.76,68.5,6.34,61.34,78.02,2.43,8.16,74.08,52.9,Medium,Moderate,Needs Improvement
+EMP0859,Tarun Reddy,IT,Python Developer,Fresher,0.3,60,13,9,4,69.23,65.55,7.7,77.49,63.97,2.04,1.5,69.43,37.94,Medium,Underloaded,Needs Improvement
+EMP0860,Ravi Patel,IT,Web Developer,Experienced,2.6,60,15,14,1,93.33,79.91,7.3,99.42,77.7,3.26,1.05,88.93,38.88,High,Underloaded,Positive Review
+EMP0861,Akhil Patel,IT,Web Developer,Experienced,9.2,60,38,37,1,97.37,66.92,9.85,78.51,90.32,0.63,9.64,86.32,53.55,High,Moderate,Positive Review
+EMP0862,Meghana Verma,IT,Python Developer,Experienced,5.2,90,11,5,6,45.45,87.18,7.3,96.58,60.43,2.33,1.71,68.24,42.79,Medium,Moderate,Needs Improvement
+EMP0863,Teja Reddy,Sales,Sales Executive,Fresher,0.5,60,46,24,22,52.17,93.21,7.34,60.55,96.07,0.45,5.01,71.4,54.56,Medium,Moderate,Needs Improvement
+EMP0864,Priya Krishna,Sales,Sales Associate,Fresher,0.7,60,37,27,10,72.97,84.78,7.92,86.79,98.07,2.11,6.04,84.47,56.72,High,Moderate,Positive Review
+EMP0865,Kiran Gupta,IT,Web Developer,Experienced,1.2,90,17,13,4,76.47,97.77,9.62,93.62,82.4,1.19,5.23,85.44,43.03,High,Moderate,Positive Review
+EMP0866,Manoj Patel,Finance,Finance Executive,Fresher,0.8,60,38,24,14,63.16,76.7,8.16,61.03,67.05,2.81,9.08,65.63,67.64,Medium,Moderate,Needs Improvement
+EMP0867,Sai Reddy,Sales,Sales Executive,Experienced,6.7,90,11,9,2,81.82,75.09,6.48,71.75,69.98,2.98,5.5,75.33,43.09,Medium,Moderate,Positive Review
+EMP0868,Manoj Rao,Marketing,Marketing Executive,Experienced,8.5,60,28,17,11,60.71,98.41,8.99,84.14,96.7,0.71,2.32,81.22,43.87,High,Moderate,Positive Review
+EMP0869,Manoj Patel,Sales,Sales Associate,Experienced,10.4,60,32,19,13,59.38,66.32,7.21,64.28,85.97,2.99,3.31,68.29,56.06,Medium,Moderate,Needs Improvement
+EMP0870,Priya Gupta,HR,Recruiter,Fresher,0.0,60,48,23,25,47.92,68.62,7.62,77.26,61.5,1.81,3.28,61.75,61.09,Medium,Moderate,Needs Improvement
+EMP0871,Manoj Patel,Finance,Accountant,Experienced,11.3,90,41,40,1,97.56,83.93,8.5,94.19,96.48,0.64,4.93,94.4,45.75,High,Moderate,Positive Review
+EMP0872,Ananya Kumar,Marketing,SEO Analyst,Experienced,5.3,60,41,21,20,51.22,93.48,9.91,61.43,76.41,2.32,2.87,66.41,62.68,Medium,Moderate,Needs Improvement
+EMP0873,Tarun Sharma,Marketing,SEO Analyst,Fresher,0.8,60,26,18,8,69.23,79.39,8.87,65.27,84.01,2.95,3.06,73.46,53.28,Medium,Moderate,Needs Improvement
+EMP0874,Manoj Reddy,Marketing,SEO Analyst,Fresher,0.8,60,27,14,13,51.85,65.48,7.01,72.13,84.9,2.77,3.66,67.23,54.15,Medium,Moderate,Needs Improvement
+EMP0875,Sneha Sharma,Marketing,Marketing Executive,Fresher,0.4,30,11,8,3,72.73,79.28,8.88,76.38,64.49,0.05,6.17,72.56,35.26,Medium,Underloaded,Needs Improvement
+EMP0876,Ananya Kumar,HR,HR Executive,Experienced,5.4,60,37,36,1,97.3,71.78,8.37,73.83,67.89,0.03,8.55,80.25,45.97,High,Moderate,Positive Review
+EMP0877,Arjun Krishna,Finance,Finance Executive,Experienced,1.4,90,50,32,18,64.0,86.38,6.38,75.55,70.8,2.61,1.84,71.94,58.64,Medium,Moderate,Needs Improvement
+EMP0878,Arjun Patel,HR,HR Analyst,Experienced,6.6,60,44,22,22,50.0,93.79,7.62,68.4,69.7,1.11,4.6,66.09,57.15,Medium,Moderate,Needs Improvement
+EMP0879,Ravi Naidu,IT,Data Analyst,Experienced,2.7,60,50,30,20,60.0,67.63,7.83,95.86,99.13,1.4,4.74,79.89,60.16,Medium,Moderate,Positive Review
+EMP0880,Sai Gupta,Finance,Financial Analyst,Experienced,5.5,60,42,24,18,57.14,74.42,10.05,92.13,52.21,3.47,2.17,67.25,66.93,Medium,Moderate,Needs Improvement
+EMP0881,Teja Rao,Marketing,Digital Marketer,Experienced,9.8,90,32,16,16,50.0,93.2,9.32,77.29,83.99,2.13,7.92,71.8,64.06,Medium,Moderate,Needs Improvement
+EMP0882,Priya Verma,Marketing,Digital Marketer,Fresher,0.4,30,38,26,12,68.42,87.67,8.96,88.48,58.92,0.28,9.46,73.95,55.84,Medium,Moderate,Needs Improvement
+EMP0883,Manoj Singh,HR,HR Executive,Experienced,3.9,60,10,5,5,50.0,87.0,7.0,99.1,51.87,1.56,2.02,68.29,37.5,Medium,Underloaded,Needs Improvement
+EMP0884,Sravani Reddy,Marketing,Marketing Executive,Experienced,4.9,60,15,14,1,93.33,66.69,9.29,82.53,82.39,0.73,2.31,83.9,31.43,High,Underloaded,Positive Review
+EMP0885,Sravani Patel,Finance,Finance Executive,Experienced,10.9,60,39,39,0,100.0,92.64,6.65,66.86,53.95,2.43,8.06,79.1,54.82,Medium,Moderate,Positive Review
+EMP0886,Ananya Reddy,Marketing,SEO Analyst,Experienced,10.1,60,25,20,5,80.0,94.11,9.43,66.01,51.93,3.08,3.83,71.6,53.36,Medium,Moderate,Needs Improvement
+EMP0887,Manoj Krishna,Finance,Financial Analyst,Experienced,2.4,90,13,12,1,92.31,69.5,8.71,69.36,54.22,0.91,1.17,73.63,28.86,Medium,Underloaded,Needs Improvement
+EMP0888,Sai Singh,Finance,Finance Executive,Fresher,0.0,30,16,9,7,56.25,97.26,8.17,90.3,86.59,2.48,2.8,78.5,46.97,Medium,Moderate,Positive Review
+EMP0889,Sravani Gupta,HR,Recruiter,Experienced,3.3,90,36,25,11,69.44,75.84,5.77,93.56,64.88,2.31,2.23,75.29,48.62,Medium,Moderate,Positive Review
+EMP0890,Sai Naidu,Finance,Financial Analyst,Fresher,0.6,30,30,18,12,60.0,76.02,7.78,64.67,63.66,0.73,5.1,64.49,47.27,Medium,Moderate,Needs Improvement
+EMP0891,Divya Krishna,IT,Web Developer,Experienced,11.0,90,29,25,4,86.21,75.62,7.77,62.5,91.05,0.32,7.07,79.9,42.41,Medium,Moderate,Positive Review
+EMP0892,Rahul Rao,HR,HR Executive,Experienced,1.6,60,23,16,7,69.57,87.28,7.04,68.85,83.85,2.7,5.26,75.61,50.71,Medium,Moderate,Positive Review
+EMP0893,Vikram Gupta,Marketing,Marketing Executive,Experienced,7.8,60,19,16,3,84.21,72.22,7.14,83.57,72.72,2.61,2.92,79.38,41.99,Medium,Moderate,Positive Review
+EMP0894,Sneha Kumar,Finance,Financial Analyst,Fresher,0.0,60,17,15,2,88.24,67.08,6.68,84.44,68.91,2.78,8.87,79.28,49.19,Medium,Moderate,Positive Review
+EMP0895,Sai Krishna,HR,HR Executive,Fresher,0.8,60,12,7,5,58.33,94.93,8.15,99.19,63.41,0.14,7.35,75.31,39.64,Medium,Underloaded,Positive Review
+EMP0896,Priya Krishna,Finance,Finance Executive,Experienced,6.0,60,46,39,7,84.78,66.09,7.95,94.81,56.93,0.45,2.58,77.52,45.41,Medium,Moderate,Positive Review
+EMP0897,Tarun Naidu,HR,Recruiter,Experienced,11.6,60,21,17,4,80.95,92.08,6.79,85.71,66.39,3.01,2.1,80.17,43.83,High,Moderate,Positive Review
+EMP0898,Teja Rao,IT,Data Analyst,Fresher,0.4,30,30,29,1,96.67,65.52,7.46,79.25,66.67,1.57,6.14,80.14,45.16,High,Moderate,Positive Review
+EMP0899,Tarun Patel,Finance,Financial Analyst,Experienced,5.8,60,43,36,7,83.72,67.42,6.66,82.21,86.52,1.87,9.38,81.6,59.28,High,Moderate,Positive Review
+EMP0900,Pooja Krishna,IT,Data Analyst,Fresher,0.9,30,26,23,3,88.46,90.86,6.96,95.72,72.4,1.86,4.74,86.62,43.32,High,Moderate,Positive Review
+EMP0901,Tarun Gupta,Marketing,Digital Marketer,Fresher,0.8,30,25,23,2,92.0,95.19,10.31,99.04,76.62,3.17,1.75,90.39,49.76,High,Moderate,Positive Review
+EMP0902,Kiran Kumar,Finance,Financial Analyst,Experienced,3.1,60,10,6,4,60.0,93.26,6.48,90.52,69.31,3.34,9.2,74.95,54.3,Medium,Moderate,Needs Improvement
+EMP0903,Pooja Singh,Sales,Business Analyst,Fresher,0.9,60,45,39,6,86.67,91.96,5.86,98.95,83.17,1.43,3.52,89.66,47.36,High,Moderate,Positive Review
+EMP0904,Priya Naidu,Marketing,Marketing Executive,Fresher,0.7,60,28,15,13,53.57,83.54,8.0,71.6,81.45,0.41,6.89,69.54,49.0,Medium,Moderate,Needs Improvement
+EMP0905,Vikram Sharma,Finance,Finance Executive,Fresher,0.3,30,41,21,20,51.22,74.18,10.95,82.45,73.76,2.77,2.2,68.11,65.66,Medium,Moderate,Needs Improvement
+EMP0906,Kiran Naidu,Marketing,Digital Marketer,Experienced,4.4,60,18,15,3,83.33,79.15,8.89,95.01,70.77,1.41,1.33,82.48,36.2,High,Underloaded,Positive Review
+EMP0907,Manoj Krishna,Marketing,Digital Marketer,Fresher,0.5,60,14,6,8,42.86,75.63,7.74,70.09,76.71,2.88,1.93,63.04,48.62,Medium,Moderate,Needs Improvement
+EMP0908,Akhil Patel,Marketing,Digital Marketer,Fresher,0.8,60,44,37,7,84.09,78.47,8.6,76.09,89.16,3.37,2.14,82.51,59.58,High,Moderate,Positive Review
+EMP0909,Akhil Patel,Sales,Sales Executive,Fresher,0.4,30,50,48,2,96.0,68.19,9.69,67.96,62.02,2.31,9.19,76.32,67.28,Medium,Moderate,Positive Review
+EMP0910,Divya Reddy,Sales,Sales Associate,Experienced,11.8,90,42,36,6,85.71,66.41,9.33,63.79,50.34,0.54,1.62,68.49,44.54,Medium,Moderate,Needs Improvement
+EMP0911,Teja Reddy,Finance,Accountant,Experienced,12.0,60,21,11,10,52.38,73.43,8.04,74.59,93.67,1.38,4.02,71.41,46.35,Medium,Moderate,Needs Improvement
+EMP0912,Ravi Patel,HR,HR Analyst,Experienced,3.3,60,25,22,3,88.0,85.38,8.81,87.56,78.35,2.39,1.03,85.08,43.08,High,Moderate,Positive Review
+EMP0913,Arjun Verma,Marketing,Digital Marketer,Experienced,11.2,90,46,30,16,65.22,88.24,7.38,62.34,65.27,0.55,2.57,67.96,48.86,Medium,Moderate,Needs Improvement
+EMP0914,Rahul Patel,IT,Software Tester,Experienced,9.4,60,46,43,3,93.48,90.61,7.59,74.68,55.31,2.41,9.81,78.81,63.72,Medium,Moderate,Positive Review
+EMP0915,Tarun Verma,Marketing,Digital Marketer,Fresher,0.7,60,43,22,21,51.16,96.42,8.76,74.38,56.29,2.06,5.73,65.04,64.76,Medium,Moderate,Needs Improvement
+EMP0916,Manoj Naidu,Marketing,Marketing Executive,Experienced,3.2,60,30,22,8,73.33,76.35,5.77,64.44,72.14,0.89,9.18,71.26,48.17,Medium,Moderate,Needs Improvement
+EMP0917,Meghana Krishna,Marketing,Digital Marketer,Fresher,0.1,30,31,17,14,54.84,89.86,6.08,86.78,60.81,2.07,9.22,69.57,58.85,Medium,Moderate,Needs Improvement
+EMP0918,Divya Verma,Marketing,SEO Analyst,Fresher,0.7,30,37,37,0,100.0,65.37,6.99,84.91,70.64,3.01,3.27,83.69,50.1,High,Moderate,Positive Review
+EMP0919,Priya Singh,Sales,Sales Associate,Experienced,11.8,90,17,15,2,88.24,68.0,8.63,60.88,90.84,0.05,6.91,79.01,35.85,Medium,Underloaded,Positive Review
+EMP0920,Sneha Kumar,Sales,Sales Associate,Fresher,0.3,60,50,42,8,84.0,76.99,7.23,64.32,53.48,2.06,5.69,70.4,59.08,Medium,Moderate,Needs Improvement
+EMP0921,Keerthi Sharma,Sales,Business Analyst,Experienced,9.2,60,28,13,15,46.43,69.94,6.7,69.03,51.26,2.53,8.29,56.81,60.97,Low,Moderate,Needs Improvement
+EMP0922,Ananya Verma,Marketing,SEO Analyst,Experienced,9.8,60,21,20,1,95.24,88.53,8.44,95.9,72.36,1.53,8.06,88.68,45.26,High,Moderate,Positive Review
+EMP0923,Arjun Verma,Marketing,SEO Analyst,Fresher,0.1,60,46,40,6,86.96,94.45,9.69,61.13,91.43,2.76,3.33,82.74,60.55,High,Moderate,Positive Review
+EMP0924,Ananya Kumar,Sales,Sales Associate,Fresher,0.6,60,14,7,7,50.0,72.04,9.38,67.15,66.89,1.46,5.58,61.82,48.3,Medium,Moderate,Needs Improvement
+EMP0925,Pooja Gupta,Sales,Sales Executive,Experienced,6.2,90,27,22,5,81.48,95.11,7.23,66.87,52.96,0.37,2.66,72.74,35.09,Medium,Underloaded,Needs Improvement
+EMP0926,Rahul Gupta,Sales,Sales Executive,Fresher,0.3,60,18,12,6,66.67,67.28,7.78,93.01,56.3,3.16,8.78,70.75,57.6,Medium,Moderate,Needs Improvement
+EMP0927,Kiran Sharma,Finance,Finance Executive,Experienced,6.1,60,15,10,5,66.67,69.43,5.81,71.38,58.5,1.17,6.47,66.22,39.4,Medium,Underloaded,Needs Improvement
+EMP0928,Akhil Verma,Marketing,Digital Marketer,Fresher,0.5,60,36,17,19,47.22,65.43,9.43,95.19,52.25,2.56,8.85,63.2,70.35,Medium,Overloaded,Needs Improvement
+EMP0929,Teja Patel,Finance,Finance Executive,Fresher,0.1,30,23,23,0,100.0,94.19,9.76,93.34,67.4,3.12,5.23,89.31,51.21,High,Moderate,Positive Review
+EMP0930,Sravani Gupta,HR,HR Executive,Fresher,0.5,30,33,17,16,51.52,73.17,7.93,78.13,75.86,2.67,5.03,67.5,60.31,Medium,Moderate,Needs Improvement
+EMP0931,Akhil Reddy,Marketing,Digital Marketer,Fresher,0.7,30,23,16,7,69.57,67.2,10.14,84.31,76.91,1.64,3.64,74.73,48.15,Medium,Moderate,Needs Improvement
+EMP0932,Ananya Patel,HR,HR Analyst,Fresher,0.2,60,33,25,8,75.76,79.82,7.73,80.6,58.53,2.32,8.67,73.27,58.84,Medium,Moderate,Needs Improvement
+EMP0933,Akhil Singh,Sales,Business Analyst,Experienced,3.8,90,37,30,7,81.08,89.61,7.71,98.25,88.34,3.39,7.72,88.47,63.66,High,Moderate,Positive Review
+EMP0934,Kiran Verma,IT,Web Developer,Fresher,0.2,60,45,35,10,77.78,80.75,5.97,94.33,97.84,1.75,9.38,87.38,59.71,High,Moderate,Positive Review
+EMP0935,Teja Krishna,Marketing,Digital Marketer,Experienced,7.4,60,35,23,12,65.71,94.14,7.73,62.66,50.08,1.83,4.1,65.31,52.54,Medium,Moderate,Needs Improvement
+EMP0936,Rahul Patel,IT,Data Analyst,Fresher,0.9,60,44,31,13,70.45,69.67,9.24,61.92,88.77,2.0,7.85,72.78,65.08,Medium,Moderate,Needs Improvement
+EMP0937,Sai Reddy,Finance,Financial Analyst,Experienced,2.6,60,14,10,4,71.43,87.06,7.82,91.33,63.42,2.44,1.01,76.75,39.46,Medium,Underloaded,Positive Review
+EMP0938,Ravi Verma,IT,Data Analyst,Experienced,10.6,60,22,12,10,54.55,85.57,8.93,62.56,93.12,3.37,3.22,70.85,56.65,Medium,Moderate,Needs Improvement
+EMP0939,Vikram Singh,HR,HR Analyst,Experienced,6.0,60,36,29,7,80.56,67.51,6.16,83.51,63.07,3.45,3.79,74.97,55.09,Medium,Moderate,Needs Improvement
+EMP0940,Ravi Sharma,HR,Recruiter,Experienced,3.7,90,27,22,5,81.48,69.03,8.33,87.79,72.08,3.31,2.27,78.84,51.04,Medium,Moderate,Positive Review
+EMP0941,Tarun Naidu,HR,Recruiter,Fresher,0.6,30,44,40,4,90.91,72.13,8.94,90.36,76.63,2.24,9.58,84.39,64.29,High,Moderate,Positive Review
+EMP0942,Teja Singh,Sales,Business Analyst,Experienced,2.1,60,36,28,8,77.78,98.74,9.23,63.82,51.13,0.2,1.47,70.77,41.03,Medium,Moderate,Needs Improvement
+EMP0943,Keerthi Sharma,Finance,Financial Analyst,Experienced,11.0,60,38,31,7,81.58,83.29,7.42,75.68,74.5,0.39,4.78,78.59,44.17,Medium,Moderate,Positive Review
+EMP0944,Pooja Gupta,Marketing,SEO Analyst,Experienced,4.5,60,36,31,5,86.11,68.2,8.48,80.56,61.58,0.63,8.29,75.9,50.5,Medium,Moderate,Positive Review
+EMP0945,Manoj Singh,Marketing,Marketing Executive,Experienced,2.5,60,49,47,2,95.92,95.36,6.93,77.06,56.96,0.08,8.82,81.38,50.5,High,Moderate,Positive Review
+EMP0946,Divya Naidu,Finance,Financial Analyst,Experienced,7.1,90,40,24,16,60.0,99.03,6.64,66.13,86.67,0.0,6.37,74.05,48.62,Medium,Moderate,Needs Improvement
+EMP0947,Harsha Reddy,Finance,Financial Analyst,Experienced,11.1,60,26,14,12,53.85,87.81,9.1,72.77,62.61,3.35,9.31,65.86,68.11,Medium,Moderate,Needs Improvement
+EMP0948,Keerthi Reddy,Finance,Finance Executive,Experienced,6.0,60,14,8,6,57.14,82.12,9.24,91.75,83.07,0.38,5.39,76.02,40.96,Medium,Moderate,Positive Review
+EMP0949,Ananya Krishna,Marketing,Digital Marketer,Fresher,0.6,60,36,32,4,88.89,88.8,8.8,60.72,77.85,2.76,5.87,79.07,57.49,Medium,Moderate,Positive Review
+EMP0950,Harsha Kumar,HR,Recruiter,Experienced,4.6,60,23,22,1,95.65,81.48,8.27,95.12,79.29,2.36,8.24,89.3,50.31,High,Moderate,Positive Review
+EMP0951,Harsha Sharma,Sales,Business Analyst,Experienced,8.3,60,16,10,6,62.5,93.55,8.48,64.62,98.47,3.36,4.22,76.68,52.76,Medium,Moderate,Positive Review
+EMP0952,Sneha Sharma,IT,Data Analyst,Experienced,1.7,60,24,16,8,66.67,88.78,8.42,62.68,79.69,2.7,8.45,72.24,58.87,Medium,Moderate,Needs Improvement
+EMP0953,Keerthi Singh,Marketing,Marketing Executive,Experienced,2.9,90,18,15,3,83.33,95.86,11.23,96.76,95.0,1.57,3.47,91.49,44.11,High,Moderate,Positive Review
+EMP0954,Manoj Singh,IT,Web Developer,Experienced,5.3,60,39,24,15,61.54,74.4,6.87,94.44,53.49,2.37,2.56,69.68,54.33,Medium,Moderate,Needs Improvement
+EMP0955,Ananya Reddy,HR,HR Analyst,Fresher,0.3,60,29,16,13,55.17,70.55,7.27,60.75,90.23,0.48,7.98,67.64,49.95,Medium,Moderate,Needs Improvement
+EMP0956,Divya Naidu,Sales,Sales Associate,Fresher,0.7,30,24,20,4,83.33,94.66,7.65,60.38,70.14,3.18,7.66,76.0,55.47,Medium,Moderate,Positive Review
+EMP0957,Ravi Kumar,Marketing,SEO Analyst,Fresher,0.5,60,46,22,24,47.83,77.84,9.82,92.93,93.97,1.71,6.68,75.14,68.37,Medium,Moderate,Positive Review
+EMP0958,Nikhil Gupta,IT,Data Analyst,Fresher,0.1,60,19,18,1,94.74,79.63,7.98,96.44,99.66,0.37,3.1,94.13,30.35,High,Underloaded,Positive Review
+EMP0959,Harsha Singh,Finance,Accountant,Experienced,11.5,60,21,18,3,85.71,82.9,7.15,93.78,79.12,3.45,6.73,85.66,52.62,High,Moderate,Positive Review
+EMP0960,Pooja Gupta,Sales,Sales Associate,Experienced,10.2,60,41,25,16,60.98,95.18,8.31,71.34,84.34,2.36,2.99,74.54,58.44,Medium,Moderate,Needs Improvement
+EMP0961,Arjun Reddy,HR,HR Executive,Experienced,1.4,60,44,39,5,88.64,93.01,10.47,84.17,91.36,1.49,3.48,88.86,54.39,High,Moderate,Positive Review
+EMP0962,Kiran Kumar,Marketing,Marketing Executive,Fresher,0.2,30,43,27,16,62.79,97.45,7.0,83.54,70.39,2.28,7.91,75.08,63.87,Medium,Moderate,Positive Review
+EMP0963,Arjun Sharma,Finance,Accountant,Fresher,0.9,60,23,12,11,52.17,80.43,9.05,75.79,97.67,1.7,9.76,73.69,59.29,Medium,Moderate,Needs Improvement
+EMP0964,Teja Krishna,Marketing,Marketing Executive,Fresher,0.0,60,17,17,0,100.0,65.46,7.94,66.87,82.69,0.09,1.57,82.21,24.54,High,Underloaded,Positive Review
+EMP0965,Sravani Patel,IT,Python Developer,Experienced,3.4,90,13,10,3,76.92,66.2,8.0,83.76,57.42,1.4,9.14,72.15,45.16,Medium,Moderate,Needs Improvement
+EMP0966,Sai Singh,IT,Data Analyst,Experienced,12.0,60,20,19,1,95.0,78.81,6.58,87.46,70.83,2.27,3.78,84.64,38.99,High,Underloaded,Positive Review
+EMP0967,Divya Naidu,HR,HR Executive,Experienced,7.7,90,42,29,13,69.05,88.04,10.69,98.51,79.47,1.65,6.16,81.87,62.5,High,Moderate,Positive Review
+EMP0968,Tarun Gupta,Finance,Finance Executive,Fresher,0.8,30,19,15,4,78.95,92.45,8.48,85.93,87.41,3.17,8.77,84.83,56.85,High,Moderate,Positive Review
+EMP0969,Teja Kumar,IT,Python Developer,Experienced,8.4,90,49,39,10,79.59,82.71,8.88,89.71,92.33,0.22,1.28,85.77,46.4,High,Moderate,Positive Review
+EMP0970,Akhil Krishna,Sales,Business Analyst,Experienced,3.8,90,34,31,3,91.18,88.9,8.58,88.03,86.33,3.3,8.49,88.84,62.3,High,Moderate,Positive Review
+EMP0971,Kiran Krishna,Marketing,SEO Analyst,Experienced,7.9,90,33,21,12,63.64,74.94,8.61,70.08,72.71,1.35,9.84,69.21,59.63,Medium,Moderate,Needs Improvement
+EMP0972,Nikhil Reddy,Marketing,Digital Marketer,Experienced,5.3,60,17,12,5,70.59,75.06,7.19,66.41,64.11,0.82,7.61,68.59,41.88,Medium,Moderate,Needs Improvement
+EMP0973,Rahul Sharma,IT,Data Analyst,Experienced,1.3,60,45,23,22,51.11,69.33,8.25,67.86,62.57,0.61,9.62,60.9,63.51,Medium,Moderate,Needs Improvement
+EMP0974,Ravi Krishna,Finance,Financial Analyst,Fresher,0.8,60,45,30,15,66.67,90.89,7.08,76.71,86.83,0.4,8.25,77.85,55.34,Medium,Moderate,Positive Review
+EMP0975,Manoj Verma,IT,Web Developer,Experienced,3.8,90,35,27,8,77.14,67.45,8.98,93.86,74.52,0.13,5.82,79.21,46.42,Medium,Moderate,Positive Review
+EMP0976,Priya Rao,Sales,Sales Associate,Experienced,8.8,60,25,25,0,100.0,73.07,8.09,90.91,66.95,0.5,8.72,85.43,41.56,High,Moderate,Positive Review
+EMP0977,Sneha Patel,Sales,Business Analyst,Experienced,4.4,60,38,29,9,76.32,81.51,9.93,63.51,83.41,3.14,1.52,75.67,58.27,Medium,Moderate,Positive Review
+EMP0978,Ananya Verma,Sales,Business Analyst,Experienced,2.5,90,41,26,15,63.41,76.32,7.97,60.93,75.02,1.69,2.42,67.63,53.18,Medium,Moderate,Needs Improvement
+EMP0979,Nikhil Kumar,HR,Recruiter,Fresher,0.7,60,49,31,18,63.27,70.14,9.75,71.28,60.94,1.83,2.4,65.72,60.85,Medium,Moderate,Needs Improvement
+EMP0980,Manoj Patel,Finance,Financial Analyst,Experienced,8.3,60,16,11,5,68.75,94.6,8.36,73.85,82.73,2.48,6.28,77.4,50.0,Medium,Moderate,Positive Review
+EMP0981,Keerthi Rao,Marketing,Marketing Executive,Experienced,4.9,60,41,29,12,70.73,73.29,6.39,98.72,85.15,0.48,4.75,81.72,46.53,High,Moderate,Positive Review
+EMP0982,Ravi Krishna,Sales,Business Analyst,Fresher,0.3,30,15,14,1,93.33,85.42,9.03,62.46,82.77,0.03,8.02,81.79,36.06,High,Underloaded,Positive Review
+EMP0983,Vikram Kumar,Sales,Business Analyst,Experienced,8.3,60,22,17,5,77.27,97.21,8.11,94.15,62.1,3.07,1.17,80.69,46.17,High,Moderate,Positive Review
+EMP0984,Sravani Krishna,Finance,Accountant,Experienced,9.1,90,28,20,8,71.43,99.73,7.35,86.1,53.06,1.84,5.47,74.75,49.37,Medium,Moderate,Needs Improvement
+EMP0985,Tarun Kumar,Sales,Business Analyst,Fresher,0.1,30,33,24,9,72.73,69.35,10.1,80.23,90.86,3.01,6.54,78.63,63.65,Medium,Moderate,Positive Review
+EMP0986,Sai Naidu,Sales,Sales Executive,Experienced,1.1,60,23,21,2,91.3,72.03,9.28,78.08,84.59,2.23,7.45,83.43,51.03,High,Moderate,Positive Review
+EMP0987,Sneha Patel,IT,Web Developer,Experienced,3.5,90,14,13,1,92.86,84.61,8.44,96.6,58.48,2.86,9.4,83.96,50.9,High,Moderate,Positive Review
+EMP0988,Keerthi Kumar,Finance,Finance Executive,Fresher,0.8,60,42,26,16,61.9,93.37,7.48,87.59,86.24,2.44,3.8,79.13,58.99,Medium,Moderate,Positive Review
+EMP0989,Nikhil Gupta,Sales,Business Analyst,Fresher,0.1,30,13,9,4,69.23,71.11,7.49,83.94,75.14,0.18,9.48,74.67,40.26,Medium,Moderate,Needs Improvement
+EMP0990,Keerthi Reddy,HR,HR Analyst,Fresher,0.5,60,21,14,7,66.67,96.94,8.88,91.22,87.77,2.12,6.64,82.62,52.53,High,Moderate,Positive Review
+EMP0991,Keerthi Sharma,IT,Software Tester,Experienced,8.0,60,17,9,8,52.94,70.17,6.53,61.11,90.25,0.07,8.48,66.89,41.87,Medium,Moderate,Needs Improvement
+EMP0992,Tarun Naidu,IT,Python Developer,Experienced,2.6,90,41,32,9,78.05,90.72,7.65,64.42,93.11,2.94,6.88,80.31,62.66,High,Moderate,Positive Review
+EMP0993,Rahul Krishna,Sales,Sales Associate,Experienced,6.5,90,32,25,7,78.12,94.66,7.12,76.84,86.36,0.38,2.85,82.34,38.42,High,Underloaded,Positive Review
+EMP0994,Ravi Verma,Sales,Business Analyst,Experienced,2.6,90,49,24,25,48.98,89.03,7.68,74.66,87.79,3.38,2.03,71.11,67.45,Medium,Moderate,Needs Improvement
+EMP0995,Sneha Rao,HR,HR Executive,Fresher,0.3,30,32,20,12,62.5,95.24,8.51,70.98,91.2,0.02,6.08,76.71,46.9,Medium,Moderate,Positive Review
+EMP0996,Teja Gupta,Marketing,Digital Marketer,Fresher,0.3,60,13,6,7,46.15,84.67,6.33,68.57,67.04,2.75,2.73,62.76,45.66,Medium,Moderate,Needs Improvement
+EMP0997,Manoj Patel,Sales,Sales Executive,Experienced,8.0,90,34,30,4,88.24,93.13,6.51,77.02,77.47,2.37,6.47,83.47,51.76,High,Moderate,Positive Review
+EMP0998,Sravani Verma,HR,HR Executive,Fresher,0.4,60,38,26,12,68.42,84.4,8.15,73.15,86.02,2.25,4.0,76.4,56.15,Medium,Moderate,Positive Review
+EMP0999,Manoj Naidu,IT,Web Developer,Fresher,0.7,30,34,30,4,88.24,80.95,6.28,88.08,91.79,2.41,5.61,87.99,50.28,High,Moderate,Positive Review
+EMP1000,Sneha Singh,IT,Python Developer,Fresher,0.4,30,38,21,17,55.26,76.91,9.52,79.06,64.8,1.8,2.49,66.84,56.55,Medium,Moderate,Needs Improvement
