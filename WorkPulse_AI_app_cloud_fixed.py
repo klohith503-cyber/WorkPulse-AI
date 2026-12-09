@@ -359,12 +359,14 @@ SESSION_DEFAULTS = {
     "employee_camera_data": None,
     "hr_camera_data": None,
     "camera_sessions": [],
+    "employee_screen_data": None,
+    "hr_screen_data": None,
+    "screen_share_sessions": [],
     "account_registered": False,
     "requested_role": "hr_admin",
     "signup_name": "",
     "last_result": None
 }
-
 for key, value in SESSION_DEFAULTS.items():
     if key not in st.session_state:
         st.session_state[key] = value
@@ -795,6 +797,138 @@ def render_livekit_publisher(camera_data):
     """.replace("__CAMERA_CONFIG__", config)
     components.html(html, height=520, scrolling=False)
 
+def render_livekit_screen_viewer(screen_data):
+    """HR-only viewer for an employee's explicitly shared desktop screen."""
+
+    if not screen_data:
+        st.info("No screen-sharing session selected.")
+        return
+
+    config = json.dumps({
+        "server_url": screen_data.get("server_url"),
+        "room_name": screen_data.get("room_name"),
+        "identity": screen_data.get("identity"),
+        "token": screen_data.get("token"),
+    })
+
+    html = f"""
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <script src="https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.umd.min.js"></script>
+        <style>
+            body {{
+                margin: 0;
+                padding: 12px;
+                background: #101827;
+                color: #e5e7eb;
+                font-family: Arial, sans-serif;
+            }}
+            #screen {{
+                width: 100%;
+                min-height: 360px;
+                max-height: 650px;
+                background: #05080f;
+                object-fit: contain;
+                border: 1px solid #334155;
+                border-radius: 10px;
+            }}
+            #status {{
+                margin-bottom: 10px;
+                color: #93c5fd;
+                font-size: 14px;
+            }}
+        </style>
+    </head>
+    <body>
+        <div id="status">Connecting to employee screen...</div>
+        <video id="screen" autoplay playsinline controls></video>
+
+        <script>
+        (async () => {{
+            const config = {config};
+            const status = document.getElementById("status");
+            const video = document.getElementById("screen");
+
+            let room = null;
+
+            function showScreenTrack(track) {{
+                if (!track || track.kind !== "video") return;
+
+                try {{
+                    video.srcObject = null;
+                    track.attach(video);
+                    video.play().catch(() => {{}});
+                    status.textContent = "Connected — viewing the employee's shared screen.";
+                }} catch (error) {{
+                    status.textContent = "Unable to display the shared screen.";
+                    console.error(error);
+                }}
+            }}
+
+            try {{
+                const LK = window.LivekitClient;
+
+                if (!LK) {{
+                    throw new Error("LiveKit library did not load.");
+                }}
+
+                room = new LK.Room();
+
+                room.on(LK.RoomEvent.TrackSubscribed, (track, publication) => {{
+                    if (
+                        publication.source === LK.Track.Source.ScreenShare ||
+                        track.source === LK.Track.Source.ScreenShare
+                    ) {{
+                        showScreenTrack(track);
+                    }}
+                }});
+
+                room.on(LK.RoomEvent.TrackUnsubscribed, (track, publication) => {{
+                    if (
+                        publication.source === LK.Track.Source.ScreenShare ||
+                        track.source === LK.Track.Source.ScreenShare
+                    ) {{
+                        track.detach(video);
+                        video.srcObject = null;
+                        status.textContent = "Employee stopped screen sharing.";
+                    }}
+                }});
+
+                room.on(LK.RoomEvent.Disconnected, () => {{
+                    video.srcObject = null;
+                    status.textContent = "Disconnected from the screen-sharing session.";
+                }});
+
+                await room.connect(config.server_url, config.token, {{
+                    autoSubscribe: true
+                }});
+
+                status.textContent = "Connected. Waiting for the employee to share their screen...";
+
+                room.remoteParticipants.forEach((participant) => {{
+                    participant.trackPublications.forEach((publication) => {{
+                        if (
+                            publication.source === LK.Track.Source.ScreenShare &&
+                            publication.track
+                        ) {{
+                            showScreenTrack(publication.track);
+                        }}
+                    }});
+                }});
+
+            }} catch (error) {{
+                console.error(error);
+                status.textContent = "Connection failed: " + (error.message || "Unknown error");
+            }}
+        }})();
+        </script>
+    </body>
+    </html>
+    """
+
+    components.html(html, height=560, scrolling=False)
+
 
 def render_livekit_viewer(camera_data):
     config = json.dumps(camera_data)
@@ -830,6 +964,242 @@ def render_livekit_viewer(camera_data):
     }startViewer();
     </script></body></html>
     """.replace("__CAMERA_CONFIG__", config)
+    components.html(html, height=560, scrolling=False)
+
+def render_livekit_screen_publisher(screen_data):
+    config = json.dumps(screen_data)
+
+    html = """
+    <!DOCTYPE html>
+    <html>
+    <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.umd.min.js"></script>
+    <style>
+    body {
+        margin: 0;
+        padding: 12px;
+        background: #111C30;
+        color: #E5EDF7;
+        font-family: Arial;
+    }
+    .panel {
+        border: 1px solid #344966;
+        border-radius: 12px;
+        padding: 16px;
+    }
+    video {
+        width: 100%;
+        max-height: 420px;
+        background: #050A12;
+        border-radius: 10px;
+        object-fit: contain;
+    }
+    button {
+        background: #087F8C;
+        color: white;
+        border: 0;
+        border-radius: 8px;
+        padding: 12px 18px;
+        margin: 8px 5px 8px 0;
+        cursor: pointer;
+        font-weight: bold;
+    }
+    button.stop {
+        background: #B83245;
+    }
+    button:disabled {
+        opacity: .5;
+        cursor: not-allowed;
+    }
+    #status {
+        color: #A9C2DC;
+        margin: 12px 0;
+    }
+    </style>
+    </head>
+
+    <body>
+    <div class="panel">
+        <h3>Desktop Screen Sharing</h3>
+
+        <p>
+        Sharing is optional. Authorized HR personnel can view
+        the desktop, window or browser tab you select.
+        You can stop sharing whenever you choose.
+        </p>
+
+        <video id="screenPreview" autoplay playsinline muted></video>
+
+        <div id="status">Screen sharing is currently OFF.</div>
+
+        <button id="startButton">Start Screen Sharing</button>
+        <button id="stopButton" class="stop" disabled>
+            Stop Sharing
+        </button>
+    </div>
+
+    <script>
+    const config = __SCREEN_CONFIG__;
+
+    let room = null;
+    let localTracks = [];
+    let stopping = false;
+
+    const video = document.getElementById("screenPreview");
+    const status = document.getElementById("status");
+    const startButton = document.getElementById("startButton");
+    const stopButton = document.getElementById("stopButton");
+
+    function setStatus(message) {
+        status.textContent = message;
+    }
+
+    async function closeServerSession() {
+        try {
+            await fetch(
+                config.function_url + "?action=screen-share-employee-stop",
+                {
+                    method: "POST",
+                    headers: {
+                        "apikey": config.publishable_key,
+                        "Authorization": "Bearer " + config.access_token,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({})
+                }
+            );
+        } catch (error) {
+            setStatus("Sharing stopped locally. Server session closure could not be confirmed.");
+        }
+    }
+
+    async function stopSharing() {
+        if (stopping) return;
+        stopping = true;
+
+        startButton.disabled = true;
+        stopButton.disabled = true;
+
+        try {
+            for (const track of localTracks) {
+                try {
+                    track.stop();
+                } catch (e) {}
+            }
+
+            localTracks = [];
+
+            if (room) {
+                await room.disconnect();
+                room = null;
+            }
+
+            video.srcObject = null;
+
+            await closeServerSession();
+
+            setStatus("Screen sharing stopped.");
+        } finally {
+            startButton.disabled = false;
+            stopButton.disabled = true;
+            stopping = false;
+        }
+    }
+
+    startButton.addEventListener("click", async () => {
+        startButton.disabled = true;
+
+        try {
+            if (!window.LivekitClient) {
+                throw new Error("LiveKit SDK could not be loaded.");
+            }
+
+            const LK = window.LivekitClient;
+
+            setStatus("Choose the desktop, window or browser tab to share.");
+
+            // This native browser picker is opened only after the employee clicks.
+            localTracks = await LK.createLocalScreenTracks({
+                audio: false
+            });
+
+            if (!localTracks.length) {
+                throw new Error("No screen track was selected.");
+            }
+
+            const videoTrack = localTracks.find(
+                track => track.kind === LK.Track.Kind.Video
+            );
+
+            if (!videoTrack) {
+                throw new Error("No screen video track was created.");
+            }
+
+            videoTrack.attach(video);
+
+            videoTrack.mediaStreamTrack.addEventListener(
+                "ended",
+                () => {
+                    stopSharing();
+                },
+                { once: true }
+            );
+
+            setStatus("Connecting to secure screen-sharing room...");
+
+            room = new LK.Room({
+                adaptiveStream: true,
+                dynacast: true
+            });
+
+            await room.connect(config.server_url, config.token);
+
+            for (const track of localTracks) {
+                await room.localParticipant.publishTrack(track);
+            }
+
+            setStatus("Your selected screen is being shared with authorized HR.");
+            stopButton.disabled = false;
+
+        } catch (error) {
+            for (const track of localTracks) {
+                try {
+                    track.stop();
+                } catch (e) {}
+            }
+
+            localTracks = [];
+
+            if (room) {
+                try {
+                    await room.disconnect();
+                } catch (e) {}
+                room = null;
+            }
+
+            video.srcObject = null;
+
+            // Close the backend session if the picker was cancelled,
+            // permission was denied, or publishing failed.
+            await closeServerSession();
+
+            setStatus(
+                "Screen sharing could not start: " +
+                (error.message || "Unknown error")
+            );
+
+            startButton.disabled = false;
+            stopButton.disabled = true;
+        }
+    });
+
+    stopButton.addEventListener("click", stopSharing);
+    </script>
+    </body>
+    </html>
+    """.replace("__SCREEN_CONFIG__", config)
+
     components.html(html, height=560, scrolling=False)
 
 
@@ -1144,16 +1514,33 @@ st.sidebar.caption(
 if st.session_state.employee_id:
     st.sidebar.caption("Employee ID: " + str(st.session_state.employee_id))
 
+
 if st.sidebar.button("Logout", use_container_width=True):
     token = st.session_state.access_token
+
     if st.session_state.role == "employee":
+
+        # Stop desktop screen sharing first
+        try:
+            if st.session_state.get("employee_screen_data"):
+                function_post("screen-share-employee-stop", {})
+        except Exception as exc:
+            st.warning(f"Screen-sharing cleanup warning: {exc}")
+
+        # Stop existing camera session
         try:
             function_post("camera-employee-stop", {})
         except Exception:
             pass
+
+    # Supabase logout
     supabase_logout(token)
+
+    # Clear application login session
     clear_login_session()
+
     st.rerun()
+
 
 
 # ============================================================
@@ -1509,24 +1896,61 @@ elif selected_page == "Live Monitoring":
 # 20. HR CAMERA SETUP
 # ============================================================
 
+
 elif selected_page == "Camera Setup":
     st.markdown("<div class='main-title'>Employee Camera Setup</div>", unsafe_allow_html=True)
     st.markdown("<div class='subtitle'>Configure employee camera credentials and view active consent-based sessions.</div>", unsafe_allow_html=True)
-    st.warning("Camera access must always be initiated by the employee with explicit consent. HR cannot secretly activate a webcam.")
+
+    st.warning(
+        "Camera and desktop access must always be initiated by the employee "
+        "with explicit consent. HR cannot secretly activate a webcam or desktop."
+    )
+
+    # ------------------------------------------------------------
+    # EXISTING CAMERA PIN CONFIGURATION
+    # ------------------------------------------------------------
+
     if employees.empty:
         st.warning("No employee records found.")
     else:
         st.subheader("Configure Employee Camera PIN")
+
         options = employees[["Employee_ID", "Employee_Name"]].copy()
         options["Employee_ID"] = options["Employee_ID"].astype(str)
-        options["Display"] = options["Employee_ID"] + " - " + options["Employee_Name"].astype(str)
-        selected_employee = st.selectbox("Select Employee", options["Display"].tolist(), key="camera_employee_selection")
-        selected_record = options[options["Display"] == selected_employee].iloc[0]
+        options["Display"] = (
+            options["Employee_ID"] + " - " +
+            options["Employee_Name"].astype(str)
+        )
+
+        selected_employee = st.selectbox(
+            "Select Employee",
+            options["Display"].tolist(),
+            key="camera_employee_selection"
+        )
+
+        selected_record = options[
+            options["Display"] == selected_employee
+        ].iloc[0]
+
         selected_employee_id = selected_record["Employee_ID"]
+
         with st.form("camera_pin_setup_form"):
-            camera_pin = st.text_input("Create 8-digit Camera PIN", type="password", max_chars=8)
-            confirm_pin = st.text_input("Confirm Camera PIN", type="password", max_chars=8)
-            submit_pin = st.form_submit_button("Save Employee Camera PIN", use_container_width=True)
+            camera_pin = st.text_input(
+                "Create 8-digit Camera PIN",
+                type="password",
+                max_chars=8
+            )
+            confirm_pin = st.text_input(
+                "Confirm Camera PIN",
+                type="password",
+                max_chars=8
+            )
+
+            submit_pin = st.form_submit_button(
+                "Save Employee Camera PIN",
+                use_container_width=True
+            )
+
         if submit_pin:
             if len(camera_pin) != 8 or not camera_pin.isdigit():
                 st.error("PIN must contain exactly 8 digits.")
@@ -1534,49 +1958,244 @@ elif selected_page == "Camera Setup":
                 st.error("PINs do not match.")
             else:
                 try:
-                    function_post("hr-set-camera-pin", {"employee_id": selected_employee_id, "pin": camera_pin})
+                    function_post(
+                        "hr-set-camera-pin",
+                        {
+                            "employee_id": selected_employee_id,
+                            "pin": camera_pin
+                        }
+                    )
                     st.success("Camera PIN configured successfully.")
-                    st.caption("The PIN is stored as a salted PBKDF2 hash in Supabase.")
+                    st.caption(
+                        "The PIN is stored as a salted PBKDF2 hash in Supabase."
+                    )
                 except Exception as exc:
                     st.error(f"PIN configuration failed: {exc}")
 
+    # ------------------------------------------------------------
+    # EXISTING CAMERA SESSION OVERVIEW
+    # ------------------------------------------------------------
+
     st.divider()
     st.subheader("Camera Session Overview")
+
     if st.button("Refresh Camera Sessions"):
         try:
-            st.session_state.camera_sessions = function_get("hr-camera-sessions").get("sessions", [])
+            st.session_state.camera_sessions = (
+                function_get("hr-camera-sessions").get("sessions", [])
+            )
         except Exception as exc:
             st.error(f"Could not retrieve camera sessions: {exc}")
+
     sessions = st.session_state.camera_sessions
+
     if sessions:
         sessions_df = pd.DataFrame(sessions)
-        active = sessions_df[sessions_df["status"].astype(str).str.lower() == "active"].copy() if "status" in sessions_df else pd.DataFrame()
+
+        active = (
+            sessions_df[
+                sessions_df["status"].astype(str).str.lower() == "active"
+            ].copy()
+            if "status" in sessions_df
+            else pd.DataFrame()
+        )
+
         if not active.empty and "consent_given" in active:
-            active = active[active["consent_given"].fillna(False).astype(bool)]
+            active = active[
+                active["consent_given"].fillna(False).astype(bool)
+            ]
+
         if not active.empty and "employee_id" in active:
-            st.dataframe(sessions_df, use_container_width=True, hide_index=True)
-            camera_employee_id = st.selectbox("Choose active employee camera", active["employee_id"].astype(str).unique().tolist(), key="hr_live_camera_employee")
+            st.dataframe(
+                sessions_df,
+                use_container_width=True,
+                hide_index=True
+            )
+
+            camera_employee_id = st.selectbox(
+                "Choose active employee camera",
+                active["employee_id"].astype(str).unique().tolist(),
+                key="hr_live_camera_employee"
+            )
+
             if st.button("Connect to Employee Live Video"):
                 try:
-                    camera_data = function_post("camera-hr-token", {"employee_id": camera_employee_id})
-                    required = ["server_url", "room_name", "identity", "token"]
+                    camera_data = function_post(
+                        "camera-hr-token",
+                        {"employee_id": camera_employee_id}
+                    )
+
+                    required = [
+                        "server_url",
+                        "room_name",
+                        "identity",
+                        "token"
+                    ]
+
                     if not all(camera_data.get(k) for k in required):
-                        raise RuntimeError("The camera token response is incomplete.")
+                        raise RuntimeError(
+                            "The camera token response is incomplete."
+                        )
+
                     st.session_state.hr_camera_data = camera_data
                     st.success("HR video access token received.")
+
                 except Exception as exc:
                     st.session_state.hr_camera_data = None
-                    st.error(f"Could not connect to employee camera: {exc}")
+                    st.error(
+                        f"Could not connect to employee camera: {exc}"
+                    )
         else:
-            st.info("There are no active, consented employee camera sessions.")
+            st.info(
+                "There are no active, consented employee camera sessions."
+            )
     else:
-        st.info("No camera sessions loaded. Click Refresh Camera Sessions.")
+        st.info(
+            "No camera sessions loaded. Click Refresh Camera Sessions."
+        )
+
     if st.session_state.hr_camera_data:
         st.divider()
         st.subheader("HR Live Video Viewer")
-        render_livekit_viewer(st.session_state.hr_camera_data)
+
+        render_livekit_viewer(
+            st.session_state.hr_camera_data
+        )
+
         if st.button("Close HR Video Viewer"):
             st.session_state.hr_camera_data = None
+            st.rerun()
+
+    # ------------------------------------------------------------
+    # NEW: DESKTOP SCREEN-SHARING SESSION OVERVIEW
+    # ------------------------------------------------------------
+
+    st.divider()
+    st.subheader("Desktop Screen Sharing")
+    st.caption(
+        "View desktop sessions only after employees explicitly consent "
+        "and start sharing their selected screen or window."
+    )
+
+    if st.button(
+        "Refresh Screen Share Sessions",
+        key="refresh_screen_share_sessions"
+    ):
+        try:
+            result = function_get("hr-screen-share-sessions")
+            st.session_state.screen_share_sessions = (
+                result.get("sessions", [])
+            )
+            st.success("Screen-sharing sessions refreshed.")
+        except Exception as exc:
+            st.error(
+                f"Could not retrieve screen-sharing sessions: {exc}"
+            )
+
+    screen_sessions = st.session_state.screen_share_sessions
+
+    if screen_sessions:
+        screen_df = pd.DataFrame(screen_sessions)
+
+        st.markdown("**Screen-sharing session history**")
+        st.dataframe(
+            screen_df,
+            use_container_width=True,
+            hide_index=True
+        )
+
+        if "status" in screen_df.columns:
+            active_screen = screen_df[
+                screen_df["status"].astype(str).str.lower() == "active"
+            ].copy()
+        else:
+            active_screen = pd.DataFrame()
+
+        if (
+            not active_screen.empty
+            and "consent_given" in active_screen.columns
+        ):
+            active_screen = active_screen[
+                active_screen["consent_given"].fillna(False).astype(bool)
+            ]
+
+        if (
+            not active_screen.empty
+            and "employee_id" in active_screen.columns
+        ):
+            st.success(
+                f"{active_screen['employee_id'].astype(str).nunique()} "
+                "employee screen-sharing session(s) are active."
+            )
+
+            screen_employee_id = st.selectbox(
+                "Select an employee's shared desktop",
+                active_screen["employee_id"].astype(str).unique().tolist(),
+                key="hr_screen_employee_selection"
+            )
+
+            if st.button(
+                "View Employee Shared Desktop",
+                key="connect_hr_screen_viewer"
+            ):
+                try:
+                    screen_data = function_post(
+                        "screen-share-hr-token",
+                        {"employee_id": screen_employee_id}
+                    )
+
+                    required = [
+                        "server_url",
+                        "room_name",
+                        "identity",
+                        "token"
+                    ]
+
+                    if not all(screen_data.get(k) for k in required):
+                        raise RuntimeError(
+                            "The screen-sharing token response is incomplete."
+                        )
+
+                    st.session_state.hr_screen_data = screen_data
+
+                    st.success(
+                        "Screen-sharing viewer authorization received."
+                    )
+
+                except Exception as exc:
+                    st.session_state.hr_screen_data = None
+                    st.error(
+                        f"Could not connect to employee screen: {exc}"
+                    )
+
+        else:
+            st.info(
+                "There are no active, consented desktop screen-sharing sessions."
+            )
+
+    else:
+        st.info(
+            "No desktop screen-sharing sessions loaded. "
+            "Click Refresh Screen Share Sessions."
+        )
+
+    # ------------------------------------------------------------
+    # NEW: HR DESKTOP SCREEN VIEWER
+    # ------------------------------------------------------------
+
+    if st.session_state.hr_screen_data:
+        st.divider()
+        st.subheader("HR Desktop Screen Viewer")
+
+        render_livekit_screen_viewer(
+            st.session_state.hr_screen_data
+        )
+
+        if st.button(
+            "Close Desktop Screen Viewer",
+            key="close_hr_screen_viewer"
+        ):
+            st.session_state.hr_screen_data = None
             st.rerun()
 
 
@@ -1584,70 +2203,288 @@ elif selected_page == "Camera Setup":
 # 21. EMPLOYEE PORTAL
 # ============================================================
 
+
 elif selected_page == "My Employee Portal":
     st.markdown("<div class='main-title'>My Employee Portal</div>", unsafe_allow_html=True)
+
     employee_id = str(st.session_state.employee_id)
+
     if employees.empty:
         st.warning("Your employee profile is not available yet. Please contact HR.")
     else:
-        profile_data = employees[employees["Employee_ID"].astype(str) == employee_id]
+        profile_data = employees[
+            employees["Employee_ID"].astype(str) == employee_id
+        ]
+
         if profile_data.empty:
             st.error("Your employee profile could not be found.")
         else:
             profile = profile_data.iloc[0]
+
             st.subheader(f"Welcome, {profile.get('Employee_Name', 'Employee')}!")
+
             c1, c2, c3 = st.columns(3)
-            c1.metric("My Productivity", f"{float(profile.get('Productivity_Score', 0)):.1f}/100")
-            c2.metric("Performance", str(profile.get("Performance_Category", "—")))
-            c3.metric("Workload", str(profile.get("Workload_Category", "—")))
+            c1.metric(
+                "My Productivity",
+                f"{float(profile.get('Productivity_Score', 0)):.1f}/100"
+            )
+            c2.metric(
+                "Performance",
+                str(profile.get("Performance_Category", "—"))
+            )
+            c3.metric(
+                "Workload",
+                str(profile.get("Workload_Category", "—"))
+            )
+
             st.divider()
             st.subheader("My Work Summary")
+
             for label, field in [
-                ("Employee ID", "Employee_ID"), ("Department", "Department"),
-                ("Job Role", "Job_Role"), ("Experience", "Experience_Type"),
-                ("Tasks Assigned", "Tasks_Assigned"), ("Tasks Completed", "Tasks_Completed"),
-                ("Tasks Pending", "Tasks_Pending"), ("Attendance", "Attendance"),
+                ("Employee ID", "Employee_ID"),
+                ("Department", "Department"),
+                ("Job Role", "Job_Role"),
+                ("Experience", "Experience_Type"),
+                ("Tasks Assigned", "Tasks_Assigned"),
+                ("Tasks Completed", "Tasks_Completed"),
+                ("Tasks Pending", "Tasks_Pending"),
+                ("Attendance", "Attendance"),
                 ("Evaluation Period", "Evaluation_Days")
             ]:
                 value = profile.get(field, "Not available")
                 st.write(f"{label}:", value)
-            st.info("Your AI report is intended to support development and workload discussions.")
+
+            st.info(
+                "Your AI report is intended to support development "
+                "and workload discussions."
+            )
+
+            # ------------------------------------------------
+            # EXISTING EMPLOYEE CAMERA FUNCTIONALITY
+            # ------------------------------------------------
+
             st.divider()
             st.subheader("My Camera & Live Monitoring")
-            st.info("Your camera is optional. It remains off until you explicitly consent and click Start Camera.")
+
+            st.info(
+                "Your camera is optional. It remains off until you "
+                "explicitly consent and click Start Camera."
+            )
+
             consent = st.checkbox(
-                "I understand and consent to sharing my live camera video with authorized HR personnel during this session.",
+                "I understand and consent to sharing my live camera video "
+                "with authorized HR personnel during this session.",
                 key="employee_camera_consent"
             )
-            if st.button("Prepare Camera Session", use_container_width=True):
+
+            if st.button(
+                "Prepare Camera Session",
+                use_container_width=True
+            ):
                 if not consent:
-                    st.error("Please provide consent before preparing a camera session.")
+                    st.error(
+                        "Please provide consent before preparing a camera session."
+                    )
                 else:
                     try:
-                        camera_data = function_post("camera-employee-token", {"consent_given": True})
-                        required = ["server_url", "room_name", "identity", "token"]
+                        camera_data = function_post(
+                            "camera-employee-token",
+                            {"consent_given": True}
+                        )
+
+                        required = [
+                            "server_url",
+                            "room_name",
+                            "identity",
+                            "token"
+                        ]
+
                         if not all(camera_data.get(k) for k in required):
-                            raise RuntimeError("The camera token response is incomplete.")
+                            raise RuntimeError(
+                                "The camera token response is incomplete."
+                            )
+
                         st.session_state.employee_camera_data = camera_data
-                        st.success("Camera session prepared. Camera remains OFF until you click Start Camera.")
+
+                        st.success(
+                            "Camera session prepared. Camera remains OFF "
+                            "until you click Start Camera."
+                        )
+
                     except Exception as exc:
                         st.session_state.employee_camera_data = None
-                        st.error(f"Could not prepare camera session: {exc}")
+                        st.error(
+                            f"Could not prepare camera session: {exc}"
+                        )
+
             if st.session_state.employee_camera_data:
                 st.divider()
                 st.subheader("Camera Control Panel")
-                render_livekit_publisher(st.session_state.employee_camera_data)
-                st.warning("After stopping video in the panel, also close the server-side session below.")
-                if st.button("Stop Camera Session", type="primary", use_container_width=True):
+
+                render_livekit_publisher(
+                    st.session_state.employee_camera_data
+                )
+
+                st.warning(
+                    "After stopping video in the panel, also close "
+                    "the server-side session below."
+                )
+
+                if st.button(
+                    "Stop Camera Session",
+                    type="primary",
+                    use_container_width=True
+                ):
                     try:
                         function_post("camera-employee-stop", {})
                         st.session_state.employee_camera_data = None
                         st.success("Your camera session has been stopped.")
                         st.rerun()
+
                     except Exception as exc:
-                        st.error(f"Could not stop the server camera session: {exc}")
+                        st.error(
+                            f"Could not stop the server camera session: {exc}"
+                        )
             else:
                 st.caption("Camera status: Not connected.")
+
+            # ------------------------------------------------
+            # NEW: EMPLOYEE DESKTOP SCREEN SHARING
+            # ------------------------------------------------
+
+            st.divider()
+            st.subheader("My Desktop Screen Sharing")
+
+            st.info(
+                "Desktop sharing is optional and separate from your camera. "
+                "You choose which screen, window, or browser tab to share. "
+                "Authorized HR personnel can view the selected content "
+                "while the session is active. You can stop sharing at any time."
+            )
+
+            screen_consent = st.checkbox(
+                "I understand and explicitly consent to sharing the desktop, "
+                "window, or browser tab that I select with authorized HR "
+                "personnel during this session.",
+                key="employee_screen_consent"
+            )
+
+            if st.button(
+                "Prepare Screen Sharing",
+                use_container_width=True,
+                key="prepare_employee_screen_sharing"
+            ):
+                if not screen_consent:
+                    st.error(
+                        "Please provide explicit consent before preparing "
+                        "a screen-sharing session."
+                    )
+                else:
+                    try:
+                        screen_data = function_post(
+                            "screen-share-employee-token",
+                            {"consent_given": True}
+                        )
+
+                        required = [
+                            "server_url",
+                            "room_name",
+                            "identity",
+                            "token"
+                        ]
+
+                        if not all(screen_data.get(k) for k in required):
+                            raise RuntimeError(
+                                "The screen-sharing token response is incomplete."
+                            )
+
+                        # Configuration required by the browser publisher
+                        screen_data["function_url"] = st.secrets.get(
+                            "WORKPULSE_FUNCTION_URL", ""
+                        )
+
+                        screen_data["publishable_key"] = st.secrets.get(
+                            "WORKPULSE_PUBLISHABLE_KEY", ""
+                        )
+
+                        screen_data["access_token"] = (
+                            st.session_state.get("access_token", "")
+                        )
+
+                        if not all([
+                            screen_data["function_url"],
+                            screen_data["publishable_key"],
+                            screen_data["access_token"]
+                        ]):
+                            raise RuntimeError(
+                                "Screen-sharing configuration is incomplete. "
+                                "Check the Streamlit secrets and employee "
+                                "authentication session."
+                            )
+
+                        st.session_state.employee_screen_data = screen_data
+
+                        st.success(
+                            "Screen-sharing session prepared. "
+                            "Your screen is not shared until you click "
+                            "Start Screen Sharing and select a screen."
+                        )
+
+                    except Exception as exc:
+                        st.session_state.employee_screen_data = None
+
+                        st.error(
+                            f"Could not prepare screen sharing: {exc}"
+                        )
+
+            # ------------------------------------------------
+            # EMPLOYEE SCREEN-SHARING CONTROL PANEL
+            # ------------------------------------------------
+
+            if st.session_state.employee_screen_data:
+                st.divider()
+                st.subheader("Desktop Screen-Sharing Control Panel")
+
+                st.warning(
+                    "Only share content you are comfortable showing "
+                    "to authorized HR personnel. Close private documents "
+                    "and sensitive information before selecting your screen."
+                )
+
+                render_livekit_screen_publisher(
+                    st.session_state.employee_screen_data
+                )
+
+                if st.button(
+                    "Stop Desktop Screen Sharing",
+                    type="primary",
+                    use_container_width=True,
+                    key="stop_employee_screen_sharing"
+                ):
+                    try:
+                        function_post(
+                            "screen-share-employee-stop",
+                            {}
+                        )
+
+                        st.session_state.employee_screen_data = None
+
+                        st.success(
+                            "Your desktop screen-sharing session has been stopped."
+                        )
+
+                        st.rerun()
+
+                    except Exception as exc:
+                        st.error(
+                            "Could not confirm server-side screen-sharing "
+                            f"termination: {exc}"
+                        )
+
+            else:
+                st.caption(
+                    "Desktop screen-sharing status: Not connected."
+                )
 
 
 # ============================================================
