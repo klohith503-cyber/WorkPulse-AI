@@ -6,26 +6,28 @@ import joblib
 import plotly.express as px
 import requests
 import os
+import time
 from pathlib import Path
 
-# ------------------------------------------------------------
+# ============================================================
 # 1. PAGE CONFIGURATION
-# ------------------------------------------------------------
+# ============================================================
 
 st.set_page_config(
-    page_title="WorkPulse AI | Employee Analytics",
+    page_title="WorkPulse AI | Employee Intelligence",
     page_icon="📊",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
 PROJECT_PATH = Path(__file__).resolve().parent
-
 DATA_PATH = PROJECT_PATH / "data"
 MODEL_PATH = PROJECT_PATH / "models"
 
 DATA_PATH.mkdir(parents=True, exist_ok=True)
 MODEL_PATH.mkdir(parents=True, exist_ok=True)
+
+LIVE_DATA = DATA_PATH / "live_employee_records.csv"
 
 
 def find_project_file(filename, folder, fallback_to_root=True):
@@ -41,24 +43,30 @@ def find_project_file(filename, folder, fallback_to_root=True):
     return candidates[0]
 
 
-LIVE_DATA = DATA_PATH / "live_employee_records.csv"
-
 SAMPLE_DATA = find_project_file(
     "employee_productivity_dataset.csv",
     DATA_PATH
 )
 
-# ------------------------------------------------------------
-# 2. CUSTOM PROFESSIONAL CSS
-# ------------------------------------------------------------
+# ============================================================
+# 2. PROFESSIONAL DARK THEME
+# ============================================================
 
 st.markdown("""
 <style>
+    :root {
+        color-scheme: dark;
+    }
+
     .stApp,
     [data-testid="stAppViewContainer"],
     [data-testid="stMain"] {
-        background-color: #F4F7FB !important;
-        color: #243449 !important;
+        background: #0B1220 !important;
+        color: #E5EDF7 !important;
+    }
+
+    [data-testid="stHeader"] {
+        background: rgba(11, 18, 32, 0.95) !important;
     }
 
     [data-testid="stMain"] p,
@@ -68,118 +76,583 @@ st.markdown("""
     [data-testid="stMain"] [data-testid="stMarkdownContainer"],
     [data-testid="stMain"] [data-testid="stWidgetLabel"],
     [data-testid="stMain"] [data-testid="stWidgetLabel"] p {
-        color: #243449 !important;
-        opacity: 1 !important;
+        color: #D6E2F0 !important;
     }
 
     [data-testid="stMain"] h1,
     [data-testid="stMain"] h2,
     [data-testid="stMain"] h3,
     [data-testid="stMain"] h4,
-    [data-testid="stMain"] h5,
-    [data-testid="stMain"] h6,
-    .main-title,
-    .section-title {
-        color: #14243A !important;
-        opacity: 1 !important;
+    [data-testid="stMain"] h5 {
+        color: #F1F5F9 !important;
+    }
+
+    [data-testid="stSidebar"] {
+        background: #111C30 !important;
+        border-right: 1px solid #26364F;
+    }
+
+    [data-testid="stSidebar"] * {
+        color: #E5EDF7 !important;
     }
 
     .main-title {
         font-size: 30px;
         font-weight: 800;
+        color: #F1F5F9;
+        letter-spacing: -0.5px;
     }
 
     .subtitle {
-        color: #52657A !important;
+        color: #94A9C4 !important;
         font-size: 14px;
-        opacity: 1 !important;
-    }
-
-    [data-testid="stSidebar"] {
-        background-color: #14243A !important;
-    }
-
-    [data-testid="stSidebar"] * {
-        color: #FFFFFF !important;
-        opacity: 1 !important;
-    }
-
-    [data-testid="stMain"] input,
-    [data-testid="stMain"] textarea {
-        background-color: #FFFFFF !important;
-        color: #243449 !important;
-        -webkit-text-fill-color: #243449 !important;
-        border-color: #CBD5E1 !important;
-        opacity: 1 !important;
-    }
-
-    [data-testid="stMain"] input::placeholder,
-    [data-testid="stMain"] textarea::placeholder {
-        color: #718096 !important;
-        -webkit-text-fill-color: #718096 !important;
-        opacity: 1 !important;
-    }
-
-    [data-testid="stMain"] [data-baseweb="select"] > div {
-        background-color: #FFFFFF !important;
-        color: #243449 !important;
-        border-color: #CBD5E1 !important;
-    }
-
-    [data-testid="stMain"] [data-baseweb="select"] *,
-    [data-testid="stMain"] [role="option"] {
-        color: #243449 !important;
-        -webkit-text-fill-color: #243449 !important;
-    }
-
-    [data-testid="stMain"] [role="listbox"] {
-        background-color: #FFFFFF !important;
-    }
-
-    [data-testid="stMain"] [data-testid="stSlider"] *,
-    [data-testid="stMain"] [data-testid="stNumberInput"] button {
-        opacity: 1 !important;
-    }
-
-    div.stButton > button,
-    div.stFormSubmitButton > button {
-        border-radius: 8px;
-        font-weight: 600;
-    }
-
-    [data-testid="stMetric"] {
-        background: #FFFFFF;
-        padding: 14px;
-        border-radius: 12px;
-        border: 1px solid #E5EAF1;
-    }
-
-    .metric-card {
-        background: #FFFFFF;
-        padding: 20px;
-        border-radius: 12px;
-        border: 1px solid #E5EAF1;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     }
 
     .section-title {
         font-size: 21px;
         font-weight: 700;
+        color: #F1F5F9;
+    }
+
+    .metric-card {
+        background: #16243A;
+        padding: 18px;
+        border: 1px solid #2A3B55;
+        border-radius: 13px;
+    }
+
+    [data-testid="stMetric"] {
+        background: #16243A;
+        padding: 15px;
+        border: 1px solid #2A3B55;
+        border-radius: 12px;
+    }
+
+    [data-testid="stMetricLabel"] {
+        color: #9DB2CA !important;
+    }
+
+    [data-testid="stMetricValue"] {
+        color: #F1F5F9 !important;
+    }
+
+    [data-testid="stMain"] input,
+    [data-testid="stMain"] textarea {
+        background: #142238 !important;
+        color: #F1F5F9 !important;
+        -webkit-text-fill-color: #F1F5F9 !important;
+        border: 1px solid #344966 !important;
+        border-radius: 8px !important;
+    }
+
+    [data-testid="stMain"] input::placeholder,
+    [data-testid="stMain"] textarea::placeholder {
+        color: #8195AE !important;
+        -webkit-text-fill-color: #8195AE !important;
+    }
+
+    [data-baseweb="select"] > div {
+        background: #142238 !important;
+        color: #F1F5F9 !important;
+        border-color: #344966 !important;
+    }
+
+    [data-baseweb="select"] *,
+    [role="option"] {
+        color: #F1F5F9 !important;
+    }
+
+    [role="listbox"] {
+        background: #142238 !important;
     }
 
     [data-testid="stDataFrame"] {
-        background-color: #FFFFFF !important;
+        background: #142238 !important;
+        border: 1px solid #2A3B55;
+        border-radius: 10px;
     }
 
-    [data-testid="stAlert"] p {
-        opacity: 1 !important;
+    [data-testid="stAlert"] {
+        border-radius: 10px;
+    }
+
+    div.stButton > button,
+    div.stFormSubmitButton > button {
+        background: #087F8C;
+        color: #FFFFFF !important;
+        border: 1px solid #159AA5;
+        border-radius: 9px;
+        font-weight: 650;
+        min-height: 42px;
+    }
+
+    div.stButton > button:hover,
+    div.stFormSubmitButton > button:hover {
+        background: #0B9AA6;
+        border-color: #27B6C0;
+        color: #FFFFFF !important;
+    }
+
+    [data-testid="stDownloadButton"] button {
+        background: #16243A;
+        color: #E5EDF7 !important;
+        border: 1px solid #344966;
+        border-radius: 9px;
+    }
+
+    hr {
+        border-color: #26364F !important;
+    }
+
+    [data-testid="stForm"] {
+        background: #111C30;
+        border: 1px solid #26364F;
+        border-radius: 12px;
+        padding: 16px;
+    }
+
+    [data-testid="stSlider"] * {
+        color: #E5EDF7 !important;
+    }
+
+    .login-panel {
+        background: #111C30;
+        border: 1px solid #2A3B55;
+        border-radius: 16px;
+        padding: 25px;
+    }
+
+    a {
+        color: #39C6D0 !important;
     }
 </style>
 """, unsafe_allow_html=True)
 
-# ------------------------------------------------------------
-# 3. LOAD AI MODEL ARTIFACTS
-# ------------------------------------------------------------
+# Use a dark Plotly template for every chart.
+px.defaults.template = "plotly_dark"
+px.defaults.color_discrete_sequence = [
+    "#20B8C4",
+    "#688BE8",
+    "#9B7AE8",
+    "#E5A84B",
+    "#50C89B"
+]
+
+# ============================================================
+# 3. SUPABASE CONFIGURATION
+# ============================================================
+
+def get_secret(name, default=""):
+    try:
+        value = st.secrets.get(name, default)
+        if value:
+            return str(value).strip()
+    except Exception:
+        pass
+
+    return os.getenv(name, default).strip()
+
+
+WORKPULSE_URL = get_secret("WORKPULSE_URL").rstrip("/")
+WORKPULSE_PUBLISHABLE_KEY = get_secret(
+    "WORKPULSE_PUBLISHABLE_KEY"
+)
+
+WORKPULSE_FUNCTION_URL = get_secret(
+    "WORKPULSE_FUNCTION_URL"
+).rstrip("/")
+
+if not WORKPULSE_FUNCTION_URL and WORKPULSE_URL:
+    WORKPULSE_FUNCTION_URL = (
+        WORKPULSE_URL + "/functions/v1/dynamic-task"
+    )
+
+
+def supabase_headers(access_token=None):
+    return {
+        "apikey": WORKPULSE_PUBLISHABLE_KEY,
+        "Authorization": (
+            f"Bearer {access_token or WORKPULSE_PUBLISHABLE_KEY}"
+        ),
+        "Content-Type": "application/json"
+    }
+
+
+def supabase_login(email, password):
+    response = requests.post(
+        f"{WORKPULSE_URL}/auth/v1/token",
+        params={"grant_type": "password"},
+        headers=supabase_headers(),
+        json={
+            "email": email,
+            "password": password
+        },
+        timeout=20
+    )
+
+    if not response.ok:
+        try:
+            message = (
+                response.json().get("msg")
+                or response.json().get("message")
+                or response.json().get("error_description")
+                or "Login failed."
+            )
+        except Exception:
+            message = "Login failed."
+
+        raise ValueError(message)
+
+    return response.json()
+
+
+def get_user_role(user_id, access_token):
+    response = requests.get(
+        f"{WORKPULSE_URL}/rest/v1/user_roles",
+        params={
+            "select": "role,employee_id",
+            "user_id": f"eq.{user_id}"
+        },
+        headers=supabase_headers(access_token),
+        timeout=20
+    )
+
+    if not response.ok:
+        raise RuntimeError(
+            "Unable to retrieve your WorkPulse account role."
+        )
+
+    rows = response.json()
+
+    if not rows:
+        raise ValueError(
+            "Your account has no assigned WorkPulse role. "
+            "Please contact HR."
+        )
+
+    return rows[0]
+
+
+def refresh_supabase_session(refresh_token):
+    response = requests.post(
+        f"{WORKPULSE_URL}/auth/v1/token",
+        params={"grant_type": "refresh_token"},
+        headers=supabase_headers(),
+        json={"refresh_token": refresh_token},
+        timeout=20
+    )
+
+    if not response.ok:
+        raise ValueError("Your login session has expired.")
+
+    return response.json()
+
+
+def supabase_logout(access_token):
+    try:
+        requests.post(
+            f"{WORKPULSE_URL}/auth/v1/logout",
+            headers=supabase_headers(access_token),
+            timeout=10
+        )
+    except requests.RequestException:
+        pass
+
+
+# ============================================================
+# 4. SESSION INITIALIZATION
+# ============================================================
+
+SESSION_DEFAULTS = {
+    "logged_in": False,
+    "role": None,
+    "employee_id": None,
+    "user_email": None,
+    "user_id": None,
+    "access_token": None,
+    "refresh_token": None,
+    "token_expires_at": 0
+}
+
+for key, value in SESSION_DEFAULTS.items():
+    if key not in st.session_state:
+        st.session_state[key] = value
+
+
+def clear_login_session():
+    for key, value in SESSION_DEFAULTS.items():
+        st.session_state[key] = value
+
+
+if not WORKPULSE_URL or not WORKPULSE_PUBLISHABLE_KEY:
+    st.error(
+        "Supabase authentication is not configured. "
+        "Check WORKPULSE_URL and WORKPULSE_PUBLISHABLE_KEY "
+        "in Streamlit Cloud Secrets."
+    )
+    st.stop()
+
+
+# ============================================================
+# 5. LOGIN SCREEN
+# ============================================================
+
+if not st.session_state.logged_in:
+
+    st.markdown(
+        """
+        <div style="text-align:center;padding-top:45px;">
+            <div style="font-size:44px;">◈</div>
+            <h1 style="color:#F1F5F9;font-size:38px;">
+                WorkPulse AI
+            </h1>
+            <p style="color:#94A9C4;">
+                Employee Productivity & Workload Intelligence
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+    st.write("")
+
+    left, center, right = st.columns([1, 1.1, 1])
+
+    with center:
+
+        st.markdown(
+            '<div class="login-panel">',
+            unsafe_allow_html=True
+        )
+
+        st.subheader("Welcome Back")
+        st.caption("Sign in using your registered account.")
+
+        with st.form("supabase_login_form"):
+
+            email = st.text_input(
+                "Email address",
+                placeholder="Enter your registered email"
+            )
+
+            password = st.text_input(
+                "Password",
+                type="password",
+                placeholder="Enter your password"
+            )
+
+            submitted = st.form_submit_button(
+                "Sign In",
+                use_container_width=True
+            )
+
+        st.markdown("</div>", unsafe_allow_html=True)
+
+        if submitted:
+
+            if not email.strip() or not password:
+                st.error("Enter your email and password.")
+
+            else:
+                try:
+
+                    auth = supabase_login(
+                        email.strip(),
+                        password
+                    )
+
+                    user = auth.get("user", {})
+                    access_token = auth.get("access_token")
+                    refresh_token = auth.get("refresh_token")
+
+                    if (
+                        not user.get("id")
+                        or not access_token
+                        or not refresh_token
+                    ):
+                        raise ValueError(
+                            "Incomplete authentication response."
+                        )
+
+                    role_data = get_user_role(
+                        user["id"],
+                        access_token
+                    )
+
+                    assigned_role = role_data.get("role")
+                    assigned_employee_id = role_data.get(
+                        "employee_id"
+                    )
+
+                    if assigned_role not in (
+                        "hr_admin",
+                        "employee"
+                    ):
+                        raise ValueError(
+                            "Your account role is not authorized."
+                        )
+
+                    if (
+                        assigned_role == "employee"
+                        and not assigned_employee_id
+                    ):
+                        raise ValueError(
+                            "Your employee account has no assigned "
+                            "Employee ID. Contact HR."
+                        )
+
+                    st.session_state.logged_in = True
+                    st.session_state.role = assigned_role
+                    st.session_state.employee_id = (
+                        str(assigned_employee_id)
+                        if assigned_employee_id else None
+                    )
+                    st.session_state.user_email = user.get("email")
+                    st.session_state.user_id = user["id"]
+                    st.session_state.access_token = access_token
+                    st.session_state.refresh_token = refresh_token
+                    st.session_state.token_expires_at = (
+                        time.time() + int(auth.get("expires_in", 3600))
+                    )
+
+                    st.rerun()
+
+                except Exception as exc:
+                    st.error(str(exc))
+
+    st.stop()
+
+
+# ============================================================
+# 6. SESSION REFRESH AND ROLE VERIFICATION
+# ============================================================
+
+try:
+
+    # Refresh only when the access token is close to expiry.
+    if time.time() >= (
+        st.session_state.token_expires_at - 90
+    ):
+
+        refreshed = refresh_supabase_session(
+            st.session_state.refresh_token
+        )
+
+        st.session_state.access_token = refreshed["access_token"]
+        st.session_state.refresh_token = refreshed["refresh_token"]
+
+        st.session_state.token_expires_at = (
+            time.time() + int(refreshed.get("expires_in", 3600))
+        )
+
+    # Re-check the role against Supabase.
+    verified_role = get_user_role(
+        st.session_state.user_id,
+        st.session_state.access_token
+    )
+
+    if verified_role.get("role") != st.session_state.role:
+        raise ValueError("Your account permissions have changed.")
+
+    if (
+        verified_role.get("role") == "employee"
+        and str(verified_role.get("employee_id"))
+        != str(st.session_state.employee_id)
+    ):
+        raise ValueError("Your employee account mapping has changed.")
+
+except Exception:
+
+    clear_login_session()
+
+    st.warning(
+        "Your session could not be verified. Please sign in again."
+    )
+
+    st.rerun()
+
+
+# ============================================================
+# 7. AUTHENTICATED EDGE FUNCTION REQUESTS
+# ============================================================
+
+def authenticated_function_headers():
+    return {
+        "apikey": WORKPULSE_PUBLISHABLE_KEY,
+        "Authorization": (
+            f"Bearer {st.session_state.access_token}"
+        ),
+        "Content-Type": "application/json"
+    }
+
+
+def function_get(action, params=None):
+
+    if not WORKPULSE_FUNCTION_URL:
+        raise RuntimeError(
+            "WorkPulse Edge Function URL is not configured."
+        )
+
+    response = requests.get(
+        WORKPULSE_FUNCTION_URL,
+        params={
+            "action": action,
+            **(params or {})
+        },
+        headers=authenticated_function_headers(),
+        timeout=25
+    )
+
+    if not response.ok:
+        try:
+            message = response.json().get(
+                "error",
+                response.text
+            )
+        except Exception:
+            message = response.text
+
+        raise RuntimeError(
+            f"{response.status_code}: {message}"
+        )
+
+    return response.json()
+
+
+def function_post(action, payload):
+
+    if not WORKPULSE_FUNCTION_URL:
+        raise RuntimeError(
+            "WorkPulse Edge Function URL is not configured."
+        )
+
+    response = requests.post(
+        WORKPULSE_FUNCTION_URL,
+        params={"action": action},
+        headers=authenticated_function_headers(),
+        json=payload,
+        timeout=25
+    )
+
+    if not response.ok:
+        try:
+            message = response.json().get(
+                "error",
+                response.text
+            )
+        except Exception:
+            message = response.text
+
+        raise RuntimeError(
+            f"{response.status_code}: {message}"
+        )
+
+    return response.json()
+
+
+# ============================================================
+# 8. LOAD AI MODELS
+# ============================================================
 
 @st.cache_resource
 def load_models():
@@ -192,8 +665,8 @@ def load_models():
     if not artifact_file.exists():
         raise FileNotFoundError(
             "Trained AI model file not found. Expected "
-            "'models/trained_model_artifacts.pkl' or "
-            "'trained_model_artifacts.pkl' in the repository root."
+            "models/trained_model_artifacts.pkl or "
+            "trained_model_artifacts.pkl in the repository root."
         )
 
     return joblib.load(artifact_file)
@@ -217,14 +690,15 @@ try:
     cluster_mapping = models["cluster_mapping"]
     feature_columns = models["feature_columns"]
 
-except Exception as e:
+except Exception as exc:
 
-    st.error(f"AI Model Loading Error: {e}")
+    st.error(f"AI Model Loading Error: {exc}")
     st.stop()
 
-# ------------------------------------------------------------
-# 4. LOAD EMPLOYEE DATA
-# ------------------------------------------------------------
+
+# ============================================================
+# 9. EMPLOYEE DATA
+# ============================================================
 
 @st.cache_data
 def load_employee_data():
@@ -244,7 +718,10 @@ def load_employee_data():
                 ignore_index=True
             )
 
-    if not df.empty and "Employee_ID" in df.columns:
+    if (
+        not df.empty
+        and "Employee_ID" in df.columns
+    ):
 
         df = df.drop_duplicates(
             subset=["Employee_ID"],
@@ -263,7 +740,8 @@ def save_employee(record):
         old_records = pd.read_csv(LIVE_DATA)
 
         old_records = old_records[
-            old_records["Employee_ID"] != record["Employee_ID"]
+            old_records["Employee_ID"].astype(str)
+            != str(record["Employee_ID"])
         ]
 
         new_record = pd.concat(
@@ -271,7 +749,10 @@ def save_employee(record):
             ignore_index=True
         )
 
-    new_record.to_csv(LIVE_DATA, index=False)
+    new_record.to_csv(
+        LIVE_DATA,
+        index=False
+    )
 
     load_employee_data.clear()
 
@@ -279,9 +760,28 @@ def save_employee(record):
 def get_employees():
     return load_employee_data()
 
-# ------------------------------------------------------------
-# 5. AI PREDICTION FUNCTION
-# ------------------------------------------------------------
+
+all_employees = get_employees()
+
+# Employees must only see their own record.
+if st.session_state.role == "employee":
+
+    if all_employees.empty:
+        employees = pd.DataFrame()
+
+    else:
+        employees = all_employees[
+            all_employees["Employee_ID"].astype(str)
+            == str(st.session_state.employee_id)
+        ].copy()
+
+else:
+    employees = all_employees.copy()
+
+
+# ============================================================
+# 10. AI PREDICTION FUNCTION
+# ============================================================
 
 def predict_employee(record):
 
@@ -297,7 +797,8 @@ def predict_employee(record):
         level = "Senior"
 
     tasks_assigned = max(
-        int(record["Tasks_Assigned"]), 1
+        int(record["Tasks_Assigned"]),
+        1
     )
 
     tasks_completed = int(
@@ -341,7 +842,8 @@ def predict_employee(record):
             working_hours - 8
         ),
         "Overtime_Ratio": overtime / max(
-            working_hours, 1
+            working_hours,
+            1
         ),
         "Experience_Level": level
     }
@@ -387,137 +889,41 @@ def predict_employee(record):
     return {
         **input_data,
         "Productivity_Score": round(
-            float(np.clip(productivity_score, 0, 100)), 2
+            float(np.clip(productivity_score, 0, 100)),
+            2
         ),
         "Workload_Score": round(
-            float(np.clip(workload_score, 0, 100)), 2
+            float(np.clip(workload_score, 0, 100)),
+            2
         ),
         "Performance_Category": str(performance_prediction),
         "Workload_Category": str(workload_prediction),
         "Predicted_Workload_Cluster": cluster
     }
 
-# ------------------------------------------------------------
-# 6. LOGIN SYSTEM
-# ------------------------------------------------------------
 
-if "logged_in" not in st.session_state:
-    st.session_state.logged_in = False
+# ============================================================
+# 11. SIDEBAR NAVIGATION
+# ============================================================
 
-if "role" not in st.session_state:
-    st.session_state.role = None
-
-if "employee_id" not in st.session_state:
-    st.session_state.employee_id = None
-
-
-if not st.session_state.logged_in:
-
-    st.markdown(
-        "<h1 style='text-align:center;color:#14243A;'>"
-        "WorkPulse AI</h1>",
-        unsafe_allow_html=True
-    )
-
-    st.markdown(
-        "<p style='text-align:center;color:#718096;'>"
-        "Employee Productivity & Workload Intelligence"
-        "</p>",
-        unsafe_allow_html=True
-    )
-
-    st.divider()
-
-    left, center, right = st.columns([1, 1.2, 1])
-
-    with center:
-
-        st.subheader("Welcome Back")
-
-        st.write("Login to access your workspace.")
-
-        role = st.selectbox(
-            "Select Login Role",
-            ["HR / Admin", "Employee"]
-        )
-
-        if role == "HR / Admin":
-
-            username = st.text_input("Username")
-
-            password = st.text_input(
-                "Password",
-                type="password"
-            )
-
-            if st.button(
-                "Login as HR",
-                use_container_width=True
-            ):
-
-                if username == "admin" and password == "admin123":
-
-                    st.session_state.logged_in = True
-                    st.session_state.role = "HR"
-
-                    st.rerun()
-
-                else:
-                    st.error("Invalid HR login credentials.")
-
-        else:
-
-            employee_id = st.text_input("Employee ID")
-
-            password = st.text_input(
-                "Password",
-                type="password"
-            )
-
-            if st.button(
-                "Login as Employee",
-                use_container_width=True
-            ):
-
-                if password == "employee123":
-
-                    employees = get_employees()
-
-                    if (
-                        not employees.empty
-                        and employee_id in employees["Employee_ID"].astype(str).values
-                    ):
-
-                        st.session_state.logged_in = True
-                        st.session_state.role = "Employee"
-                        st.session_state.employee_id = employee_id
-
-                        st.rerun()
-
-                    else:
-                        st.error("Employee ID not found.")
-
-                else:
-                    st.error("Invalid employee credentials.")
-
-        st.info(
-            "Demo HR: admin / admin123\n\n"
-            "Demo Employee: EMP0001 / employee123"
-        )
-
-    st.stop()
-
-# ------------------------------------------------------------
-# 7. SIDEBAR NAVIGATION
-# ------------------------------------------------------------
-
-st.sidebar.title("WorkPulse AI")
-
-st.sidebar.caption("EMPLOYEE INTELLIGENCE PLATFORM")
+st.sidebar.markdown(
+    """
+    <div style="padding:8px 0 15px 0;">
+        <div style="font-size:30px;">◈</div>
+        <div style="font-size:23px;font-weight:800;">
+            WorkPulse AI
+        </div>
+        <div style="font-size:11px;color:#8EA7C5;">
+            EMPLOYEE INTELLIGENCE PLATFORM
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
 
 st.sidebar.divider()
 
-if st.session_state.role == "HR":
+if st.session_state.role == "hr_admin":
 
     pages = [
         "HR Dashboard",
@@ -542,26 +948,39 @@ selected_page = st.sidebar.radio(
 
 st.sidebar.divider()
 
+st.sidebar.caption("SIGNED IN ACCOUNT")
+
 st.sidebar.write(
-    f"Logged in as: {st.session_state.role}"
+    st.session_state.user_email
 )
+
+st.sidebar.caption(
+    "Role: " + st.session_state.role.replace("_", " ").title()
+)
+
+if st.session_state.employee_id:
+    st.sidebar.caption(
+        "Employee ID: " + st.session_state.employee_id
+    )
+
 
 if st.sidebar.button(
     "Logout",
     use_container_width=True
 ):
 
-    st.session_state.logged_in = False
-    st.session_state.role = None
-    st.session_state.employee_id = None
+    current_token = st.session_state.access_token
+
+    supabase_logout(current_token)
+
+    clear_login_session()
 
     st.rerun()
 
-employees = get_employees()
 
-# ------------------------------------------------------------
-# 8. HR DASHBOARD
-# ------------------------------------------------------------
+# ============================================================
+# 12. HR DASHBOARD
+# ============================================================
 
 if selected_page == "HR Dashboard":
 
@@ -580,7 +999,6 @@ if selected_page == "HR Dashboard":
     st.write("")
 
     if employees.empty:
-
         st.warning("No employee records available.")
         st.stop()
 
@@ -690,9 +1108,10 @@ if selected_page == "HR Dashboard":
         hide_index=True
     )
 
-# ------------------------------------------------------------
-# 9. ADD EMPLOYEE
-# ------------------------------------------------------------
+
+# ============================================================
+# 13. ADD EMPLOYEE
+# ============================================================
 
 elif selected_page == "Add Employee":
 
@@ -701,12 +1120,19 @@ elif selected_page == "Add Employee":
         unsafe_allow_html=True
     )
 
-    st.write(
+    st.markdown(
+        "<div class='subtitle'>"
         "Register an employee and evaluate their work profile."
+        "</div>",
+        unsafe_allow_html=True
     )
 
     departments = [
-        "IT", "HR", "Sales", "Finance", "Marketing"
+        "IT",
+        "HR",
+        "Sales",
+        "Finance",
+        "Marketing"
     ]
 
     role_options = {
@@ -818,34 +1244,46 @@ elif selected_page == "Add Employee":
 
             attendance = st.slider(
                 "Attendance %",
-                0.0, 100.0, 95.0
+                0.0,
+                100.0,
+                95.0
             )
 
             working_hours = st.number_input(
                 "Daily Working Hours",
-                0.0, 24.0, 8.0
+                0.0,
+                24.0,
+                8.0
             )
 
         with col3:
 
             task_accuracy = st.slider(
                 "Task Accuracy %",
-                0.0, 100.0, 90.0
+                0.0,
+                100.0,
+                90.0
             )
 
             deadline_success = st.slider(
                 "Deadline Success %",
-                0.0, 100.0, 85.0
+                0.0,
+                100.0,
+                85.0
             )
 
         overtime_hours = st.number_input(
             "Daily Overtime Hours",
-            0.0, 12.0, 1.0
+            0.0,
+            12.0,
+            1.0
         )
 
         task_complexity = st.slider(
             "Average Task Complexity",
-            1.0, 10.0, 5.0
+            1.0,
+            10.0,
+            5.0
         )
 
         submit = st.form_submit_button(
@@ -855,9 +1293,14 @@ elif selected_page == "Add Employee":
 
         if submit:
 
-            if not employee_id.strip() or not employee_name.strip():
+            if (
+                not employee_id.strip()
+                or not employee_name.strip()
+            ):
 
-                st.error("Employee ID and Name are required.")
+                st.error(
+                    "Employee ID and Name are required."
+                )
 
             elif tasks_completed > tasks_assigned:
 
@@ -866,8 +1309,9 @@ elif selected_page == "Add Employee":
                 )
 
             elif (
-                employee_id.strip() in employees["Employee_ID"].astype(str).values
-                if not employees.empty else False
+                not employees.empty
+                and employee_id.strip()
+                in employees["Employee_ID"].astype(str).values
             ):
 
                 st.error("This Employee ID already exists.")
@@ -911,9 +1355,13 @@ elif selected_page == "Add Employee":
 
                     st.session_state["last_result"] = result
 
-                except Exception as e:
+                    employees = get_employees()
 
-                    st.error(f"AI Analysis Error: {e}")
+                except Exception as exc:
+
+                    st.error(
+                        f"AI Analysis Error: {exc}"
+                    )
 
     if "last_result" in st.session_state:
 
@@ -942,13 +1390,14 @@ elif selected_page == "Add Employee":
 
         st.info(
             "AI results are decision-support indicators. "
-            "HR must review the employee's context before "
-            "making employment decisions."
+            "HR must review employee context before making "
+            "employment decisions."
         )
 
-# ------------------------------------------------------------
-# 10. EMPLOYEE DIRECTORY
-# ------------------------------------------------------------
+
+# ============================================================
+# 14. EMPLOYEE DIRECTORY
+# ============================================================
 
 elif selected_page == "Employee Directory":
 
@@ -974,16 +1423,20 @@ elif selected_page == "Employee Directory":
             filtered = filtered[
                 filtered["Employee_ID"].astype(str).str.contains(
                     search,
-                    case=False
+                    case=False,
+                    na=False
                 )
                 |
                 filtered["Employee_Name"].astype(str).str.contains(
                     search,
-                    case=False
+                    case=False,
+                    na=False
                 )
             ]
 
-        st.write(f"Showing {len(filtered)} employees")
+        st.write(
+            f"Showing {len(filtered)} employees"
+        )
 
         st.dataframe(
             filtered,
@@ -999,7 +1452,8 @@ elif selected_page == "Employee Directory":
             )
 
             profile = filtered[
-                filtered["Employee_ID"].astype(str) == selected_id
+                filtered["Employee_ID"].astype(str)
+                == selected_id
             ].iloc[0]
 
             st.subheader("Employee Profile")
@@ -1016,12 +1470,13 @@ elif selected_page == "Employee Directory":
 
             st.metric(
                 "Workload",
-                f"{profile['Workload_Category']}"
+                profile["Workload_Category"]
             )
 
-# ------------------------------------------------------------
-# 11. AI ANALYSIS
-# ------------------------------------------------------------
+
+# ============================================================
+# 15. AI ANALYSIS
+# ============================================================
 
 elif selected_page == "AI Analysis":
 
@@ -1030,8 +1485,11 @@ elif selected_page == "AI Analysis":
         unsafe_allow_html=True
     )
 
-    st.write(
+    st.markdown(
+        "<div class='subtitle'>"
         "Explore AI predictions and workload patterns."
+        "</div>",
+        unsafe_allow_html=True
     )
 
     if employees.empty:
@@ -1046,7 +1504,8 @@ elif selected_page == "AI Analysis":
         )
 
         selected = employees[
-            employees["Employee_ID"].astype(str) == selected_id
+            employees["Employee_ID"].astype(str)
+            == selected_id
         ].iloc[0]
 
         c1, c2, c3 = st.columns(3)
@@ -1098,14 +1557,14 @@ elif selected_page == "AI Analysis":
         )
 
         st.info(
-            "These are model predictions based on the "
-            "available employee data, not a definitive "
-            "measure of an employee's ability."
+            "These are model predictions based on available "
+            "employee data, not a definitive measure of ability."
         )
 
-# ------------------------------------------------------------
-# 12. EVALUATION REPORTS
-# ------------------------------------------------------------
+
+# ============================================================
+# 16. EVALUATION REPORTS
+# ============================================================
 
 elif selected_page == "Evaluation Reports":
 
@@ -1137,18 +1596,23 @@ elif selected_page == "Evaluation Reports":
 
                 st.subheader("Fresher Evaluation Summary")
 
+                report_columns = [
+                    "Employee_ID",
+                    "Employee_Name",
+                    "Evaluation_Days",
+                    "Productivity_Score",
+                    "Performance_Category",
+                    "Workload_Category",
+                    "Evaluation_Status"
+                ]
+
+                report_columns = [
+                    column for column in report_columns
+                    if column in freshers.columns
+                ]
+
                 st.dataframe(
-                    freshers[
-                        [
-                            "Employee_ID",
-                            "Employee_Name",
-                            "Evaluation_Days",
-                            "Productivity_Score",
-                            "Performance_Category",
-                            "Workload_Category",
-                            "Evaluation_Status"
-                        ]
-                    ],
+                    freshers[report_columns],
                     use_container_width=True,
                     hide_index=True
                 )
@@ -1166,9 +1630,10 @@ elif selected_page == "Evaluation Reports":
             mime="text/csv"
         )
 
-# ------------------------------------------------------------
-# 13. LIVE EMPLOYEE MONITORING
-# ------------------------------------------------------------
+
+# ============================================================
+# 17. LIVE EMPLOYEE MONITORING
+# ============================================================
 
 elif selected_page == "Live Monitoring":
 
@@ -1186,104 +1651,34 @@ elif selected_page == "Live Monitoring":
         unsafe_allow_html=True
     )
 
-    def get_monitoring_secret(name, default=""):
+    if not WORKPULSE_FUNCTION_URL:
 
-        try:
-
-            value = st.secrets.get(name, default)
-
-            if value:
-                return str(value)
-
-        except Exception:
-            pass
-
-        return os.getenv(name, default)
-
-    function_url = get_monitoring_secret(
-        "WORKPULSE_FUNCTION_URL"
-    ).strip().rstrip("/")
-
-    publishable_key = get_monitoring_secret(
-        "SUPABASE_PUBLISHABLE_KEY"
-    ).strip()
-
-    hr_token = get_monitoring_secret(
-        "HR_API_TOKEN"
-    ).strip()
-
-    if not function_url or not publishable_key or not hr_token:
-
-        st.warning(
-            "Monitoring connection is not configured yet. "
-            "Add WORKPULSE_FUNCTION_URL, SUPABASE_PUBLISHABLE_KEY "
-            "and HR_API_TOKEN to Streamlit Cloud → App settings → Secrets."
+        st.error(
+            "WorkPulse Edge Function URL is not configured."
         )
-
-        st.code(
-            'WORKPULSE_FUNCTION_URL = "https://YOUR_PROJECT.supabase.co/functions/v1/dynamic-task"\n'
-            'SUPABASE_PUBLISHABLE_KEY = "YOUR_SB_PUBLISHABLE_KEY"\n'
-            'HR_API_TOKEN = "YOUR_HR_API_TOKEN"',
-            language="toml"
-        )
-
         st.stop()
 
-    headers = {
-        "apikey": publishable_key,
-        "Authorization": f"Bearer {hr_token}",
-        "Content-Type": "application/json"
-    }
-
-    def monitoring_get(action, params=None):
-
-        response = requests.get(
-            function_url,
-            params={
-                "action": action,
-                **(params or {})
-            },
-            headers=headers,
-            timeout=20
-        )
-
-        if not response.ok:
-
-            try:
-                detail = response.json().get(
-                    "error",
-                    response.text
-                )
-            except Exception:
-                detail = response.text
-
-            raise RuntimeError(
-                f"{response.status_code}: {detail}"
-            )
-
-        return response.json()
-
     if st.button(
-        "Refresh monitoring data",
+        "Refresh Monitoring Data",
         type="primary"
     ):
         st.rerun()
 
     try:
 
-        presence_data = monitoring_get(
+        presence_data = function_get(
             "hr-presence"
         ).get("employees", [])
 
-        alert_data = monitoring_get(
+        alert_data = function_get(
             "hr-alerts"
         ).get("alerts", [])
 
-        usage_data = monitoring_get(
+        usage_data = function_get(
             "hr-usage"
         ).get("usage", [])
 
-        task_data = monitoring_get(
+        task_data = function_get(
             "hr-tasks"
         ).get("tasks", [])
 
@@ -1294,8 +1689,8 @@ elif selected_page == "Live Monitoring":
         )
 
         st.info(
-            "Check that the Edge Function has the HR endpoints "
-            "deployed and that the three Streamlit secrets are correct."
+            "The HR endpoint requires a valid Supabase "
+            "hr_admin account."
         )
 
         st.stop()
@@ -1344,27 +1739,43 @@ elif selected_page == "Live Monitoring":
 
     active_count = (
         int((presence_df["status"] == "active").sum())
-        if not presence_df.empty and "status" in presence_df
+        if (
+            not presence_df.empty
+            and "status" in presence_df
+        )
         else 0
     )
 
     idle_count = (
         int((presence_df["status"] == "idle").sum())
-        if not presence_df.empty and "status" in presence_df
+        if (
+            not presence_df.empty
+            and "status" in presence_df
+        )
         else 0
     )
 
     break_count = (
         int((presence_df["status"] == "break").sum())
-        if not presence_df.empty and "status" in presence_df
+        if (
+            not presence_df.empty
+            and "status" in presence_df
+        )
         else 0
     )
 
     unacknowledged = (
         int(
-            (~alerts_df["acknowledged"].fillna(False).astype(bool)).sum()
+            (
+                ~alerts_df["acknowledged"]
+                .fillna(False)
+                .astype(bool)
+            ).sum()
         )
-        if not alerts_df.empty and "acknowledged" in alerts_df
+        if (
+            not alerts_df.empty
+            and "acknowledged" in alerts_df
+        )
         else 0
     )
 
@@ -1388,7 +1799,7 @@ elif selected_page == "Live Monitoring":
     else:
 
         display_cols = [
-            c for c in [
+            column for column in [
                 "Employee",
                 "employee_id",
                 "status",
@@ -1397,7 +1808,7 @@ elif selected_page == "Live Monitoring":
                 "last_seen",
                 "updated_at"
             ]
-            if c in presence_df.columns
+            if column in presence_df.columns
         ]
 
         st.dataframe(
@@ -1416,7 +1827,9 @@ elif selected_page == "Live Monitoring":
 
         pending_alerts = (
             alerts_df[
-                ~alerts_df["acknowledged"].fillna(False).astype(bool)
+                ~alerts_df["acknowledged"]
+                .fillna(False)
+                .astype(bool)
             ]
             if "acknowledged" in alerts_df.columns
             else alerts_df
@@ -1438,26 +1851,22 @@ elif selected_page == "Live Monitoring":
                 pending_alerts["id"].tolist()
             )
 
-            if st.button("Acknowledge selected alert"):
+            if st.button("Acknowledge Selected Alert"):
 
-                response = requests.post(
-                    function_url,
-                    params={"action": "hr-acknowledge"},
-                    headers=headers,
-                    json={"alert_id": int(alert_id)},
-                    timeout=20
-                )
+                try:
 
-                if response.ok:
+                    function_post(
+                        "hr-acknowledge",
+                        {"alert_id": int(alert_id)}
+                    )
 
                     st.success("Alert acknowledged.")
                     st.rerun()
 
-                else:
+                except Exception as exc:
 
                     st.error(
-                        f"Could not acknowledge alert: "
-                        f"{response.status_code} {response.text}"
+                        f"Could not acknowledge alert: {exc}"
                     )
 
     st.subheader("Application Category Usage")
@@ -1492,7 +1901,7 @@ elif selected_page == "Live Monitoring":
             usage_summary,
             x="app_category",
             y="Minutes",
-            title="Reported time by application category"
+            title="Reported Time by Application Category"
         )
 
         st.plotly_chart(
@@ -1523,12 +1932,13 @@ elif selected_page == "Live Monitoring":
     st.caption(
         "Presence and usage are based on employee-consented "
         "desktop-agent reports. Treat these signals as operational "
-        "context, not as a standalone measure of employee performance."
+        "context, not as a standalone measure of performance."
     )
 
-# ------------------------------------------------------------
-# 14. HR CAMERA SETUP
-# ------------------------------------------------------------
+
+# ============================================================
+# 18. HR CAMERA SETUP
+# ============================================================
 
 elif selected_page == "Camera Setup":
 
@@ -1539,51 +1949,17 @@ elif selected_page == "Camera Setup":
 
     st.markdown(
         "<div class='subtitle'>"
-        "Configure individual employee camera PINs securely."
+        "Configure employee camera credentials and review sessions."
         "</div>",
         unsafe_allow_html=True
     )
 
-    def get_camera_secret(name, default=""):
-
-        try:
-
-            value = st.secrets.get(name, default)
-
-            if value:
-                return str(value)
-
-        except Exception:
-            pass
-
-        return os.getenv(name, default)
-
-    function_url = get_camera_secret(
-        "WORKPULSE_FUNCTION_URL"
-    ).strip().rstrip("/")
-
-    publishable_key = get_camera_secret(
-        "SUPABASE_PUBLISHABLE_KEY"
-    ).strip()
-
-    hr_token = get_camera_secret(
-        "HR_API_TOKEN"
-    ).strip()
-
-    if not function_url or not publishable_key or not hr_token:
+    if not WORKPULSE_FUNCTION_URL:
 
         st.error(
-            "Supabase connection is not configured. "
-            "Check your Streamlit Cloud secrets."
+            "WorkPulse Edge Function URL is not configured."
         )
-
         st.stop()
-
-    camera_headers = {
-        "apikey": publishable_key,
-        "Authorization": f"Bearer {hr_token}",
-        "Content-Type": "application/json"
-    }
 
     st.subheader("Configure Employee Camera PIN")
 
@@ -1628,8 +2004,7 @@ elif selected_page == "Camera Setup":
             camera_pin = st.text_input(
                 "Create 8-digit Camera PIN",
                 type="password",
-                max_chars=8,
-                help="Use a unique PIN. Do not reuse your account password."
+                max_chars=8
             )
 
             confirm_pin = st.text_input(
@@ -1662,52 +2037,27 @@ elif selected_page == "Camera Setup":
 
                     try:
 
-                        response = requests.post(
-                            function_url,
-                            params={
-                                "action": "hr-set-camera-pin"
-                            },
-                            headers=camera_headers,
-                            json={
+                        function_post(
+                            "hr-set-camera-pin",
+                            {
                                 "employee_id": selected_employee_id,
                                 "pin": camera_pin
-                            },
-                            timeout=30
+                            }
                         )
 
-                        if response.ok:
+                        st.success(
+                            "Camera PIN configured successfully."
+                        )
 
-                            st.success(
-                                "Camera PIN configured successfully!"
-                            )
+                        st.caption(
+                            "The PIN is stored as a salted "
+                            "PBKDF2 hash in Supabase."
+                        )
 
-                            st.caption(
-                                "The PIN is stored as a salted "
-                                "PBKDF2 hash in Supabase."
-                            )
-
-                        else:
-
-                            try:
-
-                                error_message = response.json().get(
-                                    "error",
-                                    response.text
-                                )
-
-                            except Exception:
-
-                                error_message = response.text
-
-                            st.error(
-                                f"PIN configuration failed: "
-                                f"{error_message}"
-                            )
-
-                    except requests.RequestException as exc:
+                    except Exception as exc:
 
                         st.error(
-                            f"Supabase connection error: {exc}"
+                            f"PIN configuration failed: {exc}"
                         )
 
     st.divider()
@@ -1718,46 +2068,28 @@ elif selected_page == "Camera Setup":
 
         try:
 
-            response = requests.get(
-                function_url,
-                params={
-                    "action": "hr-camera-sessions"
-                },
-                headers=camera_headers,
-                timeout=20
-            )
+            sessions = function_get(
+                "hr-camera-sessions"
+            ).get("sessions", [])
 
-            if response.ok:
+            if sessions:
 
-                sessions = response.json().get(
-                    "sessions",
-                    []
+                st.dataframe(
+                    pd.DataFrame(sessions),
+                    use_container_width=True,
+                    hide_index=True
                 )
-
-                if sessions:
-
-                    st.dataframe(
-                        pd.DataFrame(sessions),
-                        use_container_width=True,
-                        hide_index=True
-                    )
-
-                else:
-
-                    st.info(
-                        "No camera sessions recorded yet."
-                    )
 
             else:
 
-                st.error(
-                    f"Could not retrieve sessions: {response.text}"
+                st.info(
+                    "No camera sessions recorded yet."
                 )
 
-        except requests.RequestException as exc:
+        except Exception as exc:
 
             st.error(
-                f"Camera session connection error: {exc}"
+                f"Could not retrieve camera sessions: {exc}"
             )
 
     st.warning(
@@ -1765,9 +2097,10 @@ elif selected_page == "Camera Setup":
         "with explicit consent. HR cannot secretly activate a webcam."
     )
 
-# ------------------------------------------------------------
-# 15. EMPLOYEE PORTAL
-# ------------------------------------------------------------
+
+# ============================================================
+# 19. EMPLOYEE PORTAL
+# ============================================================
 
 elif selected_page == "My Employee Portal":
 
@@ -1776,25 +2109,33 @@ elif selected_page == "My Employee Portal":
         unsafe_allow_html=True
     )
 
-    employee_id = st.session_state.employee_id
+    employee_id = str(
+        st.session_state.employee_id
+    )
 
     if employees.empty:
 
-        st.warning("Employee data not available.")
+        st.warning(
+            "Your employee profile is not available yet. "
+            "Please contact HR."
+        )
 
     else:
 
-        profile = employees[
-            employees["Employee_ID"].astype(str) == employee_id
+        profile_data = employees[
+            employees["Employee_ID"].astype(str)
+            == employee_id
         ]
 
-        if profile.empty:
+        if profile_data.empty:
 
-            st.error("Employee profile not found.")
+            st.error(
+                "Your employee profile could not be found."
+            )
 
         else:
 
-            profile = profile.iloc[0]
+            profile = profile_data.iloc[0]
 
             st.subheader(
                 f"Welcome, {profile['Employee_Name']}!"
@@ -1856,18 +2197,24 @@ elif selected_page == "My Employee Portal":
                 "development and workload discussions."
             )
 
-# ------------------------------------------------------------
-# 16. FOOTER
-# ------------------------------------------------------------
+
+# ============================================================
+# 20. FOOTER
+# ============================================================
 
 st.divider()
 
 st.caption(
-    "WorkPulse AI | AI Based Employee Productivity "
-    "and Workload Monitoring System | Final Year Project"
+    "WorkPulse AI | AI-Based Employee Productivity "
+    "and Workload Monitoring System"
 )
 
 st.caption(
     "AI predictions are advisory only. "
     "Employment decisions require human review."
+)
+
+st.caption(
+    "Employee monitoring must remain transparent, "
+    "proportionate and consent-based."
 )
