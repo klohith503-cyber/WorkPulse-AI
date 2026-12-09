@@ -1,3 +1,4 @@
+
 import streamlit as st
 import streamlit.components.v1 as components
 import pandas as pd
@@ -29,6 +30,11 @@ DATA_PATH.mkdir(parents=True, exist_ok=True)
 MODEL_PATH.mkdir(parents=True, exist_ok=True)
 
 LIVE_DATA = DATA_PATH / "live_employee_records.csv"
+
+PASSWORD_RESET_URL = (
+    "https://klohith503-cyber.github.io/"
+    "WorkPulse-AI/reset-password.html"
+)
 
 
 def find_project_file(filename, folder, fallback_to_root=True):
@@ -252,6 +258,53 @@ def supabase_login(email, password):
     return response.json()
 
 
+# ============================================================
+# 3A. SUPABASE PASSWORD RECOVERY
+# ============================================================
+
+def supabase_send_password_recovery(email):
+    email = email.strip()
+
+    if not email:
+        raise ValueError("Please enter your registered email address.")
+
+    if (
+        "@" not in email
+        or "." not in email.split("@")[-1]
+        or " " in email
+    ):
+        raise ValueError("Please enter a valid email address.")
+
+    response = requests.post(
+        f"{WORKPULSE_URL}/auth/v1/recover",
+        params={
+            "redirect_to": PASSWORD_RESET_URL
+        },
+        headers=supabase_headers(),
+        json={
+            "email": email
+        },
+        timeout=20
+    )
+
+    if not response.ok:
+        try:
+            data = response.json()
+            message = (
+                data.get("msg")
+                or data.get("message")
+                or data.get("error_description")
+                or data.get("error")
+                or "Unable to request password recovery."
+            )
+        except Exception:
+            message = "Unable to request password recovery."
+
+        raise ValueError(message)
+
+    return True
+
+
 def get_user_role(user_id, access_token):
     response = requests.get(
         f"{WORKPULSE_URL}/rest/v1/user_roles",
@@ -362,16 +415,22 @@ if not st.session_state.logged_in:
         st.subheader("Welcome Back")
         st.caption("Sign in using your registered account.")
 
+        # ----------------------------------------------------
+        # NORMAL LOGIN FORM
+        # ----------------------------------------------------
+
         with st.form("supabase_login_form"):
             email = st.text_input(
                 "Email address",
                 placeholder="Enter your registered email"
             )
+
             password = st.text_input(
                 "Password",
                 type="password",
                 placeholder="Enter your password"
             )
+
             submitted = st.form_submit_button(
                 "Sign In",
                 use_container_width=True
@@ -379,45 +438,116 @@ if not st.session_state.logged_in:
 
         st.markdown("</div>", unsafe_allow_html=True)
 
+        # ----------------------------------------------------
+        # FORGOT PASSWORD FORM
+        # ----------------------------------------------------
+
+        st.write("")
+
+        with st.expander("Forgot Password?"):
+            st.caption(
+                "Enter your registered email address. "
+                "Supabase will send a secure password recovery link."
+            )
+
+            with st.form("password_recovery_form"):
+                recovery_email = st.text_input(
+                    "Registered Email Address",
+                    placeholder="Enter your registered email",
+                    key="recovery_email"
+                )
+
+                recovery_submitted = st.form_submit_button(
+                    "Send Password Reset Link",
+                    use_container_width=True
+                )
+
+            if recovery_submitted:
+                if not recovery_email.strip():
+                    st.error("Please enter your registered email address.")
+                else:
+                    try:
+                        supabase_send_password_recovery(recovery_email)
+
+                        st.success(
+                            "If an account exists for this email, "
+                            "a password recovery email has been requested. "
+                            "Please check your inbox and spam folder."
+                        )
+
+                    except ValueError as exc:
+                        st.error(str(exc))
+
+                    except requests.RequestException:
+                        st.error(
+                            "Unable to contact Supabase. "
+                            "Please try again later."
+                        )
+
+        # ----------------------------------------------------
+        # LOGIN PROCESSING
+        # ----------------------------------------------------
+
         if submitted:
             if not email.strip() or not password:
                 st.error("Enter your email and password.")
             else:
                 try:
                     auth = supabase_login(email.strip(), password)
+
                     user = auth.get("user", {})
                     access_token = auth.get("access_token")
                     refresh_token = auth.get("refresh_token")
 
-                    if not user.get("id") or not access_token or not refresh_token:
-                        raise ValueError("Incomplete authentication response.")
+                    if (
+                        not user.get("id")
+                        or not access_token
+                        or not refresh_token
+                    ):
+                        raise ValueError(
+                            "Incomplete authentication response."
+                        )
 
-                    role_data = get_user_role(user["id"], access_token)
+                    role_data = get_user_role(
+                        user["id"],
+                        access_token
+                    )
+
                     assigned_role = role_data.get("role")
                     assigned_employee_id = role_data.get("employee_id")
 
                     if assigned_role not in ("hr_admin", "employee"):
-                        raise ValueError("Your account role is not authorized.")
-
-                    if assigned_role == "employee" and not assigned_employee_id:
                         raise ValueError(
-                            "Your employee account has no assigned Employee ID. "
-                            "Please contact HR."
+                            "Your account role is not authorized."
+                        )
+
+                    if (
+                        assigned_role == "employee"
+                        and not assigned_employee_id
+                    ):
+                        raise ValueError(
+                            "Your employee account has no assigned "
+                            "Employee ID. Please contact HR."
                         )
 
                     st.session_state.logged_in = True
                     st.session_state.role = assigned_role
+
                     st.session_state.employee_id = (
                         str(assigned_employee_id)
                         if assigned_employee_id else None
                     )
+
                     st.session_state.user_email = user.get("email")
                     st.session_state.user_id = user["id"]
                     st.session_state.access_token = access_token
                     st.session_state.refresh_token = refresh_token
+
                     st.session_state.token_expires_at = (
-                        time.time() + int(auth.get("expires_in", 3600))
+                        time.time()
+                        + int(auth.get("expires_in", 3600))
                     )
+
                     st.rerun()
 
                 except Exception as exc:
@@ -435,10 +565,13 @@ try:
         refreshed = refresh_supabase_session(
             st.session_state.refresh_token
         )
+
         st.session_state.access_token = refreshed["access_token"]
         st.session_state.refresh_token = refreshed["refresh_token"]
+
         st.session_state.token_expires_at = (
-            time.time() + int(refreshed.get("expires_in", 3600))
+            time.time()
+            + int(refreshed.get("expires_in", 3600))
         )
 
     verified_role = get_user_role(
@@ -458,7 +591,9 @@ try:
 
 except Exception:
     clear_login_session()
-    st.warning("Your session could not be verified. Please sign in again.")
+    st.warning(
+        "Your session could not be verified. Please sign in again."
+    )
     st.rerun()
 
 
@@ -476,7 +611,9 @@ def authenticated_function_headers():
 
 def function_get(action, params=None):
     if not WORKPULSE_FUNCTION_URL:
-        raise RuntimeError("WorkPulse Edge Function URL is not configured.")
+        raise RuntimeError(
+            "WorkPulse Edge Function URL is not configured."
+        )
 
     response = requests.get(
         WORKPULSE_FUNCTION_URL,
@@ -490,6 +627,7 @@ def function_get(action, params=None):
             message = response.json().get("error", response.text)
         except Exception:
             message = response.text
+
         raise RuntimeError(f"{response.status_code}: {message}")
 
     return response.json()
@@ -497,7 +635,9 @@ def function_get(action, params=None):
 
 def function_post(action, payload):
     if not WORKPULSE_FUNCTION_URL:
-        raise RuntimeError("WorkPulse Edge Function URL is not configured.")
+        raise RuntimeError(
+            "WorkPulse Edge Function URL is not configured."
+        )
 
     response = requests.post(
         WORKPULSE_FUNCTION_URL,
@@ -512,6 +652,7 @@ def function_post(action, payload):
             message = response.json().get("error", response.text)
         except Exception:
             message = response.text
+
         raise RuntimeError(f"{response.status_code}: {message}")
 
     return response.json()
@@ -613,7 +754,12 @@ def render_livekit_publisher(camera_data):
                 videoElement.srcObject = null;
                 startButton.disabled = false;
                 stopButton.disabled = true;
-                setStatus("Camera stopped. Use the Stop Camera Session button in WorkPulse to close the server session.");
+
+                setStatus(
+                    "Camera stopped. Use the Stop Camera Session button "
+                    + "in WorkPulse to close the server session."
+                );
+
             } catch (error) {
                 setStatus("Camera stop error: " + error.message);
             }
@@ -631,7 +777,6 @@ def render_livekit_publisher(camera_data):
 
                 const LK = window.LivekitClient;
 
-                // This call is made after the employee clicks Start Camera.
                 localTrack = await LK.createLocalVideoTrack();
 
                 localTrack.attach(videoElement);
@@ -647,7 +792,11 @@ def render_livekit_publisher(camera_data):
 
                 await room.localParticipant.publishTrack(localTrack);
 
-                setStatus("Camera is LIVE. Your authorized HR viewer can now connect.");
+                setStatus(
+                    "Camera is LIVE. Your authorized HR viewer "
+                    + "can now connect."
+                );
+
                 stopButton.disabled = false;
 
             } catch (error) {
@@ -665,9 +814,9 @@ def render_livekit_publisher(camera_data):
                 startButton.disabled = false;
 
                 setStatus(
-                    "Unable to start camera: " +
-                    (error.message || "Unknown error") +
-                    ". Check browser camera permission and try again."
+                    "Unable to start camera: "
+                    + (error.message || "Unknown error")
+                    + ". Check browser camera permission and try again."
                 );
             }
         });
@@ -747,17 +896,20 @@ def render_livekit_viewer(camera_data):
                 room.on(LK.RoomEvent.TrackSubscribed, (track) => {
                     if (track.kind === LK.Track.Kind.Video) {
                         track.attach(videoElement);
-                        statusElement.textContent = "Connected: receiving employee video.";
+                        statusElement.textContent =
+                            "Connected: receiving employee video.";
                     }
                 });
 
                 room.on(LK.RoomEvent.TrackUnsubscribed, (track) => {
                     track.detach(videoElement);
-                    statusElement.textContent = "Employee video track ended.";
+                    statusElement.textContent =
+                        "Employee video track ended.";
                 });
 
                 room.on(LK.RoomEvent.Disconnected, () => {
-                    statusElement.textContent = "Disconnected from employee camera.";
+                    statusElement.textContent =
+                        "Disconnected from employee camera.";
                 });
 
                 await room.connect(config.server_url, config.token);
@@ -765,7 +917,6 @@ def render_livekit_viewer(camera_data):
                 statusElement.textContent =
                     "Connected to the employee room. Waiting for video...";
 
-                // Handle tracks that may already be published.
                 room.remoteParticipants.forEach((participant) => {
                     participant.trackPublications.forEach((publication) => {
                         if (publication.track) {
@@ -945,11 +1096,13 @@ def predict_employee(record):
     )
 
     performance_input = performance_preprocessor.transform(input_df)
+
     performance_prediction = performance_model.predict(
         performance_input
     )[0]
 
     workload_input = workload_preprocessor.transform(input_df)
+
     cluster = int(workload_model.predict(workload_input)[0])
     workload_prediction = cluster_mapping[cluster]
 
@@ -1016,17 +1169,19 @@ selected_page = st.sidebar.radio("NAVIGATION", pages)
 st.sidebar.divider()
 st.sidebar.caption("SIGNED IN ACCOUNT")
 st.sidebar.write(st.session_state.user_email)
+
 st.sidebar.caption(
     "Role: " + st.session_state.role.replace("_", " ").title()
 )
 
 if st.session_state.employee_id:
-    st.sidebar.caption("Employee ID: " + st.session_state.employee_id)
+    st.sidebar.caption(
+        "Employee ID: " + st.session_state.employee_id
+    )
 
 if st.sidebar.button("Logout", use_container_width=True):
     current_token = st.session_state.access_token
 
-    # Stop an employee's own camera session on logout.
     if st.session_state.role == "employee":
         try:
             function_post("camera-employee-stop", {})
@@ -1047,8 +1202,10 @@ if selected_page == "HR Dashboard":
         "<div class='main-title'>HR Analytics Dashboard</div>",
         unsafe_allow_html=True
     )
+
     st.markdown(
-        "<div class='subtitle'>Monitor employee productivity, workload and performance.</div>",
+        "<div class='subtitle'>Monitor employee productivity, "
+        "workload and performance.</div>",
         unsafe_allow_html=True
     )
 
@@ -1059,37 +1216,44 @@ if selected_page == "HR Dashboard":
     total = len(employees)
     avg_productivity = employees["Productivity_Score"].mean()
     avg_workload = employees["Workload_Score"].mean()
+
     overloaded = (
         employees["Workload_Category"] == "Overloaded"
     ).sum()
 
     c1, c2, c3, c4 = st.columns(4)
+
     c1.metric("Total Employees", f"{total:,}")
     c2.metric("Avg Productivity", f"{avg_productivity:.1f}/100")
     c3.metric("Avg Workload", f"{avg_workload:.1f}/100")
     c4.metric("Overloaded Employees", int(overloaded))
 
     st.divider()
+
     col1, col2 = st.columns(2)
 
     with col1:
         st.subheader("Performance Distribution")
+
         fig = px.pie(
             employees,
             names="Performance_Category",
             hole=0.55,
             title="Employee Performance"
         )
+
         st.plotly_chart(fig, use_container_width=True)
 
     with col2:
         st.subheader("Workload Distribution")
+
         workload_counts = (
             employees["Workload_Category"]
             .value_counts()
             .rename_axis("Workload_Category")
             .reset_index(name="Employee_Count")
         )
+
         fig = px.bar(
             workload_counts,
             x="Workload_Category",
@@ -1097,14 +1261,17 @@ if selected_page == "HR Dashboard":
             color="Workload_Category",
             title="Workload Categories"
         )
+
         st.plotly_chart(fig, use_container_width=True)
 
     st.subheader("Department Productivity")
+
     department_data = (
         employees.groupby("Department")["Productivity_Score"]
         .mean()
         .reset_index()
     )
+
     fig = px.bar(
         department_data,
         x="Department",
@@ -1112,9 +1279,11 @@ if selected_page == "HR Dashboard":
         color="Productivity_Score",
         title="Average Productivity by Department"
     )
+
     st.plotly_chart(fig, use_container_width=True)
 
     st.subheader("Recent Employee Records")
+
     st.dataframe(
         employees.tail(10),
         use_container_width=True,
@@ -1135,22 +1304,48 @@ elif selected_page == "Add Employee":
     departments = ["IT", "HR", "Sales", "Finance", "Marketing"]
 
     role_options = {
-        "IT": ["Python Developer", "Web Developer", "Software Tester", "Data Analyst"],
-        "HR": ["HR Executive", "Recruiter", "HR Analyst"],
-        "Sales": ["Sales Executive", "Business Analyst", "Sales Associate"],
-        "Finance": ["Accountant", "Financial Analyst", "Finance Executive"],
-        "Marketing": ["Digital Marketer", "SEO Analyst", "Marketing Executive"]
+        "IT": [
+            "Python Developer",
+            "Web Developer",
+            "Software Tester",
+            "Data Analyst"
+        ],
+        "HR": [
+            "HR Executive",
+            "Recruiter",
+            "HR Analyst"
+        ],
+        "Sales": [
+            "Sales Executive",
+            "Business Analyst",
+            "Sales Associate"
+        ],
+        "Finance": [
+            "Accountant",
+            "Financial Analyst",
+            "Finance Executive"
+        ],
+        "Marketing": [
+            "Digital Marketer",
+            "SEO Analyst",
+            "Marketing Executive"
+        ]
     }
 
     with st.form("employee_registration"):
         st.subheader("Personal Information")
+
         col1, col2 = st.columns(2)
 
         with col1:
             employee_id = st.text_input("Employee ID")
             employee_name = st.text_input("Employee Name")
             department = st.selectbox("Department", departments)
-            job_role = st.selectbox("Job Role", role_options[department])
+
+            job_role = st.selectbox(
+                "Job Role",
+                role_options[department]
+            )
 
         with col2:
             experience_type = st.selectbox(
@@ -1189,12 +1384,16 @@ elif selected_page == "Add Employee":
             tasks_assigned = st.number_input(
                 "Tasks Assigned", 1, 200, 30
             )
+
             tasks_completed = st.number_input(
                 "Tasks Completed", 0, 200, 25
             )
 
         with col2:
-            attendance = st.slider("Attendance %", 0.0, 100.0, 95.0)
+            attendance = st.slider(
+                "Attendance %", 0.0, 100.0, 95.0
+            )
+
             working_hours = st.number_input(
                 "Daily Working Hours", 0.0, 24.0, 8.0
             )
@@ -1203,6 +1402,7 @@ elif selected_page == "Add Employee":
             task_accuracy = st.slider(
                 "Task Accuracy %", 0.0, 100.0, 90.0
             )
+
             deadline_success = st.slider(
                 "Deadline Success %", 0.0, 100.0, 85.0
             )
@@ -1210,6 +1410,7 @@ elif selected_page == "Add Employee":
         overtime_hours = st.number_input(
             "Daily Overtime Hours", 0.0, 12.0, 1.0
         )
+
         task_complexity = st.slider(
             "Average Task Complexity", 1.0, 10.0, 5.0
         )
@@ -1224,7 +1425,9 @@ elif selected_page == "Add Employee":
                 st.error("Employee ID and Name are required.")
 
             elif tasks_completed > tasks_assigned:
-                st.error("Completed tasks cannot exceed assigned tasks.")
+                st.error(
+                    "Completed tasks cannot exceed assigned tasks."
+                )
 
             elif (
                 not employees.empty
@@ -1254,14 +1457,18 @@ elif selected_page == "Add Employee":
 
                 try:
                     result = predict_employee(record)
+
                     result["Employee_ID"] = employee_id.strip()
                     result["Employee_Name"] = employee_name.strip()
+
                     result["Evaluation_Status"] = "Pending HR Review"
 
                     save_employee(result)
+
                     st.success(
                         "Employee registered and AI analysis completed!"
                     )
+
                     st.session_state["last_result"] = result
                     employees = get_employees()
 
@@ -1270,16 +1477,26 @@ elif selected_page == "Add Employee":
 
     if "last_result" in st.session_state:
         result = st.session_state["last_result"]
+
         st.divider()
         st.subheader("AI Evaluation Result")
 
         c1, c2, c3 = st.columns(3)
+
         c1.metric(
             "Productivity Score",
             f"{result['Productivity_Score']}/100"
         )
-        c2.metric("AI Performance", result["Performance_Category"])
-        c3.metric("AI Workload", result["Workload_Category"])
+
+        c2.metric(
+            "AI Performance",
+            result["Performance_Category"]
+        )
+
+        c3.metric(
+            "AI Workload",
+            result["Workload_Category"]
+        )
 
         st.info(
             "AI results are decision-support indicators. HR must review "
@@ -1299,22 +1516,29 @@ elif selected_page == "Employee Directory":
 
     if employees.empty:
         st.warning("No employee records available.")
+
     else:
         search = st.text_input("Search Employee by ID or Name")
+
         filtered = employees.copy()
 
         if search:
             filtered = filtered[
                 filtered["Employee_ID"].astype(str).str.contains(
-                    search, case=False, na=False
+                    search,
+                    case=False,
+                    na=False
                 )
                 |
                 filtered["Employee_Name"].astype(str).str.contains(
-                    search, case=False, na=False
+                    search,
+                    case=False,
+                    na=False
                 )
             ]
 
         st.write(f"Showing {len(filtered)} employees")
+
         st.dataframe(
             filtered,
             use_container_width=True,
@@ -1332,6 +1556,7 @@ elif selected_page == "Employee Directory":
             ].iloc[0]
 
             st.subheader("Employee Profile")
+
             st.write("Name:", profile["Employee_Name"])
             st.write("Department:", profile["Department"])
             st.write("Job Role:", profile["Job_Role"])
@@ -1341,7 +1566,11 @@ elif selected_page == "Employee Directory":
                 "Productivity",
                 f"{profile['Productivity_Score']:.1f}/100"
             )
-            st.metric("Workload", profile["Workload_Category"])
+
+            st.metric(
+                "Workload",
+                profile["Workload_Category"]
+            )
 
 
 # ============================================================
@@ -1355,12 +1584,14 @@ elif selected_page == "AI Analysis":
     )
 
     st.markdown(
-        "<div class='subtitle'>Explore AI predictions and workload patterns.</div>",
+        "<div class='subtitle'>Explore AI predictions and "
+        "workload patterns.</div>",
         unsafe_allow_html=True
     )
 
     if employees.empty:
         st.warning("No employee records available.")
+
     else:
         selected_id = st.selectbox(
             "Select Employee",
@@ -1372,12 +1603,21 @@ elif selected_page == "AI Analysis":
         ].iloc[0]
 
         c1, c2, c3 = st.columns(3)
+
         c1.metric(
             "Productivity",
             f"{selected['Productivity_Score']:.1f}/100"
         )
-        c2.metric("Performance", selected["Performance_Category"])
-        c3.metric("Workload", selected["Workload_Category"])
+
+        c2.metric(
+            "Performance",
+            selected["Performance_Category"]
+        )
+
+        c3.metric(
+            "Workload",
+            selected["Workload_Category"]
+        )
 
         st.subheader("Employee Work Profile")
 
@@ -1404,6 +1644,7 @@ elif selected_page == "AI Analysis":
             range_y=[0, 100],
             title="Employee Performance Indicators"
         )
+
         st.plotly_chart(fig, use_container_width=True)
 
         st.info(
@@ -1424,6 +1665,7 @@ elif selected_page == "Evaluation Reports":
 
     if employees.empty:
         st.warning("No employee data available.")
+
     else:
         evaluation = employees.copy()
 
@@ -1498,9 +1740,11 @@ elif selected_page == "Live Monitoring":
 
     except Exception as exc:
         st.error(f"Could not load monitoring data: {exc}")
+
         st.info(
             "The HR endpoint requires a valid Supabase hr_admin account."
         )
+
         st.stop()
 
     presence_df = pd.DataFrame(presence_data)
@@ -1513,8 +1757,12 @@ elif selected_page == "Live Monitoring":
         and not employees.empty
         and "Employee_ID" in employees.columns
     ):
-        names = employees[["Employee_ID", "Employee_Name"]].copy()
+        names = employees[
+            ["Employee_ID", "Employee_Name"]
+        ].copy()
+
         names["Employee_ID"] = names["Employee_ID"].astype(str)
+
         presence_df["employee_id"] = (
             presence_df["employee_id"].astype(str)
         )
@@ -1533,7 +1781,9 @@ elif selected_page == "Live Monitoring":
         )
 
     elif not presence_df.empty:
-        presence_df["Employee"] = presence_df["employee_id"].astype(str)
+        presence_df["Employee"] = (
+            presence_df["employee_id"].astype(str)
+        )
 
     active_count = (
         int((presence_df["status"] == "active").sum())
@@ -1566,6 +1816,7 @@ elif selected_page == "Live Monitoring":
     )
 
     m1, m2, m3, m4 = st.columns(4)
+
     m1.metric("Active", active_count)
     m2.metric("Idle", idle_count)
     m3.metric("On Break", break_count)
@@ -1575,15 +1826,24 @@ elif selected_page == "Live Monitoring":
     st.subheader("Employee Presence")
 
     if presence_df.empty:
-        st.info("No desktop-agent heartbeat has been received yet.")
+        st.info(
+            "No desktop-agent heartbeat has been received yet."
+        )
+
     else:
         display_cols = [
             column for column in [
-                "Employee", "employee_id", "status",
-                "idle_seconds", "current_task", "last_seen", "updated_at"
+                "Employee",
+                "employee_id",
+                "status",
+                "idle_seconds",
+                "current_task",
+                "last_seen",
+                "updated_at"
             ]
             if column in presence_df.columns
         ]
+
         st.dataframe(
             presence_df[display_cols],
             use_container_width=True,
@@ -1594,6 +1854,7 @@ elif selected_page == "Live Monitoring":
 
     if alerts_df.empty:
         st.success("No manager alerts recorded.")
+
     else:
         pending_alerts = (
             alerts_df[
@@ -1611,7 +1872,10 @@ elif selected_page == "Live Monitoring":
             hide_index=True
         )
 
-        if not pending_alerts.empty and "id" in pending_alerts.columns:
+        if (
+            not pending_alerts.empty
+            and "id" in pending_alerts.columns
+        ):
             alert_id = st.selectbox(
                 "Select alert to acknowledge",
                 pending_alerts["id"].tolist()
@@ -1623,12 +1887,17 @@ elif selected_page == "Live Monitoring":
                         "hr-acknowledge",
                         {"alert_id": int(alert_id)}
                     )
+
                     st.success("Alert acknowledged.")
                     st.rerun()
+
                 except Exception as exc:
-                    st.error(f"Could not acknowledge alert: {exc}")
+                    st.error(
+                        f"Could not acknowledge alert: {exc}"
+                    )
 
     st.subheader("Application Category Usage")
+
     st.caption(
         "The desktop agent reports broad categories and durations only. "
         "It does not collect screenshots, keystrokes, browser URLs, "
@@ -1636,7 +1905,10 @@ elif selected_page == "Live Monitoring":
     )
 
     if usage_df.empty:
-        st.info("No application-category usage has been uploaded yet.")
+        st.info(
+            "No application-category usage has been uploaded yet."
+        )
+
     elif (
         "app_category" in usage_df.columns
         and "duration_seconds" in usage_df.columns
@@ -1656,6 +1928,7 @@ elif selected_page == "Live Monitoring":
             y="Minutes",
             title="Reported Time by Application Category"
         )
+
         st.plotly_chart(fig, use_container_width=True)
 
         st.dataframe(
@@ -1668,6 +1941,7 @@ elif selected_page == "Live Monitoring":
 
     if tasks_df.empty:
         st.info("No task sessions have been recorded yet.")
+
     else:
         st.dataframe(
             tasks_df,
@@ -1705,6 +1979,7 @@ elif selected_page == "Camera Setup":
 
     if employees.empty:
         st.warning("No employee records found.")
+
     else:
         st.subheader("Configure Employee Camera PIN")
 
@@ -1754,9 +2029,13 @@ elif selected_page == "Camera Setup":
 
             if submit_pin:
                 if len(camera_pin) != 8 or not camera_pin.isdigit():
-                    st.error("PIN must contain exactly 8 digits.")
+                    st.error(
+                        "PIN must contain exactly 8 digits."
+                    )
+
                 elif camera_pin != confirm_pin:
                     st.error("PINs do not match.")
+
                 else:
                     try:
                         function_post(
@@ -1766,13 +2045,20 @@ elif selected_page == "Camera Setup":
                                 "pin": camera_pin
                             }
                         )
-                        st.success("Camera PIN configured successfully.")
+
+                        st.success(
+                            "Camera PIN configured successfully."
+                        )
+
                         st.caption(
                             "The PIN is stored as a salted PBKDF2 hash "
                             "in Supabase."
                         )
+
                     except Exception as exc:
-                        st.error(f"PIN configuration failed: {exc}")
+                        st.error(
+                            f"PIN configuration failed: {exc}"
+                        )
 
     st.divider()
     st.subheader("Camera Session Overview")
@@ -1791,11 +2077,14 @@ elif selected_page == "Camera Setup":
                     use_container_width=True,
                     hide_index=True
                 )
+
             else:
                 st.info("No camera sessions recorded yet.")
 
         except Exception as exc:
-            st.error(f"Could not retrieve camera sessions: {exc}")
+            st.error(
+                f"Could not retrieve camera sessions: {exc}"
+            )
 
     sessions = st.session_state.camera_sessions
 
@@ -1806,6 +2095,7 @@ elif selected_page == "Camera Setup":
             active_sessions = sessions_df[
                 sessions_df["status"].astype(str).str.lower() == "active"
             ].copy()
+
         else:
             active_sessions = pd.DataFrame()
 
@@ -1814,16 +2104,24 @@ elif selected_page == "Camera Setup":
             and "consent_given" in active_sessions.columns
         ):
             active_sessions = active_sessions[
-                active_sessions["consent_given"].fillna(False).astype(bool)
+                active_sessions["consent_given"]
+                .fillna(False)
+                .astype(bool)
             ]
 
-        if not active_sessions.empty and "employee_id" in active_sessions.columns:
+        if (
+            not active_sessions.empty
+            and "employee_id" in active_sessions.columns
+        ):
             st.divider()
             st.subheader("Open Employee Live Camera")
 
             camera_employee_id = st.selectbox(
                 "Choose active employee camera",
-                active_sessions["employee_id"].astype(str).unique().tolist(),
+                active_sessions["employee_id"]
+                .astype(str)
+                .unique()
+                .tolist(),
                 key="hr_live_camera_employee"
             )
 
@@ -1841,17 +2139,25 @@ elif selected_page == "Camera Setup":
                         "token"
                     ]
 
-                    if not all(camera_data.get(k) for k in required):
+                    if not all(
+                        camera_data.get(k) for k in required
+                    ):
                         raise RuntimeError(
                             "The camera token response is incomplete."
                         )
 
                     st.session_state.hr_camera_data = camera_data
-                    st.success("HR video access token received.")
+
+                    st.success(
+                        "HR video access token received."
+                    )
 
                 except Exception as exc:
                     st.session_state.hr_camera_data = None
-                    st.error(f"Could not connect to employee camera: {exc}")
+
+                    st.error(
+                        f"Could not connect to employee camera: {exc}"
+                    )
 
         else:
             st.info(
@@ -1861,7 +2167,10 @@ elif selected_page == "Camera Setup":
     if st.session_state.hr_camera_data:
         st.divider()
         st.subheader("HR Live Video Viewer")
-        render_livekit_viewer(st.session_state.hr_camera_data)
+
+        render_livekit_viewer(
+            st.session_state.hr_camera_data
+        )
 
         if st.button("Close HR Video Viewer"):
             st.session_state.hr_camera_data = None
@@ -1884,25 +2193,40 @@ elif selected_page == "My Employee Portal":
         st.warning(
             "Your employee profile is not available yet. Please contact HR."
         )
+
     else:
         profile_data = employees[
             employees["Employee_ID"].astype(str) == employee_id
         ]
 
         if profile_data.empty:
-            st.error("Your employee profile could not be found.")
+            st.error(
+                "Your employee profile could not be found."
+            )
+
         else:
             profile = profile_data.iloc[0]
 
-            st.subheader(f"Welcome, {profile['Employee_Name']}!")
+            st.subheader(
+                f"Welcome, {profile['Employee_Name']}!"
+            )
 
             c1, c2, c3 = st.columns(3)
+
             c1.metric(
                 "My Productivity",
                 f"{profile['Productivity_Score']:.1f}/100"
             )
-            c2.metric("Performance", profile["Performance_Category"])
-            c3.metric("Workload", profile["Workload_Category"])
+
+            c2.metric(
+                "Performance",
+                profile["Performance_Category"]
+            )
+
+            c3.metric(
+                "Workload",
+                profile["Workload_Category"]
+            )
 
             st.divider()
             st.subheader("My Work Summary")
@@ -1915,6 +2239,7 @@ elif selected_page == "My Employee Portal":
             st.write("Tasks Completed:", profile["Tasks_Completed"])
             st.write("Tasks Pending:", profile["Tasks_Pending"])
             st.write("Attendance:", f"{profile['Attendance']}%")
+
             st.write(
                 "Evaluation Period:",
                 f"{profile['Evaluation_Days']} days"
@@ -1953,6 +2278,7 @@ elif selected_page == "My Employee Portal":
                         "Please provide your consent before preparing "
                         "a camera session."
                     )
+
                 else:
                     try:
                         camera_data = function_post(
@@ -1967,7 +2293,9 @@ elif selected_page == "My Employee Portal":
                             "token"
                         ]
 
-                        if not all(camera_data.get(k) for k in required):
+                        if not all(
+                            camera_data.get(k) for k in required
+                        ):
                             raise RuntimeError(
                                 "The camera token response is incomplete."
                             )
@@ -1981,6 +2309,7 @@ elif selected_page == "My Employee Portal":
 
                     except Exception as exc:
                         st.session_state.employee_camera_data = None
+
                         st.error(
                             f"Could not prepare camera session: {exc}"
                         )
@@ -2005,9 +2334,17 @@ elif selected_page == "My Employee Portal":
                     use_container_width=True
                 ):
                     try:
-                        function_post("camera-employee-stop", {})
+                        function_post(
+                            "camera-employee-stop",
+                            {}
+                        )
+
                         st.session_state.employee_camera_data = None
-                        st.success("Your camera session has been stopped.")
+
+                        st.success(
+                            "Your camera session has been stopped."
+                        )
+
                         st.rerun()
 
                     except Exception as exc:
