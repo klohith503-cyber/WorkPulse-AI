@@ -35,9 +35,6 @@ SIGNUP_REDIRECT_URL = (
     "https://workpulse-ai-dulrxwxpa8a6c7keeyppdf.streamlit.app/"
 )
 
-# Existing organization: monitoring/camera remain available only here
-LEGACY_ORGANIZATION_ID = "04f78ca9-ede7-490a-9fb6-210bec64e9f0"
-
 
 def find_project_file(filename, folder, fallback_to_root=True):
     candidates = [folder / filename]
@@ -693,14 +690,8 @@ if not st.session_state.account_registered:
 
 
 # ============================================================
-# 8. LEGACY DYNAMIC-TASK REQUESTS (WORKPULSE TECHNOLOGIES ONLY)
+# 8. ORGANIZATION-SCOPED DYNAMIC-TASK REQUESTS
 # ============================================================
-
-def monitoring_is_enabled():
-    return (
-        str(st.session_state.organization_id)
-        == LEGACY_ORGANIZATION_ID
-    )
 
 
 def authenticated_function_headers():
@@ -708,12 +699,6 @@ def authenticated_function_headers():
 
 
 def function_get(action, params=None):
-    if not monitoring_is_enabled():
-        raise RuntimeError(
-            "Live Monitoring and camera features are temporarily limited "
-            "to the original WorkPulse Technologies organization while "
-            "the multi-company desktop-agent migration is being tested."
-        )
     if not WORKPULSE_FUNCTION_URL:
         raise RuntimeError("WorkPulse monitoring function URL is not configured.")
     response = requests.get(
@@ -731,12 +716,6 @@ def function_get(action, params=None):
 
 
 def function_post(action, payload):
-    if not monitoring_is_enabled():
-        raise RuntimeError(
-            "Live Monitoring and camera features are temporarily limited "
-            "to the original WorkPulse Technologies organization while "
-            "the multi-company desktop-agent migration is being tested."
-        )
     if not WORKPULSE_FUNCTION_URL:
         raise RuntimeError("WorkPulse monitoring function URL is not configured.")
     response = requests.post(
@@ -1167,10 +1146,7 @@ if st.session_state.employee_id:
 
 if st.sidebar.button("Logout", use_container_width=True):
     token = st.session_state.access_token
-    if (
-        st.session_state.role == "employee"
-        and monitoring_is_enabled()
-    ):
+    if st.session_state.role == "employee":
         try:
             function_post("camera-employee-stop", {})
         except Exception:
@@ -1453,14 +1429,6 @@ elif selected_page == "Live Monitoring":
         "application-category summaries reported by the employee desktop agent.</div>",
         unsafe_allow_html=True
     )
-    if not monitoring_is_enabled():
-        st.warning(
-            "Live Monitoring is temporarily available only to WorkPulse "
-            "Technologies while multi-company desktop-agent isolation is "
-            "being tested. Your company's employee analytics and reports "
-            "remain available."
-        )
-        st.stop()
     if st.button("Refresh Monitoring Data", type="primary"):
         st.rerun()
     try:
@@ -1544,13 +1512,6 @@ elif selected_page == "Live Monitoring":
 elif selected_page == "Camera Setup":
     st.markdown("<div class='main-title'>Employee Camera Setup</div>", unsafe_allow_html=True)
     st.markdown("<div class='subtitle'>Configure employee camera credentials and view active consent-based sessions.</div>", unsafe_allow_html=True)
-    if not monitoring_is_enabled():
-        st.warning(
-            "Camera Setup is temporarily available only to WorkPulse "
-            "Technologies while multi-company LiveKit and desktop-agent "
-            "isolation are being tested."
-        )
-        st.stop()
     st.warning("Camera access must always be initiated by the employee with explicit consent. HR cannot secretly activate a webcam.")
     if employees.empty:
         st.warning("No employee records found.")
@@ -1653,48 +1614,40 @@ elif selected_page == "My Employee Portal":
             st.info("Your AI report is intended to support development and workload discussions.")
             st.divider()
             st.subheader("My Camera & Live Monitoring")
-            if not monitoring_is_enabled():
-                st.info(
-                    "Live camera and desktop monitoring are temporarily "
-                    "unavailable for this company while tenant-safe agent "
-                    "and LiveKit migration is being tested. Your employee "
-                    "portal and evaluation information are available."
-                )
-            else:
-                st.info("Your camera is optional. It remains off until you explicitly consent and click Start Camera.")
-                consent = st.checkbox(
-                    "I understand and consent to sharing my live camera video with authorized HR personnel during this session.",
-                    key="employee_camera_consent"
-                )
-                if st.button("Prepare Camera Session", use_container_width=True):
-                    if not consent:
-                        st.error("Please provide consent before preparing a camera session.")
-                    else:
-                        try:
-                            camera_data = function_post("camera-employee-token", {"consent_given": True})
-                            required = ["server_url", "room_name", "identity", "token"]
-                            if not all(camera_data.get(k) for k in required):
-                                raise RuntimeError("The camera token response is incomplete.")
-                            st.session_state.employee_camera_data = camera_data
-                            st.success("Camera session prepared. Camera remains OFF until you click Start Camera.")
-                        except Exception as exc:
-                            st.session_state.employee_camera_data = None
-                            st.error(f"Could not prepare camera session: {exc}")
-                if st.session_state.employee_camera_data:
-                    st.divider()
-                    st.subheader("Camera Control Panel")
-                    render_livekit_publisher(st.session_state.employee_camera_data)
-                    st.warning("After stopping video in the panel, also close the server-side session below.")
-                    if st.button("Stop Camera Session", type="primary", use_container_width=True):
-                        try:
-                            function_post("camera-employee-stop", {})
-                            st.session_state.employee_camera_data = None
-                            st.success("Your camera session has been stopped.")
-                            st.rerun()
-                        except Exception as exc:
-                            st.error(f"Could not stop the server camera session: {exc}")
+            st.info("Your camera is optional. It remains off until you explicitly consent and click Start Camera.")
+            consent = st.checkbox(
+                "I understand and consent to sharing my live camera video with authorized HR personnel during this session.",
+                key="employee_camera_consent"
+            )
+            if st.button("Prepare Camera Session", use_container_width=True):
+                if not consent:
+                    st.error("Please provide consent before preparing a camera session.")
                 else:
-                    st.caption("Camera status: Not connected.")
+                    try:
+                        camera_data = function_post("camera-employee-token", {"consent_given": True})
+                        required = ["server_url", "room_name", "identity", "token"]
+                        if not all(camera_data.get(k) for k in required):
+                            raise RuntimeError("The camera token response is incomplete.")
+                        st.session_state.employee_camera_data = camera_data
+                        st.success("Camera session prepared. Camera remains OFF until you click Start Camera.")
+                    except Exception as exc:
+                        st.session_state.employee_camera_data = None
+                        st.error(f"Could not prepare camera session: {exc}")
+            if st.session_state.employee_camera_data:
+                st.divider()
+                st.subheader("Camera Control Panel")
+                render_livekit_publisher(st.session_state.employee_camera_data)
+                st.warning("After stopping video in the panel, also close the server-side session below.")
+                if st.button("Stop Camera Session", type="primary", use_container_width=True):
+                    try:
+                        function_post("camera-employee-stop", {})
+                        st.session_state.employee_camera_data = None
+                        st.success("Your camera session has been stopped.")
+                        st.rerun()
+                    except Exception as exc:
+                        st.error(f"Could not stop the server camera session: {exc}")
+            else:
+                st.caption("Camera status: Not connected.")
 
 
 # ============================================================
